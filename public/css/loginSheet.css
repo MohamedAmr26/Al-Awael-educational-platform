@@ -4,5 +4,5 @@ button[type = "submit"]{
     background-color: var(--PrimaryColor);
 }
 button[type = "submit"]:hover{
-    background-color: var(--PrimaryColor);
+    background-color: var(--PrimaryDarkerColor);
 }
