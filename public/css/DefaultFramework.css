@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+
+*{margin: 0; padding: 0;}
+
+:root{
+    --PrimaryColor: #45a1a0;
+    --PrimaryColorHalfTransparent: rgba(69, 161, 160, .7);
+    --SecondaryColor: #f37f1b;
+    --PrimaryDarkerColor: #0d5c63;
+    --SecondaryDarkColor: rgb(184, 103, 32)
+}
+
+.font-family-Cairo{
+    font-family: 'Cairo', sans-serif;
+}
+
+div[class= "relative flex h-16 items-center"]{
+    top: 50%;
+    transform: translate(0%, -50%);
+}
+
+.ListHolder a::after{
+    content: '';
+    position: absolute;
+
+    width: 0%;
+    height: 2px;
+    background-color: #f37f1b;
+
+    bottom: -5px;
+    right: 5%;
+
+    transition: .22s;
+}
+
+.ListHolder a:hover::after{
+    width: 90%;
+}
+
+footer{background-color: var(--PrimaryDarkerColor);}

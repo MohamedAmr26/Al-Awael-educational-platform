@@ -1,0 +1,8 @@
+@import url(DefaultFramework.css);
+
+button[type = "submit"]{
+    background-color: var(--PrimaryColor);
+}
+button[type = "submit"]:hover{
+    background-color: var(--PrimaryColor);
+}
