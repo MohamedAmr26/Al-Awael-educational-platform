@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* Custom Classes */
+.flex{display: flex;}
+.grid{display: grid;}
+.relative{position: relative;}
+.absolute{position: absolute;}
+.absoluteCenter{top: 50%; left: 50%; transform: translate(-50%, -50%);}
+.spaceBetween{justify-content: space-between;}
+.spaceAround{justify-content: space-around;}
+.loggedOut{display: none;}
+
+/* Variables */
+:root{
+    --PrimaryColor: #45a1a0;
+    --PrimaryIconsColor: #6e9da1;
+    --SecondaryColor: #8fc7c6;
+}
+
+/* Login.html */
+.Login_Title, .LoginSection *{font-family: 'Cairo', sans-serif;}
+.Login_Title{font-size: 2em; font-weight: 900;}
+.LoginSection, .LoginForm{
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.LoginSection{padding-top: 15em;}
+.input{
+    padding: 5px 40px;
+    width: 300px;
+    border: 0;
+    font-size: 1.25em;
+    background-color: var(--PrimaryColor) !important;
+    opacity: .75;
+    text-align: right;
+    color: black;
+    font-weight: 400;
+    border-radius: 6px;
+}
+.requiredIcon{
+    position: absolute;
+    color: red;
+    font-size: 1.5em;
+    top: -25px;
+    left: 5px;
+    user-select: none;
+}
+.input ~ i{
+    font-size: 2em;
+    color: var(--PrimaryIconsColor);
+    position: absolute;
+    top: -50%;
+    transform: translate(-33px, 100%);
+}
+.PasswordLabel, .PhoneNumberLabel{
+    align-self: flex-end;
+    direction: rtl;
+    font-weight: bold;
+    user-select: none;
+    font-size: 1em !important;
+} 
+#ErrorMSGPhone, #ErrorMSGPassword, .ErrorMSG, .ErrorMSGv2{
+    color: red;
+    direction: rtl;
+    user-select: none;
+}
+.eyeButton{
+    border: 0;
+    background-color: transparent;
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2em;
+    color: var(--PrimaryIconsColor);
+}
+
+.eyeButton:hover{
+    cursor: pointer;
+}
+
+.question{
+    font-size: 1em;
+    align-self: flex-end;
+    user-select: none;
+}
+#submitButton, .ReturnBackButton{
+    text-decoration: none;
+    color: black;
+    padding: 5px 55px;
+    font-size: 1em;
+    font-weight: bold;
+    border: 0;
+    background-color: var(--PrimaryColor);
+    margin-top: 15px;
+    border-radius: 5px;
+    transition: .1s;
+}
+#submitButton:hover, .ReturnBackButton:hover{
+    background-color: var(--SecondaryColor);
+    cursor: pointer;
+    color: var(--PrimaryIconsColor);
+}
+.registerLink{
+    text-decoration: none;
+    color: #007eff;
+}
+/*body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}*/
+
+footer{
+    margin-top: auto;
+    background-color: var(--SecondaryColor);
+    padding: 15px 0;
+    justify-content: space-evenly;
+    align-items: center;
+}
+footer h2{
+    font-family: 'Cairo', sans-serif;
+    font-size: 1em;
+    user-select: none;
+}
+
+.VER_hr{
+    position: absolute;
+    height: 50%;
+    width: 2px;
+    background-color: black;
+}
+.FooterSocialMediaIcons{
+    margin-left: 60px;
+}
+.FooterSocialMediaIcons a{
+    text-decoration: none;
+    border: 0;
+    font-size: 1.4em;
+    margin: 0px 10px;
+    color: black;
+}
+.FooterSocialMediaIcons a:hover{
+    color: darkgray;
+}
+
+/* Register.html */
+.Register_Title, .RegisterSection *{font-family: 'Cairo', sans-serif;}
+.Register_Title{font-size: 2em; font-weight: 900;}
+.RegisterForm{
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.RegisterSection{
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    align-self: center;    
+    border: 3px solid black;
+    padding: 20px 100px;
+    border-radius: 10px;
+    margin: 5% 0;
+}
+.RegisterForm{
+    flex-wrap: nowrap;
+    flex-direction: column;
+}
+.SelectDesign{
+    border: 0;
+    background-color: var(--PrimaryColor);
+    padding: 5px;
+    font-size: 1em;
+    margin-right: 40px;
+}
+.radioArticle input[type="radio"]{
+    width: 15px;
+    margin-left: 15px;
+}
+.radioArticle{
+    font-size: 1.25em;
+}
+.radioLabel, .selectLabel{
+    position: absolute;
+    right: 0;
+}
+.selectLabel{
+    font-size: 1.25em !important;
+}
+/***********************.ErrorMSG{display: none;} **************/
+
+/* Account_Data.html */
+#AccountData *, .titleACCDATA, #Subjects{font-family: 'Cairo', sans-serif; font-weight: 700;}
+.titleACCDATA{
+    margin: 100px auto -100px auto;
+    padding-bottom: 10px;
+    user-select: none;
+    font-size: 2.5em;
+}
+#AccountData{
+    background-color: var(--SecondaryColor);
+    width: 90%;
+    border-radius: 10px;    
+    margin: 100px auto;
+    padding: 15px;
+    grid-template-columns: repeat(2, 1fr);
+    direction: rtl;
+}
+#AccountSubjects{
+    background-color: var(--SecondaryColor);
+    width: 90%;
+    border-radius: 10px;    
+    margin: 100px auto;
+    padding: 15px;
+    direction: rtl;
+    flex-direction: column;
+}
+.ACCData_card{
+    background-color: var(--PrimaryColor);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 2em;
+    margin: 15px;
+    max-height: 100px;
+}
+.ImageProfileHolder{
+    overflow: hidden;
+    width: 250px;
+    height: 250px;
+    flex-direction: row;
+    font-size: 2em;
+}
+.ImageProfile{
+    width: 100%;
+    /*height: fit-content;*/
+}
+.LogoutButtonACCDATA{
+    /*width: fit-content;
+    height: fit-content;*/
+    padding: 10px 40px;
+    font-size: 2em;
+    border-radius: 10px;
+    border: 0;
+    background-color: var(--PrimaryColor);
+    box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.15);
+    -webkit-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.15);
+    -moz-box-shadow: 0px 0px 15px 0px rgba(0,0,0,0.15);
+    transition: .1s;
+    margin: 0 auto;
+    margin-top: 15px;
+}
+.LogoutButtonACCDATA:hover{
+    background-color: var(--PrimaryIconsColor);
+    cursor: pointer;
+    color: white;
+}
+#Subjects{
+    flex-wrap: wrap;
+    max-width: 700px;
+    align-self: center;
+    justify-content: space-between;
+    align-items: center;
+}
+.inputACCDATA{
+    transform: scale(1.6);
+}
+.inputACCDATA ~ label{
+    font-size: 2.5em;
+    text-indent: 10px;
+}
+.checkboxHolder{
+    margin: 20px;
+}
+.checkboxHolder label{
+    font-size: 2em;
+    margin-right: 10px;
+}
+
+
+@media screen and (min-width: 320px )and (max-width: 430px) { /* Mobiles */
+    .LogoImage{
+        width: 120px;
+        height: 120px;
+    }
+    .input{
+        padding: 0;
+        padding: 5px 40px;
+        width: 280px;
+    }
+    footer h2{
+        font-size: .9em;
+    }
+    .FooterSocialMediaIcons{
+        margin: 0;
+    }
+    footer{
+        justify-content: space-around;
+        align-items: center;
+    }
+    .RegisterSection{
+        border: 0px solid black;
+        padding: 0;
+    }
+    #AccountData{
+        grid-template-columns: repeat(1, 1fr);
+        font-size: .7em;
+    }
+    .titleACCDATA{
+        font-size: 2em;
+    }
+
+    .teachers_IMG{
+        display: none;
+    }    
+    #infoSectionHOME{
+        padding: 0;
+    }
+
+    .Typing_Side h1{
+        font-size: 2em;
+    }
+    .Typing_Side h2{
+        font-size: 1.25em;
+    }
+    .Typing_Side p{
+        font-size: 0.75em;
+    }    
+
+    .CardHome1{
+        margin: 20px 0px;
+    }    
+}
+
+@media screen and (min-width: 431px) and (max-width: 1024px) { /*Tablets*/
+    .ACCData_card{
+        font-size: 1.5em;
+    }
+
+    .LoginSection{margin-top: 25%;}
+    #AccountData{
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .Typing_Side h1{
+        font-size: 2.5em;
+    }
+    .Typing_Side h2{
+        font-size: 1.75em;
+    }
+    .Typing_Side p{
+        font-size: 1.25em;
+    }
+
+    .teachers_IMG{
+        max-width: 50vw;
+    }    
+}

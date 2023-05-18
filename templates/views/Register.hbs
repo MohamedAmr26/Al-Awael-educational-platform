@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <title>أنشاء حساب جديد - منصة الأوائل التعليمية</title>
+    <script src="js/tailwind.js"></script>
+    <script src="js/eventListeners.js"></script>
+</head>
+<body class="flex flex-col h-screen justify-between">
+    {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
+    
+    {{>footer}}
+    <script>
+        var x= 0
+        function RemovePasswordUnsee(){
+            const passwordInput = document.getElementById('passwordInput');
+            const eyeButton = document.getElementsByClassName('eyeButton')[0];
+            if (x == 0){
+                passwordInput.type = "text";
+                eyeButton.style.color = "black";
+                x = 1;
+            }else{
+                passwordInput.type = "password";
+                eyeButton.style.color = "var(--PrimaryIconsColor)";
+                x = 0;
+            }
+            event.preventDefault();
+        }
+    </script>
+</body>
+</html>
