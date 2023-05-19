@@ -7,11 +7,12 @@ router.get('', (req, res) =>{
 })
 router.post('/createUser', (req, res) =>{
     // Check that data isn't already exists in the database
-    const ParsedBody = JSON.parse(Object.getOwnPropertyNames(req.body)[0].slice(1, -1));
-    AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
+    //const ParsedBody = JSON.parse(Object.getOwnPropertyNames(req.body)[0].slice(1, -1));
+    console.log(req.body);
+    AccountsCollection.find({phoneNumber: {$in: [String(req.body.phoneNumber)]}}).toArray().then(result => {
         if (result.length === 0){
             res.send({message: "Success", yes: req.body});
-            AccountsCollection.insertOne(ParsedBody);
+            //AccountsCollection.insertOne(ParsedBody);
         }else if (result.length === 1){
             res.send({error: "Account already exists in database!"});
         }
