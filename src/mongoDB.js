@@ -8,9 +8,9 @@ const client = new MongoClient(uri,  {
     }
 }
 );
-const Alweal_Users_Database = client.db('Alweal_Users_Database');
-const AccountsCollection = myDatabase.collection('Accounts');
-const TokensCollection = myDatabase.collection('Tokens');
+const Alwael_Users_Database = client.db('Alwael_Users_Database');
+const AccountsCollection = Alwael_Users_Database.collection('Accounts');
+const TokensCollection = Alwael_Users_Database.collection('Tokens');
 
 
-module.exports = {client, Alweal_Users_Database, AccountsCollection, TokensCollection};
+module.exports = {client, Alwael_Users_Database, AccountsCollection, TokensCollection};
