@@ -7,7 +7,7 @@ router.get('', (req, res) =>{
 })
 router.post('/createUser', (req, res) =>{
     // Check that data isn't already exists in the database
-    const ParsedBody = JSON.parse(Object.getOwnPropertyNames(req.body)[0]);
+    const ParsedBody = JSON.parse(Object.getOwnPropertyNames(req.body)[0].slice(1, -1));
     AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
         if (result.length === 0){
             res.send({message: "Success"});
