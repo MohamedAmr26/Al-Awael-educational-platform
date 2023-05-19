@@ -5,7 +5,7 @@ const path = require('path');
 const publicDirectory = path.join(__dirname, '../public');
 const viewsDirectory = path.join(__dirname, '../templates/views');
 const partialsDirectory = path.join(__dirname, '../templates/partials');
-
+const client = require('./mongoDB');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
 
@@ -13,6 +13,10 @@ app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
 app.use(express.static(publicDirectory));
 hbs.registerPartials(partialsDirectory);
+
+// Middleware to access req.body because its not allowed
+app.use(express.urlencoded({extended: true}));
+app.use(express.json());
 
 app.get('', (req, res) =>{
     res.render('HomePage.hbs');

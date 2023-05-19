@@ -1,0 +1,162 @@
+window.onload = function(){
+    const form = document.querySelector('form');
+
+    const Username = document.querySelector('#Username');
+    const phoneNumber= document.querySelector('#phoneNumber'); 
+    const personalPicture = document.querySelector('#personalPicture');
+    const ParentalphoneNumber = document.querySelector('#ParentalphoneNumber');
+    const Gender = document.querySelector('input[name="Gender"]:checked');
+    const Password = document.querySelector('#Password');
+    const Gorvernate = document.querySelector('#Gorvernate');
+    const LanguageSection = document.querySelector('#LanguageSection');
+    const Grade = document.querySelector('#Grade');
+    const StudyingSection = document.querySelector('#StudyingSection');
+
+    const ErrorMessage1 = document.querySelector('#ErrorMessage1');
+    const PasswordInstructions = document.querySelector('#PasswordInstructions');
+    const EightLetters = document.querySelector('.EightLetters');
+    const OneNumber = document.querySelector('.OneNumber');
+    const SpecialSymbol = document.querySelector('.SpecialSymbol');
+
+    function containsNumbers(str) {
+        return /[0-9]/.test(str);
+    }
+    function containsSpecialChars(str) {
+        const specialChars = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
+        return specialChars.test(str);
+    }
+    function CountryKeyValidate(inputValue){
+        switch(inputValue.slice(0, 3)){
+            case "010":
+                return true;
+            case "011":
+                return true;
+            case "012":
+                return true;
+            case "015":
+                return true;
+            default:
+                return false;
+        }
+    }
+    function validateName(name){
+        if (name.split(" ").length >= 4 && containsNumbers(name) == false && containsSpecialChars(name) == false){
+            return true
+        }else{
+            return false
+        }
+    }
+    function CreateErrorMessage(input, message){
+        if (document.getElementById(`${input.id}message`)){return}
+        const label = document.createElement('label');
+        input.parentElement.appendChild(label);
+        label.setAttribute('for', input.id);
+        label.innerHTML = message;
+        label.id = input.id + "message";
+        label.className = "text-red-500 mt-1";
+    }
+    function RemoveErrorMessage(input){
+        if (document.getElementById(`${input.id}message`)){
+            const label = document.getElementById(`${input.id}message`);
+            label.remove();
+        }
+    }
+
+    Password.addEventListener('focus', () =>{
+        PasswordInstructions.style.display = 'block';
+    })
+    Password.addEventListener('focusout', () =>{
+        PasswordInstructions.style.display = 'none';
+    })
+    Password.addEventListener('input', () =>{
+        if (Password.value.length >= 8){
+            EightLetters.style.color = "green";
+        }else{
+            EightLetters.style.color = "red";
+        }
+        if (containsNumbers(Password.value) == true){
+            OneNumber.style.color = "green";
+        }else{
+            OneNumber.style.color = "red";
+        }
+        if (containsSpecialChars(Password.value) == true){
+            SpecialSymbol.style.color = "green";
+        }else{
+            SpecialSymbol.style.color = "red";
+        }
+    })
+    phoneNumber.addEventListener('input', () =>{
+        if (ParentalphoneNumber.value === phoneNumber.value){
+            CreateErrorMessage(phoneNumber, "رقم الهاتف المكتوب مطابق لرقم هاتف ولي الأمر!");
+        } else if(phoneNumber.value != ParentalphoneNumber.value){
+            RemoveErrorMessage(phoneNumber);
+            RemoveErrorMessage(ParentalphoneNumber);
+        }
+    })
+    ParentalphoneNumber.addEventListener('input', () =>{
+        if (phoneNumber.value === ParentalphoneNumber.value){
+            CreateErrorMessage(ParentalphoneNumber, "رقم الهاتف المكتوب مطابق لرقم هاتف ولي الأمر!");
+        } else if(phoneNumber.value != ParentalphoneNumber.value){
+            RemoveErrorMessage(ParentalphoneNumber);
+            RemoveErrorMessage(phoneNumber);
+        }
+    })
+    Username.addEventListener('input', () =>{
+        if (validateName(Username.value) == true){
+            RemoveErrorMessage(Username);
+        }else{
+            CreateErrorMessage(Username, "الأسم يجب ان يكون رباعي, بدون أرقام أو علامات خاصة!");
+        }
+    })
+
+    form.onsubmit = function(event){
+        event.preventDefault();
+
+        // Validate data
+        if (Password.value.length >= 8 && containsNumbers(Password.value) == true && containsSpecialChars(Password.value) == true){
+        }else{return}
+        if (Password.value.length >= 8 && containsNumbers(Password.value) == true && containsSpecialChars(Password.value) == true){
+        }else{return}
+        var re = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im;
+        if (re.test(phoneNumber.value) == true && CountryKeyValidate(phoneNumber.value) == true){
+        }else{
+            CreateErrorMessage(phoneNumber, "رقم الهاتف غير صحيح!");
+            return
+        }
+        if (re.test(ParentalphoneNumber.value) == true && CountryKeyValidate(ParentalphoneNumber.value) == true){
+            validate = 4;
+        }else{
+            CreateErrorMessage(ParentalphoneNumber, "رقم الهاتف غير صحيح!");
+            return
+        }
+        if (validateName(Username.value) == true){
+        }else{return}
+
+        // Collect validated input data
+        const data = {
+            Username: Username.value,
+            phoneNumber: phoneNumber.value,
+            personalPicture: personalPicture.files.item(0).name,
+            ParentalphoneNumber: ParentalphoneNumber.value,
+            Gender: Gender.value,
+            Password: Password.value,
+            Gorvernate: Gorvernate.value,
+            LanguageSection: LanguageSection.value,
+            Grade: Grade.value,
+            StudyingSection: StudyingSection.value
+        };
+
+        // Send it to the server
+        fetch(`${location.origin}/register/createUser`,{method:"POST", headers:{"Content-Type":'application/x-www-form-urlencoded'}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+            if (result.message){
+                location.href = "/";
+            }else{
+                ErrorMessage1.style.display = "block";
+                ErrorMessage1.innerHTML = 'رقم الهاتف المكتوب مسجل من قبل!'
+                setTimeout(() =>{
+                    ErrorMessage1.style.display = "none";
+                }, 4000)
+            }
+        }).catch(error =>{ console.log(error)})
+    }
+}

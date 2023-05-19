@@ -1,0 +1,20 @@
+@import url(DefaultFramework.css);
+
+button[type = "submit"]{
+    background-color: var(--PrimaryColor);
+}
+button[type = "submit"]:hover{
+    background-color: var(--PrimaryDarkerColor);
+}
+
+#PasswordInstructions h4::before{
+    content: '';
+    position: absolute;
+    background-color: black;
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    top: 50%;
+    right: -10px;
+    transform: translateY(-50%);
+}
