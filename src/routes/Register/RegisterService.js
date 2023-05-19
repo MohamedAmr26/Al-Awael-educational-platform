@@ -1,9 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const client = require('../../mongoDB');
-const myDatabase = client.db('Alweal_Users_Database');
-const AccountsCollection = myDatabase.collection('Accounts');
-const TokensCollection = myDatabase.collection('Tokens');
+const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
 
 router.get('', (req, res) =>{
     res.render('Register.hbs');
