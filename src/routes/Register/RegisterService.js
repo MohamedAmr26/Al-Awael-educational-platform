@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 router.get('', (req, res) =>{
     res.render('Register.hbs');
