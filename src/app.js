@@ -8,6 +8,7 @@ const partialsDirectory = path.join(__dirname, '../templates/partials');
 const client = require('./mongoDB');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
+const dashboardRoute = require('./routes/Dashboard/DashboardService');
 
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
@@ -27,7 +28,11 @@ app.get('', (req, res) =>{
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);
+app.use('/dashboard', dashboardRoute);
 
+app.get('*', (req, res) => {
+    res.sendFile(path.join(publicDirectory, "/404Page.html"));
+})
 app.listen(process.env.PORT || 3000, () =>{
     console.log('Server is running!');
 })

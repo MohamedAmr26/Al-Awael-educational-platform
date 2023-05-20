@@ -1,4 +1,6 @@
 window.onload = function(){
+    if (getCookie('token') != ""){return location.href = "/";} // Redirect
+
     const form = document.querySelector('#form');
 
     const phoneNumber= document.querySelector('#phoneNumber'); 
@@ -15,6 +17,21 @@ window.onload = function(){
         label.id = input.id + "message";
         label.className = "text-red-500 mt-1";
     }
+    function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for(let i = 0; i <ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+          }
+          if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+          }
+        }
+        return "";
+    }    
     function RemoveErrorMessage(input){
         if (document.getElementById(`${input.id}message`)){
             const label = document.getElementById(`${input.id}message`);

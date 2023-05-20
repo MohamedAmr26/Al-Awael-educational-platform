@@ -1,4 +1,6 @@
 window.onload = function(){
+    if (getCookie('token') != ""){return location.href = "/";} // Redirect
+    
     const form = document.querySelector('form');
 
     const Username = document.querySelector('#Username');
@@ -46,6 +48,21 @@ window.onload = function(){
             return false
         }
     }
+    function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for(let i = 0; i <ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+          }
+          if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+          }
+        }
+        return "";
+    }    
     function CreateErrorMessage(input, message){
         if (document.getElementById(`${input.id}message`)){return}
         const label = document.createElement('label');
@@ -111,7 +128,7 @@ window.onload = function(){
 
     form.onsubmit = function(event){
         event.preventDefault();
-
+        
         // Validate data
         if (Password.value.length >= 8 && containsNumbers(Password.value) == true && containsSpecialChars(Password.value) == true){
         }else{return}
