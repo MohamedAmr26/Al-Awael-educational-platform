@@ -53,7 +53,6 @@ window.onload = function(){
 
     form.onsubmit = function(event){
         event.preventDefault();
-        console.log('s')
 
         if (document.getElementById(`phoneNumbermessage`)){
             return
@@ -72,7 +71,7 @@ window.onload = function(){
                     document.cookie = `token=${response.token}`;
                     location.href = "/";
                 }).catch(err => {
-                    location.href = "/login";
+                    //location.href = "/login";
                     console.log(err);
                 })
             }else if (response.CompareErr){
