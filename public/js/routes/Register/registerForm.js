@@ -131,6 +131,7 @@ window.onload = function(){
         }
         if (validateName(Username.value) == true){
         }else{return}
+        
 
         // Collect validated input data
         const data = {

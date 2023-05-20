@@ -1,13 +1,27 @@
 const express = require('express');
 const router = express.Router();
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
+const bcrypt = require('bcrypt');
 
 router.get('', (req, res) =>{
     res.render('Register.hbs');
 })
 router.post('/createUser', (req, res) =>{
-    // Check that data isn't already exists in the database
     var ParsedBody = req.body;
+
+    // Hash password
+    bcrypt.genSalt(10, (err, salt) => {
+        bcrypt.hash(String(ParsedBody.Password), salt, (error, hash) =>{
+            if (!error){
+                ParsedBody.Password = hash;
+            }else{
+                res.send({error: "Cannot hash the password!"});
+                res.redirect('/register');
+            }
+        })    
+    })        
+
+    // Check that data isn't already exists in the database
     AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
         if (result.length === 0){
             res.send({message: "Success"});
