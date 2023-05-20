@@ -53,7 +53,6 @@ window.onload = function(){
 
     form.onsubmit = function(event){
         event.preventDefault();
-        console.log('s')
 
         if (document.getElementById(`phoneNumbermessage`)){
             return
