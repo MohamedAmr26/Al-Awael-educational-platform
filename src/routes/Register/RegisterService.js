@@ -19,7 +19,7 @@ router.post('/createUser', (req, res) =>{
                 res.redirect('/register');
             }
         })    
-    })        
+    })
 
     // Check that data isn't already exists in the database
     AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
