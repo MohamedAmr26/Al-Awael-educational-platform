@@ -18,6 +18,9 @@ hbs.registerPartials(partialsDirectory);
 app.use(express.urlencoded({extended: true}));
 app.use(express.json());
 
+// Access .env
+require('dotenv').config();
+
 app.get('', (req, res) =>{
     res.render('HomePage.hbs');
 })

@@ -10,6 +10,7 @@
     <title>تسجيل الدخول - منصة الأوائل التعليمية</title>
     <script src="js/tailwind.js"></script>
     <script src="js/eventListeners.js"></script>
+    <script src="js/routes/Login/loginForm.js"></script>
 </head>
 <body class="flex flex-col h-screen justify-between">
     {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
@@ -17,6 +18,7 @@
     <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 font-family-Cairo">
   <div class="sm:mx-auto sm:w-full sm:max-w-sm">
     <h2 class="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">تسجيل الدخول</h2>
+    <h3 class="text-center text-xl leading-9 tracking-tight text-red-400 hidden" id="ErrorMessage1">رسالة خطأ</h3>
   </div>
 
 <div class="mt-5 sm:mx-auto sm:w-full sm:max-w-sm text-right">
@@ -24,7 +26,7 @@
     <div>
         <label for="phoneNumber" class="block text-sm font-medium leading-6 text-gray-900">رقم التليفون</label>
         <div class="mt-2">
-            <input id="phoneNumber" name="phoneNumber" type="tel" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
+            <input id="phoneNumber" minlength="11" maxlength="11" name="phoneNumber" type="tel" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
         </div>
     </div>
 
@@ -33,10 +35,10 @@
             <div class="text-sm">
                 <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">نسيت كلمة المرور؟</a>
             </div>
-            <label for="password" class="block text-sm font-medium leading-6 text-gray-900">كلمة المرور</label>
+            <label for="Password" class="block text-sm font-medium leading-6 text-gray-900">كلمة المرور</label>
         </div>
         <div class="mt-2 text-right">
-            <input id="password" name="password" type="password" autocomplete="current-password" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
+            <input id="Password" maxlength="40" minlength="8" name="Password" type="Password" autocomplete="current-password" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
         </div>
     </div>
     <p class="mb-5 text-right text-sm text-gray-500">
