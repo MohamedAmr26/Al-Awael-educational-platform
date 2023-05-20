@@ -20,7 +20,9 @@ router.post('/createUser', (req, res) =>{
             }
         })    
     })
-
+    
+    console.log(ParsedBody.Password);
+    
     // Check that data isn't already exists in the database
     AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
         if (result.length === 0){
