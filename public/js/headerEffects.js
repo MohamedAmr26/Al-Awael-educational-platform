@@ -1,17 +1,3 @@
-window.onload = function(){
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const mobileMenu = document.querySelector('#mobile_menu');
-    
-    mobileMenuButton.addEventListener('click', ()=>{
-        if(mobileMenu.classList.contains('hidden') == false){
-            mobileMenu.classList.add('hidden')
-        }
-        else{
-            mobileMenu.classList.remove('hidden');
-        }
-    });
-}
-
 const PromiseUserData = new Promise((resolve, reject) =>{
     if (GotToken == false) {reject("There's no token, will not automatic login")};
     setInterval(() => {
@@ -39,3 +25,14 @@ function ChangeHeaderButton(UserData){
     UserButtonPC.innerHTML = "أهلاً"+ " " + name;
     UserButtonMobile.innerHTML = "أهلاً" + " " + name;
 }
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.querySelector('#mobile_menu');
+    
+    mobileMenuButton.addEventListener('click', ()=>{
+        if(mobileMenu.classList.contains('hidden') == false){
+            mobileMenu.classList.add('hidden')
+        }
+        else{
+            mobileMenu.classList.remove('hidden');
+        }
+    });

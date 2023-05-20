@@ -1,5 +1,4 @@
 window.onload = function(){
-    console.log('sf')
     const form = document.querySelector('#form');
 
     const phoneNumber= document.querySelector('#phoneNumber'); 
