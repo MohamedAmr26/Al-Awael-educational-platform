@@ -147,7 +147,7 @@ window.onload = function(){
         };
 
         // Send it to the server
-        fetch(`${location.origin}/register/createUser`,{method:"POST", headers:{"Content-Type":'application/x-www-form-urlencoded'}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+        fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
             if (result.message){
                 location.href = "/";
             }else{
