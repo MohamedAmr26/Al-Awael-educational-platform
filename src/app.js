@@ -25,10 +25,6 @@ app.get('', (req, res) =>{
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);
 
-<<<<<<< HEAD
-app.listen(process.env.PORT, () =>{
-=======
 app.listen(process.env.PORT || 3000, () =>{
->>>>>>> e4c6a15 (bug fixing)
     console.log('Server is running!');
 })
