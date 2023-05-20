@@ -13,7 +13,7 @@ router.post('/createUser', (req, res) =>{
     bcrypt.genSalt(10, (err, salt) => {
         bcrypt.hash(String(ParsedBody.Password), salt, (error, hash) =>{
             if (!error){
-                console.log(hash);
+                console.log(hash, ParsedBody.Password);
                 ParsedBody.Password = hash;
             }else{
                 res.send({error: "Cannot hash the password!"});
