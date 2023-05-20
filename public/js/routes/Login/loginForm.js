@@ -71,7 +71,7 @@ window.onload = function(){
                     document.cookie = `token=${response.token}`;
                     location.href = "/";
                 }).catch(err => {
-                    //location.href = "/login";
+                    location.href = "/login";
                     console.log(err);
                 })
             }else if (response.CompareErr){
