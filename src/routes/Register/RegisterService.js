@@ -16,7 +16,7 @@ router.post('/createUser', (req, res) =>{
             res.send({error: "Account already exists in database!"});
         }
     });*/
-    res.send({data: req.body});
+    res.send(req.body);
 })
 
 module.exports = router;
