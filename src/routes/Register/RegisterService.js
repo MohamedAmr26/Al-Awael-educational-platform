@@ -13,25 +13,32 @@ router.post('/createUser', (req, res) =>{
     bcrypt.genSalt(10, (err, salt) => {
         bcrypt.hash(String(ParsedBody.Password), salt, (error, hash) =>{
             if (!error){
-                console.log(hash, ParsedBody.Password);
-                ParsedBody.Password = hash;
+                // Check that data isn't already exists in the database
+                AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
+                    if (result.length === 0){
+                        res.send({message: "Success"});
+                        AccountsCollection.insertOne({
+                            Username: ParsedBody.Username,
+                            phoneNumber: ParsedBody.phoneNumber,
+                            personalPicture: ParsedBody.personalPicture,
+                            ParentalphoneNumber: ParsedBody.ParentalphoneNumber,
+                            Gender: ParsedBody.Gender,
+                            Password: hash,
+                            Gorvernate: ParsedBody.Gorvernate,
+                            LanguageSection: ParsedBody.LanguageSection,
+                            Grade: ParsedBody.Grade,
+                            StudyingSection: ParsedBody.StudyingSection
+                        });
+                    }else if (result.length === 1){
+                        res.send({error: "Account already exists in database!"});
+                    }
+                });
             }else{
                 res.send({error: "Cannot hash the password!"});
                 res.redirect('/register');
             }
         })    
     })
-    
-    
-    // Check that data isn't already exists in the database
-    AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
-        if (result.length === 0){
-            res.send({message: "Success"});
-            AccountsCollection.insertOne(ParsedBody);
-        }else if (result.length === 1){
-            res.send({error: "Account already exists in database!"});
-        }
-    });
 })
 
 module.exports = router;
