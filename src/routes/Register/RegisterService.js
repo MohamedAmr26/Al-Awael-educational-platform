@@ -13,6 +13,7 @@ router.post('/createUser', (req, res) =>{
     bcrypt.genSalt(10, (err, salt) => {
         bcrypt.hash(String(ParsedBody.Password), salt, (error, hash) =>{
             if (!error){
+                console.log(hash);
                 ParsedBody.Password = hash;
             }else{
                 res.send({error: "Cannot hash the password!"});
@@ -21,7 +22,6 @@ router.post('/createUser', (req, res) =>{
         })    
     })
     
-    console.log(ParsedBody.Password);
     
     // Check that data isn't already exists in the database
     AccountsCollection.find({phoneNumber: {$in: [String(ParsedBody.phoneNumber)]}}).toArray().then(result => {
