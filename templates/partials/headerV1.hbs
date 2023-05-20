@@ -1,3 +1,6 @@
+  <script src="js/GetUserDataFromToken.js" type="text/javascript"></script>
+  <script src="js/headerEffects.js" type="text/javascript"></script>
+
     <nav class="fixed w-full z-50 " dir="rtl" style="background-color: {{BGcolor}};">
         <div class="mx-auto max-w-8xl px-2 sm:px-6 lg:px-8 max-h-27 h-24">
         <div class="relative flex h-16 items-center">
@@ -17,7 +20,8 @@
             <div class="hidden sm:ml-6 sm:block">
                 <div class="flex space-x-4 font-family-Cairo ListHolder">
                 <a href="../" class="relative rounded-md hover:text-gray-700 px-3 py-2 text-2xl font-normal" aria-current="page" style="color: {{TextColor}};">الصفحة الرئيسية</a>
-                <a href="/login" class="relative rounded-md hover:text-gray-700 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">تسجيل الدخول</a>
+                <a href="/login" id="LoginButtonPC" class="relative rounded-md hover:text-gray-700 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">تسجيل الدخول</a>
+                <a href="#" id="UserButtonPC" class="relative rounded-md hover:text-gray-700 px-3 py-2 text-2xl font-normal hidden" style="color: {{TextColor}};">أهلاً</a>
                 <a href="#" class="relative rounded-md hover:text-gray-700 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">حصصي</a>
                 <a href="#" class="relative rounded-md hover:text-gray-700 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">تواصل معنا</a>
                 </div>
@@ -36,11 +40,12 @@
         </div>
       
         <!-- Mobile menu, show/hide based on menu state. -->
-        <div class="sm:hidden bg-gray-200 hidden" id="mobile-menu">
-          <div class="space-y-1 px-2 pb-3 pt-2">
+        <div class="sm:hidden hidden shadow-2xl shadow-inner" id="mobile_menu" style="background-color:{{BGcolor}};">
+          <div class="space-y-1 px-2 pb-3 pt-2 font-family-Cairo">
             <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
             <a href="../" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal" aria-current="page" style="color: {{TextColor}};">الصفحة الرئيسية</a>
-            <a href="/login" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">تسجيل الدخول</a>
+            <a href="/login" id="LoginButtonMobile" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">تسجيل الدخول</a>
+            <a href="#" id="UserButtonMobile" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal hidden" style="color: {{TextColor}};">أهلاً </a>
             <a href="#" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">حصصي</a>
             <a href="#" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal" style="color: {{TextColor}};">تواصل معنا</a>
           </div>

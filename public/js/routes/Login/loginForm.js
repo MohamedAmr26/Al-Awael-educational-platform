@@ -1,5 +1,6 @@
 window.onload = function(){
-    const form = document.querySelector('form');
+    console.log('sf')
+    const form = document.querySelector('#form');
 
     const phoneNumber= document.querySelector('#phoneNumber'); 
     const Password = document.querySelector('#Password');
@@ -53,7 +54,8 @@ window.onload = function(){
 
     form.onsubmit = function(event){
         event.preventDefault();
-        
+        console.log('s')
+
         if (document.getElementById(`phoneNumbermessage`)){
             return
         }

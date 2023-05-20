@@ -16,17 +16,6 @@ window.onload = function(){
     })  
   }
   
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuButton.addEventListener('click', ()=>{
-        if(mobileMenu.classList[2].localeCompare('hidden') != -1){
-            mobileMenu.className = mobileMenu.classList[0]+' '+mobileMenu.classList[1]+' '+'block';
-        }
-        else if(mobileMenu.classList[2].localeCompare('block') != -1){
-            mobileMenu.className = mobileMenu.classList[0]+' '+mobileMenu.classList[1]+' '+'hidden';
-        }
-    });
-
     if(document.querySelector('div.player')){
       const vidWrapper = document.querySelector('div.player');
       const myVid = vidWrapper.querySelector('video.player__video');
