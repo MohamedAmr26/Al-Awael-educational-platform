@@ -67,6 +67,7 @@ window.onload = function(){
             if (response.message){
                 fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
                     // Save the token to the cookies
+                    console.log('yes token' + response.token);
                     document.cookie = `token=${response.token}`;
                     location.href = "/";
                 }).catch(err => {
