@@ -34,7 +34,7 @@ router.get('/getUserByToken', (req, res) =>{
     jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) =>{
         if (Number(String(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30) {
             // Delete the token
-            res.status(500);
+            res.send({TokenExpired: true});
             console.log(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'}))
         }
         else{

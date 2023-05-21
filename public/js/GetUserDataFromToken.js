@@ -20,7 +20,12 @@ if (tokenCookie !== ""){
     GotToken = true;
     // Fetch User data
     fetch(`${location.origin}/login/getUserByToken?token=${tokenCookie}`, {method:"GET"}).then(response => response.json()).then(response =>{
+      if (response.TokenExpired){
+        console.log('Token expired', err)
+        document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      }else{
         FetchUserData = response;
+      }
     }).catch(err => {
         console.log('Cannot fetch user data', err)
         document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
