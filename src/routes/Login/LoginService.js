@@ -12,6 +12,12 @@ router.get('/getUser', (req, res) =>{
     const phoneNumberInput = req.query.phoneNumber;
     const PasswordInput = req.query.Password;
 
+    // Check tokens in database
+    TokensCollection.findOne({phoneNumber: {$in: [String(phoneNumberInput)]}}).then(result =>{
+        if (result){
+            if (result.token1 != "none" && result.token2 != "none"){
+                res.send({error: "الحد الاقصي للتسجيل هو جهازين فقط!"});
+            }else{
     // Find account with the same phone Number
     AccountsCollection.findOne({phoneNumber: {$in: [String(phoneNumberInput)]}}).then(result =>{
         if (result){
@@ -27,6 +33,11 @@ router.get('/getUser', (req, res) =>{
             res.send({error: "رقم الهاتف غير مسجل من قبل!"});
         }
     })
+            }
+        }else{
+            res.send({error: "رقم الهاتف غير مسجل من قبل!"});
+        }
+    })
 })
 router.get('/getUserByToken', (req, res) =>{
     const token = req.query.token;
@@ -35,10 +46,8 @@ router.get('/getUserByToken', (req, res) =>{
         if (Number(String(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30) {
             // Delete the token
             res.send({TokenExpired: true});
-            console.log(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'}))
         }
         else{
-            console.log(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'}))
             AccountsCollection.findOne({phoneNumber: {$in: [String(decoded.phoneNumber)]}}).then(result =>{
                 if (result){
                     res.send({
@@ -65,7 +74,47 @@ router.post('/generateUserToken', (req, res) =>{
     date.setDate(date.getDate());
     
     const token = jwt.sign({phoneNumber, CreationDate: format(date, 'MM/dd/yyyy')}, process.env.JWT_SECRET_KEY);
+
+    //Add token to mongodb
+    TokensCollection.findOne({phoneNumber: {$in: [String(phoneNumber)]}}).then(result =>{
+        if (result){
+            if (result.token1 === "none" && result.token2 === "none"){
+                TokensCollection.updateOne(result, {$set:{token1: token}});
+            }
+            if (result.token1 === "none" && result.token2 != "none"){
+                TokensCollection.updateOne(result, {$set:{token1: token}});
+            }
+            if (result.token1 != "none" && result.token2 === "none"){
+                TokensCollection.updateOne(result, {$set:{token2: token}});
+            }
+        }else{
+            TokensCollection.insertOne({
+                phoneNumber,
+                token1: token,
+                token2: 'none'
+            })
+        }
+    })
+
     res.send({token});
+})
+router.delete('/getUserByToken', (req, res) => {
+    const token = req.body.token;
+
+    TokensCollection.findOne({$or: [{token1: token},{token2: token}]}).then(result =>{
+        if (result){
+            if (result.token1 === token){
+                TokensCollection.updateOne(result, {$set:{token1: 'none'}});
+                res.send({message: 'success'});
+            }
+            if (result.token2 === token){
+                TokensCollection.updateOne(result, {$set:{token2: 'none'}});
+                res.send({message: 'success'});
+            }
+        }else{
+            res.send({error: 'the token is invaild!'});
+        }
+    })
 })
 
 module.exports = router;

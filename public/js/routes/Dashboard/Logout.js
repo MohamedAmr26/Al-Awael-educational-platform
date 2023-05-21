@@ -9,7 +9,7 @@ logoutButton.addEventListener('click', () =>{
             }
         }, 100);
     }).then(UserData => {
-        document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-        location.href = "/";    
+        removeTokenFromDatabase(tokenCookie);
+        location.href = "/";
     }).catch(err => console.log(err))
 })
