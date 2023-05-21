@@ -137,6 +137,33 @@
             </div>
         </form>
     </div>
+
+
+<div class="relative z-10 hidden" id="modal" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+
+  <div class="fixed inset-0 z-10 overflow-y-auto font-family-Cairo">
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative block md:overflow-hidden lg:overflow-hidden xl:overflow-hidden transform rounded-lg bg-white self-center text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+            <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                <div class="mt-3 text-center sm:mt-0 sm:text-left flex flex-col items-center">
+                    <h3 class="text-center font-semibold leading-4 mb-4 text-gray-900 text-lg" id="modal-title">الشروط والأحكام</h3>
+                    <p class="mt-2 border-[.5px] border-gray-500 rounded-sm h-[400px] p-2 text-gray-500 text-md overflow-y-scroll">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quia, voluptas incidunt corporis suscipit aut sunt molestiae quidem distinctio voluptates. Ex expedita animi assumenda, eius quis quam impedit esse voluptatum et facilis ab modi. Fugiat sunt esse ratione itaque aliquid, qui quibusdam, quaerat pariatur illum repellat corporis. Eligendi ut sapiente officia, odio modi minus? Fuga suscipit nam voluptatibus, nihil corporis alias eius, et facere recusandae eum in! Voluptate, ipsam maxime rem similique adipisci, qui eveniet reiciendis, libero nam alias minima. Ducimus vero quos fuga assumenda. Et placeat tempore provident dolorem sit ratione voluptate neque, sint impedit doloribus ab libero! Praesentium possimus explicabo repellendus aliquam eligendi ad, voluptas pariatur vitae distinctio modi ea eos tenetur deserunt ut placeat non aliquid incidunt quisquam itaque? Nulla voluptates harum numquam aut voluptatem quis tempora error magnam, ab veritatis dolor porro earum debitis hic. Doloribus necessitatibus quidem cupiditate dolore architecto doloremque repudiandae, ut, est, illo libero aut natus eligendi tenetur vero odio. Ullam est totam mollitia doloribus magnam illo atque nemo tenetur inventore veniam sint voluptatem ipsam, eos saepe culpa, impedit at nihil corrupti? Reiciendis quam in ut, atque voluptatum beatae vel laborum modi vero ipsum aperiam voluptates! Nulla placeat illum quae iste iusto temporibus sed tempore. Placeat consequatur mollitia saepe iusto pariatur veniam, consectetur autem incidunt voluptatibus recusandae voluptates consequuntur cum, distinctio, reiciendis eveniet eligendi aliquam iste! Repellendus deserunt, vel autem qui saepe at obcaecati itaque quisquam ducimus, placeat magnam voluptate, vero minus sequi error a excepturi neque quas enim nam delectus unde! Praesentium doloribus beatae quidem delectus fuga modi omnis cum vero libero harum voluptate aperiam iusto, perspiciatis laudantium cupiditate. Dicta blanditiis placeat animi totam dolorum aut debitis. Ea quia, in perferendis, nulla tempora nobis sapiente beatae reiciendis error qui placeat aut. Voluptates facilis sapiente in dolore at ut exercitationem nulla ad, unde iusto tenetur molestias natus eaque doloremque ipsa, hic sequi expedita quas repellendus sunt! Eligendi voluptatem beatae, aspernatur optio perspiciatis laboriosam nisi eum nulla voluptate consequatur temporibus reprehenderit provident accusantium alias laudantium! Suscipit necessitatibus quibusdam vero vel. Dicta voluptates natus, nisi esse dolor, animi in enim impedit vero recusandae temporibus nam inventore expedita unde obcaecati similique porro nostrum perferendis. Assumenda quae aspernatur rem numquam in quos cumque nostrum soluta quibusdam odio. Optio vitae doloremque blanditiis inventore non earum, ipsa eligendi illo excepturi, adipisci consectetur, similique modi deleniti dicta temporibus voluptate at! Officiis quidem itaque, voluptates asperiores at hic nisi assumenda perspiciatis ipsam iure dolore, molestias unde suscipit doloremque iste. Est quos animi dolore impedit repellendus. Rem voluptate impedit, est aperiam unde velit ipsum sunt quibusdam consectetur. Architecto illo officiis accusamus! Dicta praesentium quod pariatur repudiandae voluptatibus a eos ducimus magnam. Saepe quod accusantium harum omnis praesentium sequi nulla natus corporis nisi quis nesciunt, nemo minus ab atque ad esse incidunt nam tempora temporibus est quas! Quo corrupti eveniet dolorum, repellendus facere alias ducimus sapiente adipisci sit a blanditiis suscipit ullam ab obcaecati error fuga. Vitae maxime eos accusamus perspiciatis asperiores labore. Dignissimos maiores odio, molestias ea at aliquam illo quos porro cupiditate?
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+            <button type="submit" id="SubmitButton" class="inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto">موافق</button>
+            <button type="button" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="document.getElementById('modal').style.display = 'none'">الغاء</button>
+    </div>
+    </div>
+    </div>
+    </div>
+</div>
+
     {{>footer}}
     <script>
         function RemovePasswordUnseeeyeButton(eyeButton, passwordInput){

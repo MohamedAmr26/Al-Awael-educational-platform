@@ -20,6 +20,8 @@ window.onload = function(){
     const SpecialSymbol = document.querySelector('.SpecialSymbol');
     const eyeButton = document.querySelector('#eyeButton');
 
+    const SubmitButton = document.querySelector('#SubmitButton');
+
     function containsNumbers(str) {
         return /[0-9]/.test(str);
     }
@@ -127,6 +129,7 @@ window.onload = function(){
             CreateErrorMessage(Username, "الأسم يجب ان يكون رباعي, بدون أرقام أو علامات خاصة!");
         }
     })
+    var data = {};
 
     form.onsubmit = function(event){
         event.preventDefault();
@@ -153,7 +156,7 @@ window.onload = function(){
         
 
         // Collect validated input data
-        const data = {
+        data = {
             Username: Username.value,
             phoneNumber: phoneNumber.value,
             personalPicture: personalPicture.files.item(0).name,
@@ -166,6 +169,18 @@ window.onload = function(){
             StudyingSection: StudyingSection.value
         };
 
+        document.querySelector('#modal').style.display = 'block';
+    }
+
+    var Debounce = false;
+
+SubmitButton.addEventListener('click', () =>{
+    if (Object.values(data).length > 0 && Debounce == false){
+        Debounce = true;
+        console.log('sf')
+        setTimeout(() => {
+            Debounce = false;
+        }, 2000);
         // Send it to the server
         fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
             if (result.message){
@@ -179,13 +194,21 @@ window.onload = function(){
                     location.href = "/login";
                     console.log(err);
                 })
-            }else{
-                ErrorMessage1.style.display = "block";
-                ErrorMessage1.innerHTML = 'رقم الهاتف المكتوب مسجل من قبل!'
-                setTimeout(() =>{
-                    ErrorMessage1.style.display = "none";
-                }, 4000)
-            }
-        }).catch(error =>{ console.log(error)})
-    }
+                }else{
+                    ErrorMessage1.style.display = "block";
+                    ErrorMessage1.innerHTML = 'رقم الهاتف المكتوب مسجل من قبل!'
+                    setTimeout(() =>{
+                        ErrorMessage1.style.display = "none";
+                    }, 4000)
+                }
+            }).catch(error =>{ console.log(error)})
+        }else if(Object.values(data).length <= 0){
+            document.querySelector('#modal').style.display = 'none';
+            ErrorMessage1.style.display = "block";
+            ErrorMessage1.innerHTML = 'حدث خطأ ما, حاول لاحقاً'
+            setTimeout(() =>{
+                ErrorMessage1.style.display = "none";
+            }, 4000)
+        }
+    })
 }
