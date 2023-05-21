@@ -195,6 +195,7 @@ SubmitButton.addEventListener('click', () =>{
                     console.log(err);
                 })
                 }else{
+                    document.querySelector('#modal').style.display = 'none';
                     ErrorMessage1.style.display = "block";
                     ErrorMessage1.innerHTML = 'رقم الهاتف المكتوب مسجل من قبل!'
                     setTimeout(() =>{
