@@ -54,9 +54,10 @@
             </div>
             <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
                 <label for="Password" class="block text-sm font-medium leading-6 text-gray-900">كلمة المرور</label>
-                <div class="mt-2">
-                    <input id="Password" maxlength="40" minlength="8" name="Password" type="password" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
-                    <div id="PasswordInstructions" class="hidden mt-2 text-red-500">
+                <div class="mt-2 relative">
+                    <i class="fa-solid fa-eye-slash absolute left-3 top-[20px] -translate-y-1/2 cursor-pointer" id="eyeButton" onclick="RemovePasswordUnseeeyeButton(this, document.getElementById('Password'))"></i>
+                    <input id="Password" maxlength="40" minlength="8" name="Password" type="password" autocomplete="new-password" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                    <div id="PasswordInstructions" class="mt-2 text-red-500">
                         <h4 class="EightLetters relative indent-1.5">اكثر من 8 أحرف</h4>
                         <h4 class="OneNumber relative indent-1.5">وجود رقم واحد علي الاقل</h4>
                         <h4 class="SpecialSymbol relative indent-1.5">وجود علامة خاصة واحدة علي الاقل _ * &</h4>
@@ -138,20 +139,17 @@
     </div>
     {{>footer}}
     <script>
-        var x= 0
-        function RemovePasswordUnsee(){
-            const passwordInput = document.getElementById('passwordInput');
-            const eyeButton = document.getElementsByClassName('eyeButton')[0];
-            if (x == 0){
+        function RemovePasswordUnseeeyeButton(eyeButton, passwordInput){
+            event.preventDefault();
+            if (eyeButton.classList.contains('fa-eye-slash')){
                 passwordInput.type = "text";
-                eyeButton.style.color = "black";
-                x = 1;
+                eyeButton.classList.add('fa-eye');
+                eyeButton.classList.remove('fa-eye-slash');
             }else{
                 passwordInput.type = "password";
-                eyeButton.style.color = "var(--PrimaryIconsColor)";
-                x = 0;
+                eyeButton.classList.remove('fa-eye');
+                eyeButton.classList.add('fa-eye-slash');
             }
-            event.preventDefault();
         }
         function CreateOption(OptionNum){
             const StudyingSection = document.getElementById('StudyingSection');

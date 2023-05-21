@@ -15,10 +15,10 @@ window.onload = function(){
     const StudyingSection = document.querySelector('#StudyingSection');
 
     const ErrorMessage1 = document.querySelector('#ErrorMessage1');
-    const PasswordInstructions = document.querySelector('#PasswordInstructions');
     const EightLetters = document.querySelector('.EightLetters');
     const OneNumber = document.querySelector('.OneNumber');
     const SpecialSymbol = document.querySelector('.SpecialSymbol');
+    const eyeButton = document.querySelector('#eyeButton');
 
     function containsNumbers(str) {
         return /[0-9]/.test(str);
@@ -79,27 +79,29 @@ window.onload = function(){
         }
     }
 
-    Password.addEventListener('focus', () =>{
-        PasswordInstructions.style.display = 'block';
-    })
-    Password.addEventListener('focusout', () =>{
-        PasswordInstructions.style.display = 'none';
-    })
     Password.addEventListener('input', () =>{
+        var root = document.querySelector(':root');
+
         if (Password.value.length >= 8){
             EightLetters.style.color = "green";
+            root.style.setProperty('--EightLetters', 'green');
         }else{
             EightLetters.style.color = "red";
+            root.style.setProperty('--EightLetters', 'red');
         }
         if (containsNumbers(Password.value) == true){
             OneNumber.style.color = "green";
+            root.style.setProperty('--OneNumber', 'green');
         }else{
             OneNumber.style.color = "red";
+            root.style.setProperty('--OneNumber', 'red');
         }
         if (containsSpecialChars(Password.value) == true){
             SpecialSymbol.style.color = "green";
+            root.style.setProperty('--SpecialSymbol', 'green');
         }else{
             SpecialSymbol.style.color = "red";
+            root.style.setProperty('--SpecialSymbol', 'red');
         }
     })
     phoneNumber.addEventListener('input', () =>{
