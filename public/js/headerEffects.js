@@ -8,7 +8,19 @@ const PromiseUserData = new Promise((resolve, reject) =>{
 }).then(UserData => {
     console.log('Welcome ' + UserData.Username + "!");
     ChangeHeaderButton(UserData);
+    CheckIfAccountWithoutTokenCollection(getCookie('token'));
 }).catch(err => console.log(err))
+
+function CheckIfAccountWithoutTokenCollection(token){
+    fetch(`${location.origin}/login/checkToken`, {method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({token})}).then(response => response.json()).then(response =>{
+        if (response.error){
+            document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            location.href = '/';
+        }
+    }).catch(err => {
+        console.log(err);
+    })    
+}
 
 function ChangeHeaderButton(UserData){
     const LoginButtonPC = document.querySelector('#LoginButtonPC');

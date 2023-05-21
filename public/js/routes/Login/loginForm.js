@@ -81,7 +81,7 @@ window.onload = function(){
         }
 
         fetch(`${location.origin}/login/getUser?phoneNumber=${data.phoneNumber}&Password=${data.Password}`, {method: "GET"}).then(response => response.json()).then(response =>{
-            if (response.message){
+            if (response.message || (response.error && response.error === "account with no token")){
                 fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
                     // Save the token to the cookies
                     console.log('yes token' + response.token);
@@ -96,7 +96,7 @@ window.onload = function(){
                 setTimeout(() =>{
                     RemoveErrorMessage(Password);
                 }, 4000)
-            }else if(response.error){
+            }else if(response.error && response.error != "account with no token"){
                 CreateErrorMessage(phoneNumber, response.error);
                 setTimeout(() =>{
                     RemoveErrorMessage(phoneNumber);

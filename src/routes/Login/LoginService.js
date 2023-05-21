@@ -18,24 +18,24 @@ router.get('/getUser', (req, res) =>{
             if (result.token1 != "none" && result.token2 != "none"){
                 res.send({error: "الحد الاقصي للتسجيل هو جهازين فقط!"});
             }else{
-    // Find account with the same phone Number
-    AccountsCollection.findOne({phoneNumber: {$in: [String(phoneNumberInput)]}}).then(result =>{
-        if (result){
-            // Compare passwords
-            bcrypt.compare(PasswordInput, result.Password, (error, result) =>{
-                if (result){ 
-                    res.send({message: "Success", phoneNumber: phoneNumberInput, Password: PasswordInput});
-                }else{
-                    res.send({CompareErr: "كلمة المرور غير صحيحة!"});
-                }
-            })
-        }else{
-            res.send({error: "رقم الهاتف غير مسجل من قبل!"});
-        }
-    })
+                // Find account with the same phone Number
+                AccountsCollection.findOne({phoneNumber: {$in: [String(phoneNumberInput)]}}).then(result =>{
+                    if (result){
+                        // Compare passwords
+                        bcrypt.compare(PasswordInput, result.Password, (error, result) =>{
+                            if (result){ 
+                                res.send({message: "Success", phoneNumber: phoneNumberInput, Password: PasswordInput});
+                            }else{
+                                res.send({CompareErr: "كلمة المرور غير صحيحة!"});
+                            }
+                        })
+                    }else{
+                        res.send({error: "رقم الهاتف غير مسجل من قبل!"});
+                    }
+                })
             }
         }else{
-            res.send({error: "رقم الهاتف غير مسجل من قبل!"});
+            res.send({error: "account with no token"});
         }
     })
 })
@@ -91,7 +91,8 @@ router.post('/generateUserToken', (req, res) =>{
             TokensCollection.insertOne({
                 phoneNumber,
                 token1: token,
-                token2: 'none'
+                token2: 'none',
+                InLecture: false
             })
         }
     })
@@ -111,6 +112,17 @@ router.delete('/getUserByToken', (req, res) => {
                 TokensCollection.updateOne(result, {$set:{token2: 'none'}});
                 res.send({message: 'success'});
             }
+        }else{
+            res.send({error: 'the token is invaild!'});
+        }
+    })
+})
+router.delete('/checkToken', (req, res) => {
+    const token = req.body.token;
+
+    TokensCollection.findOne({$or: [{token1: token},{token2: token}]}).then(result =>{
+        if (result){
+            res.send({message: 'success'});
         }else{
             res.send({error: 'the token is invaild!'});
         }
