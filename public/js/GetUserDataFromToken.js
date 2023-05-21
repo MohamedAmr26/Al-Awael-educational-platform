@@ -20,7 +20,6 @@ if (tokenCookie !== ""){
     GotToken = true;
     // Fetch User data
     fetch(`${location.origin}/login/getUserByToken?token=${tokenCookie}`, {method:"GET"}).then(response => response.json()).then(response =>{
-        //console.log(response)
         FetchUserData = response;
     }).catch(err => {
         console.log('Cannot fetch user data', err)
