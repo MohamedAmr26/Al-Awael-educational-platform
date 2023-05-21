@@ -167,7 +167,16 @@ window.onload = function(){
         // Send it to the server
         fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
             if (result.message){
-                location.href = "/";
+                // Automatic login
+                fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+                    // Save the token to the cookies
+                    console.log('yes token' + response.token);
+                    document.cookie = `token=${response.token}`;
+                    location.href = "/";
+                }).catch(err => {
+                    location.href = "/login";
+                    console.log(err);
+                })
             }else{
                 ErrorMessage1.style.display = "block";
                 ErrorMessage1.innerHTML = 'رقم الهاتف المكتوب مسجل من قبل!'
