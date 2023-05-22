@@ -6,7 +6,8 @@
   "scripts": {
     "test": "jest",
     "start": "node src/app.js",
-    "dev": "nodemon src/app.js -e js,hbs"
+    "dev": "nodemon src/app.js -e js,hbs",
+    "tailwind": "npx tailwindcss -i ./public/css/InputTailwind.css -o ./public/css/OutputTailwind.css --watch"
   },
   "repository": {
     "type": "git",

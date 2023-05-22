@@ -8,35 +8,106 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
     <title>حسابي - منصة الأوائل التعليمية</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/dashboardSheet.css">
 </head>
-<body>
-    <div class="absolute background"></div>
-    <div class="menu flex items-center font-family-Cairo">
+<body class="overflow-x-hidden">
+    {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
+    <div class="fixed background"></div>
+    
+    <div class="menu flex items-center font-family-Cairo mt-[6.5em]">
         <a href="/dashboard/accountData">بيانات الحساب <hr></a>
-        <a href="#">النشاط مؤخراً <hr></a>
+        <a href="/dashboard/latestActivity">النشاط مؤخراً <hr></a>
         <a class="locked">الجدول <hr></a>
         <a href="#">المحفظة <hr></a>
         <a href="#">الباقات <hr></a>
         <a href="#">المواد الدراسية <hr></a>
     </div>
-    <div class="display">
-        {{#if accountData}}
-            <div class="accountDataDisplay font-family-Cairo">
-                <div class="planCard">
-                    <h1 id="planName" class="text-white font-bold">باقة الاوائل الذهبية</h1>
-                    <a href="#"><i class="fa-solid fa-caret-left"></i> للتغيير</a>
-                </div>
-            </div>
+    <div class="display min-h-[90%] mt-[7em]">
+        {{#if latestActivity}}
+            soon!
             <style>
-                .menu a:nth-child(1){
+                .menu a:nth-child(2){
                     color: var(--SelectedColor);
                 }
             </style>
         {{/if}}
+        {{#if accountData}}
+            <div class="accountDataDisplay font-family-Cairo">
+                <div class="planCard relative w-72 h-24 py-4 px-4 bg-gradient-to-r from-[--GoldenPlanColor] mt-10 ml-10 from-40% to-[#948D75] to-100%">
+                    <h1 id="planName" class="mt-2 text-white font-bold text-center text-2xl drop-shadow-md">باقة الاوائل الذهبية</h1>
+                    <a href="#" class="absolute text-[#445CAF] hover:text-[#1F2539]"><i class="fa-solid fa-caret-left"></i> للتغيير</a>
+                </div>
+                <div class="cardsHolder flex flex-row-reverse flex-wrap mt-4 w-[94%] ml-[3%] justify-between md:justify-center xl:justify-between lg:justify-between gap-4">
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">الاسم الرباعي: </span> <span id="Name"></span></h1>
+                </div>
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">الصف الدراسي: </span> <span id="Grade"></span></h1>
+                </div>
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">رقم التليفون: </span> <span id="phoneNumber"></span></h1>
+                </div>
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">رقم ولي الامر: </span> <span id="ParentalPhoneNumber"></span></h1>
+                </div>
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">الشعبة: </span> <span id="Section"></span></h1>
+                </div>
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">قسم اللغة: </span> <span id="LanguageSection"></span></h1>
+                </div>
+                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold ml-5">النوع: </span>
+                        <input type="radio" disabled id="Male"> 
+                        <label for="html">ذكر</label>&nbsp;&nbsp;
+                        <input type="radio" disabled id="Female">
+                        <label for="Female">أنثي</label>
+                    </h1>
+                </div>
+                <div class="card pic bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                    <h1 class="text-2xl"><span class="text-white font-bold">الصورة <i class="fa-solid fa-image-portrait"></i> : </span> <img src="https://gcdnb.pbrd.co/images/1lR7uhWrttwT.png?o=1" class=" w-60" id="PersonalImage"></h1>
+                </div>
+            </div>
+                    <button id="logoutButton" class="bg-red-500 hover:bg-red-700 w-fit ml-2 mt-2 mb-2 rounded-md px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">تسجيل خروج</button>
+            </div>
+            
+            <style>
+                .menu a:nth-child(1){
+                    color: var(--SelectedColor);
+                }
+                .planCard{
+                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+                    border-radius: 15px;
+                }
+                .planCard::before{
+                    content: '';
+                    position: absolute;
+                    border: .5px solid rgba(0, 0, 0, 1);
+                    border-radius: 15px;
+                    width: 95%;
+                    height: 90%;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                }
+            </style>
+        {{/if}}
     </div>
+    {{>footer}}
+    <style>
+        .footer-2{
+            position: absolute;
+            top: 100%;
+            right: 50%;
+            width: 100%;
+            transform: translate(50%, 0);
+            margin-top: 10%;
+        }
+    </style>
 </body>
 
 <script src="js/GetUserDataFromToken.js"></script>
+<script src="js/routes/Dashboard/AccountData.js"></script>
 <script src="js/routes/Dashboard/Logout.js"></script>
 <script src="js/routes/Dashboard/Redirecting.js"></script>

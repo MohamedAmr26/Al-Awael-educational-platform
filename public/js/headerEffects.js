@@ -1,4 +1,4 @@
-const PromiseUserData = new Promise((resolve, reject) =>{
+const PromiseUserDataHeader = new Promise((resolve, reject) =>{
     if (GotToken == false) {reject("There's no token, will not automatic login")};
     setInterval(() => {
         if (FetchUserData != undefined){

@@ -1,7 +1,7 @@
 @import url(DefaultFramework.css);
 
 :root{
-    --SelectedColor: rgb(101, 18, 18);
+    --SelectedColor: rgb(116, 104, 104);
 }
 
 .background{
@@ -27,7 +27,6 @@
 .display{
     position: absolute;
     width: calc(100vw - 23vw);
-    height: 90%;
     left: 35px;
     top: 50%;
 
@@ -87,7 +86,14 @@
     content: 'قريباً ';
     font-size: 50%;
 }
-
+.card{
+    min-width: 500px;
+    text-align: right;
+    max-height: 100px;
+}
+.pic{
+    max-height: fit-content !important;
+}
 @media screen and (min-width: 320px )and (max-width: 430px) { /* Mobiles */
     .menu{
         justify-content: flex-start;
@@ -124,11 +130,16 @@
     }
     .display{
         width: 95%;
-        height: 80%;
+        height: fit-content;
+        padding-bottom: 30px;
         left: 50%;
         top: 15vh;
         transform: translateX(-50%);
-    }    
+    }
+    .card{
+        min-width: 80%;
+        text-align: right;
+    }
 }
 
 @media screen and (min-width: 431px) and (max-width: 1024px) { /*Tablets*/
@@ -166,9 +177,12 @@
     }
     .display{
         width: 95%;
-        height: 80%;
         left: 50%;
         top: 15vh;
         transform: translateX(-50%);
-    }    
+    }
+    .card{
+        min-width: 80%;
+        text-align: right;
+    }
 }

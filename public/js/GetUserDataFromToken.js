@@ -22,9 +22,9 @@ function removeTokenFromDatabase(token){
   })
 }
 
-let FetchUserData
-let GotToken = false;
-const tokenCookie = getCookie('token');
+var FetchUserData
+var GotToken = false;
+var tokenCookie = getCookie('token');
 if (tokenCookie !== ""){
     GotToken = true;
     // Fetch User data
