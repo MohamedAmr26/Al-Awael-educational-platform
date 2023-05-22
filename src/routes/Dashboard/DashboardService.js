@@ -4,10 +4,10 @@ const jwt = require('jsonwebtoken');
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
 
 router.get('/', (req, res) =>{
-    res.render('dashboard.hbs');
+    res.redirect('/dashboard/accountData')
 })
 router.get('/accountData', (req, res) => {
-    res.render('dashboard.hbs', {accountData: 'block'});
+    res.render('dashboard.hbs', {accountData: true});
 })
 
 module.exports = router;

@@ -14,7 +14,11 @@
     --PrimaryColorHalfTransparent: rgba(69, 161, 160, .7);
     --SecondaryColor: #f37f1b;
     --PrimaryDarkerColor: #0d5c63;
-    --SecondaryDarkColor: rgb(184, 103, 32)
+    --SecondaryDarkColor: rgb(184, 103, 32);
+    --GoldenPlanColor: #EDC531;
+    --SilverPlanColor: #ADB5BD;
+    --BronzePlanColor: #A9732A;
+    --DailyPlanColor: #AACDCD;
 }
 
 .font-family-Cairo{

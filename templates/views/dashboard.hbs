@@ -13,7 +13,7 @@
 <body>
     <div class="absolute background"></div>
     <div class="menu flex items-center font-family-Cairo">
-        <a href="#">بيانات الحساب <hr></a>
+        <a href="/dashboard/accountData">بيانات الحساب <hr></a>
         <a href="#">النشاط مؤخراً <hr></a>
         <a class="locked">الجدول <hr></a>
         <a href="#">المحفظة <hr></a>
@@ -21,9 +21,19 @@
         <a href="#">المواد الدراسية <hr></a>
     </div>
     <div class="display">
-        <div class="hidden">
-            sussy hell
-        </div>
+        {{#if accountData}}
+            <div class="accountDataDisplay font-family-Cairo">
+                <div class="planCard">
+                    <h1 id="planName" class="text-white font-bold">باقة الاوائل الذهبية</h1>
+                    <a href="#"><i class="fa-solid fa-caret-left"></i> للتغيير</a>
+                </div>
+            </div>
+            <style>
+                .menu a:nth-child(1){
+                    color: var(--SelectedColor);
+                }
+            </style>
+        {{/if}}
     </div>
 </body>
 

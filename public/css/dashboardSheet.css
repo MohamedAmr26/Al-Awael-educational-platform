@@ -1,5 +1,9 @@
 @import url(DefaultFramework.css);
 
+:root{
+    --SelectedColor: rgb(101, 18, 18);
+}
+
 .background{
     width: 100vw;
     height: 100vh;
@@ -43,7 +47,7 @@
     transition: .2s;
 }
 .menu a:hover:not(.locked){
-    color: rgb(101, 18, 18);
+    color: var(--SelectedColor);
 }
 .menu a:not(.locked)::before{
     content: '';
@@ -59,7 +63,7 @@
 }
 
 .menu a:hover:not(.locked)::before{
-    border-right-color: rgb(101, 18, 18);
+    border-right-color: var(--SelectedColor);
     transform: translateY(-50%) translateX(-40px);
 }
 
