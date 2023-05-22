@@ -10,9 +10,21 @@
     <script src="js/tailwind.js"></script>
     <link rel="stylesheet" href="css/dashboardSheet.css">
 </head>
-<body class="flex justify-center items-center h-screen">
-    <button id="logoutButton" class="border-2 border-black p-2 text-center hover:bg-gray-700 hover:text-white">Log out</button>
-    <script src="js/GetUserDataFromToken.js"></script>
-    <script src="js/routes/Dashboard/Logout.js"></script>
-    <script src="js/routes/Dashboard/Redirecting.js"></script>
+<body>
+    <div class="absolute background"></div>
+    <div class="menu flex items-center font-family-Cairo">
+        <a href="#">بيانات الحساب <hr></a>
+        <a href="#">النشاط مؤخراً <hr></a>
+        <a href="" class="locked">الجدول <hr></a>
+        <a href="#">المحفظة <hr></a>
+        <a href="#">الباقات <hr></a>
+        <a href="#">المواد الدراسية <hr></a>
+    </div>
+    <div class="display">
+
+    </div>
 </body>
+
+<script src="js/GetUserDataFromToken.js"></script>
+<script src="js/routes/Dashboard/Logout.js"></script>
+<script src="js/routes/Dashboard/Redirecting.js"></script>

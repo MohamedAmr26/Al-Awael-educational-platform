@@ -67,41 +67,47 @@ window.onload = function(){
             RemoveErrorMessage(phoneNumber);
         }
     })
-
+    var Debounce = false;
     form.onsubmit = function(event){
         event.preventDefault();
+        
+        if (Debounce == false){
+            Debounce = true;
+            console.log('sf')
+            setTimeout(() => {
+                Debounce = false;
+            }, 2000);
 
-        if (document.getElementById(`phoneNumbermessage`)){
-            return
-        }
-
-        var data = {
-            phoneNumber: phoneNumber.value,
-            Password: Password.value
-        }
-
-        fetch(`${location.origin}/login/getUser?phoneNumber=${data.phoneNumber}&Password=${data.Password}`, {method: "GET"}).then(response => response.json()).then(response =>{
-            if (response.message || (response.error && response.error === "account with no token")){
-                fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
-                    // Save the token to the cookies
-                    console.log('yes token' + response.token);
-                    document.cookie = `token=${response.token}`;
-                    location.href = "/";
-                }).catch(err => {
-                    location.href = "/login";
-                    console.log(err);
-                })
-            }else if (response.CompareErr){
-                CreateErrorMessage(Password, response.CompareErr);
-                setTimeout(() =>{
-                    RemoveErrorMessage(Password);
-                }, 4000)
-            }else if(response.error && response.error != "account with no token"){
-                CreateErrorMessage(phoneNumber, response.error);
-                setTimeout(() =>{
-                    RemoveErrorMessage(phoneNumber);
-                }, 4000)
+            if (document.getElementById(`phoneNumbermessage`)){return}
+    
+            var data = {
+                phoneNumber: phoneNumber.value,
+                Password: Password.value
             }
-        }).catch(err => console.log(err))
+    
+            fetch(`${location.origin}/login/getUser?phoneNumber=${data.phoneNumber}&Password=${data.Password}`, {method: "GET"}).then(response => response.json()).then(response =>{
+                if (response.message || (response.error && response.error === "account with no token")){
+                    fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+                        // Save the token to the cookies
+                        console.log('yes token' + response.token);
+                        document.cookie = `token=${response.token}`;
+                        location.href = "/";
+                    }).catch(err => {
+                        location.href = "/login";
+                        console.log(err);
+                    })
+                }else if (response.CompareErr){
+                    CreateErrorMessage(Password, response.CompareErr);
+                    setTimeout(() =>{
+                        RemoveErrorMessage(Password);
+                    }, 4000)
+                }else if(response.error && response.error != "account with no token"){
+                    CreateErrorMessage(phoneNumber, response.error);
+                    setTimeout(() =>{
+                        RemoveErrorMessage(phoneNumber);
+                    }, 4000)
+                }
+            }).catch(err => console.log(err))    
+        }
     }
 }

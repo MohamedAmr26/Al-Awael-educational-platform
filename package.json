@@ -4,7 +4,7 @@
   "description": "platform packages",
   "main": "index.js",
   "scripts": {
-    "test": "",
+    "test": "jest",
     "start": "node src/app.js",
     "dev": "nodemon src/app.js -e js,hbs"
   },
@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/MohamedAmr26/Al-Awael-educational-platform/tree/al-awael-educational-platform#readme",
   "devDependencies": {
+    "jest": "^29.5.0",
     "nodemon": "^2.0.22"
   },
   "dependencies": {
