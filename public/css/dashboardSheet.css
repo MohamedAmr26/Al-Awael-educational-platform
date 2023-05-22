@@ -43,7 +43,7 @@
     transition: .2s;
 }
 .menu a:hover:not(.locked){
-    color: gray;
+    color: rgb(101, 18, 18);
 }
 .menu a:not(.locked)::before{
     content: '';
@@ -59,7 +59,7 @@
 }
 
 .menu a:hover:not(.locked)::before{
-    border-right-color: gray;
+    border-right-color: rgb(101, 18, 18);
     transform: translateY(-50%) translateX(-40px);
 }
 
@@ -76,6 +76,12 @@
 
 .locked{
     cursor:default;
+    color: rgb(202, 202, 202);
+    user-select: none;
+}
+.locked::after{
+    content: 'قريباً ';
+    font-size: 50%;
 }
 
 @media screen and (min-width: 320px )and (max-width: 430px) { /* Mobiles */

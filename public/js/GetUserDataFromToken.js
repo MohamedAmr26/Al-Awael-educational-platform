@@ -34,7 +34,6 @@ if (tokenCookie !== ""){
         removeTokenFromDatabase(tokenCookie);
       }else{
         FetchUserData = response;
-        console.log('Normal');
       }
     }).catch(err => {
         location.href = "/";

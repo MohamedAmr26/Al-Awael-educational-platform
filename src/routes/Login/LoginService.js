@@ -72,8 +72,8 @@ router.post('/generateUserToken', (req, res) =>{
     const phoneNumber = req.body.phoneNumber;
     var date = new Date();
     date.setDate(date.getDate());
-    
-    const token = jwt.sign({phoneNumber, CreationDate: format(date, 'MM/dd/yyyy')}, process.env.JWT_SECRET_KEY);
+    var NewDate = format(date, 'MM/dd/yyyy');
+    const token = jwt.sign({phoneNumber, CreationDate: NewDate}, process.env.JWT_SECRET_KEY);
 
     //Add token to mongodb
     TokensCollection.findOne({phoneNumber: {$in: [String(phoneNumber)]}}).then(result =>{

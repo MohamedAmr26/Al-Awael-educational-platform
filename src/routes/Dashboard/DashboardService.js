@@ -6,8 +6,8 @@ const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = re
 router.get('/', (req, res) =>{
     res.render('dashboard.hbs');
 })
-//router.delete('/logout', (req, res) => {
-
-//})
+router.get('/accountData', (req, res) => {
+    res.render('dashboard.hbs', {accountData: 'block'});
+})
 
 module.exports = router;
