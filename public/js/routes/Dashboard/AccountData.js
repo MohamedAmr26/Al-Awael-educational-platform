@@ -15,10 +15,10 @@ const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
     const Male = document.querySelector('#Male');
     const Female = document.querySelector('#Female');
 
-    Name.innerHTML = UserData.Username;
-    phoneNumber.innerHTML = UserData.phoneNumber;
-    ParentalPhoneNumber.innerHTML = UserData.ParentalphoneNumber;
-    LanguageSection.innerHTML = UserData.LanguageSection;
+    Name.textContent = UserData.Username;
+    phoneNumber.textContent = UserData.phoneNumber;
+    ParentalPhoneNumber.textContent = UserData.ParentalphoneNumber;
+    LanguageSection.textContent = UserData.LanguageSection;
 
     if (UserData.Gender === "Male"){
         Male.removeAttribute('disabled');
@@ -30,58 +30,58 @@ const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
 
     switch(UserData.Grade){
         case "middleFirst":
-            Grade.innerHTML = "الأول الاعدادي";
+            Grade.textContent = "الأول الاعدادي";
             break;
         case "middleSecond":
-            Grade.innerHTML = "الثاني الاعدادي";
+            Grade.textContent = "الثاني الاعدادي";
             break;
         case "middleThird":
-            Grade.innerHTML = "الثالث الاعدادي";
+            Grade.textContent = "الثالث الاعدادي";
             break;
         case "secondaryOne":
-            Grade.innerHTML = "الأول الثانوي";
+            Grade.textContent = "الأول الثانوي";
             break;
         case "secondaryTwo":
-            Grade.innerHTML = "الثاني الثانوي";
+            Grade.textContent = "الثاني الثانوي";
             break;
         case "secondaryThree":
-            Grade.innerHTML = "الثالث الثانوي";
+            Grade.textContent = "الثالث الثانوي";
             break;
         default:
-            Grade.innerHTML = "لا يمكن التحديد";
+            Grade.textContent = "لا يمكن التحديد";
             break;
     }
 
     switch(UserData.StudyingSection){
         case "General":
-            Section.innerHTML = "عامة";
+            Section.textContent = "عامة";
             break;
         case "Scientific":
-            Section.innerHTML = "علمي";
+            Section.textContent = "علمي";
             break;
         case "Cultural":
-            Section.innerHTML = "أدبي";
+            Section.textContent = "أدبي";
             break;
         case "Scientific_Mathmatics":
-            Section.innerHTML = "علمي رياضة";
+            Section.textContent = "علمي رياضة";
             break;
         case "Scientific_Science":
-            Section.innerHTML = "علمي علوم";
+            Section.textContent = "علمي علوم";
             break;    
         default:
-            Section.innerHTML = "لا يمكن التحديد";
+            Section.textContent = "لا يمكن التحديد";
             break;
     }
 
     switch(UserData.LanguageSection){
         case "Arabic":
-            LanguageSection.innerHTML = "عربي";
+            LanguageSection.textContent = "عربي";
             break;
         case "English":
-            LanguageSection.innerHTML = "لغات";
+            LanguageSection.textContent = "لغات";
             break;
         default:
-            LanguageSection.innerHTML = "لا يمكن التحديد";
+            LanguageSection.textContent = "لا يمكن التحديد";
             break;
     }
 

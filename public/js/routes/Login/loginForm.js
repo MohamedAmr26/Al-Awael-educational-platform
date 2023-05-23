@@ -13,7 +13,7 @@ window.onload = function(){
         const label = document.createElement('label');
         input.parentElement.appendChild(label);
         label.setAttribute('for', input.id);
-        label.innerHTML = message;
+        label.textContent = message;
         label.id = input.id + "message";
         label.className = "text-red-500 mt-1";
     }

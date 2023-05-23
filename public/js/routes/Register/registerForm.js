@@ -70,7 +70,7 @@ window.onload = function(){
         const label = document.createElement('label');
         input.parentElement.appendChild(label);
         label.setAttribute('for', input.id);
-        label.innerHTML = message;
+        label.textContent = message;
         label.id = input.id + "message";
         label.className = "text-red-500 mt-1";
     }
@@ -197,7 +197,7 @@ SubmitButton.addEventListener('click', () =>{
                 }else{
                     document.querySelector('#modal').style.display = 'none';
                     ErrorMessage1.style.display = "block";
-                    ErrorMessage1.innerHTML = 'رقم الهاتف المكتوب مسجل من قبل!'
+                    ErrorMessage1.textContent = 'رقم الهاتف المكتوب مسجل من قبل!'
                     setTimeout(() =>{
                         ErrorMessage1.style.display = "none";
                     }, 4000)
@@ -206,7 +206,7 @@ SubmitButton.addEventListener('click', () =>{
         }else if(Object.values(data).length <= 0){
             document.querySelector('#modal').style.display = 'none';
             ErrorMessage1.style.display = "block";
-            ErrorMessage1.innerHTML = 'حدث خطأ ما, حاول لاحقاً'
+            ErrorMessage1.textContent = 'حدث خطأ ما, حاول لاحقاً'
             setTimeout(() =>{
                 ErrorMessage1.style.display = "none";
             }, 4000)

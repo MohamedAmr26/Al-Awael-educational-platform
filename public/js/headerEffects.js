@@ -36,8 +36,8 @@ function ChangeHeaderButton(UserData){
     UserButtonMobile.style.display = "block";
 
     var name = String(UserData.Username.split(" ")[0] + " " + UserData.Username.split(" ")[1]);
-    UserButtonPC.innerHTML = "أهلاً"+ " " + name;
-    UserButtonMobile.innerHTML = "أهلاً" + " " + name;
+    UserButtonPC.textContent = "أهلاً"+ " " + name;
+    UserButtonMobile.textContent = "أهلاً" + " " + name;
 }
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.querySelector('#mobile_menu');
