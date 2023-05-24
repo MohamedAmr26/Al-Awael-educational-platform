@@ -1,5 +1,5 @@
-const { MongoClient, ServerApiVersion } = require("mongodb");
-const uri = "mongodb+srv://mohamed:CUyOCagc0q0tOh0N@alwael.mjcyyw2.mongodb.net/";
+const { MongoClient, ServerApiVersion, ObjectId} = require("mongodb");
+const uri = "mongodb+srv://Render:3QRgSWUwBxUcKfnX@alwael.mjcyyw2.mongodb.net/";
 const client = new MongoClient(uri,  {
     serverApi: {
         version: ServerApiVersion.v1,
@@ -9,8 +9,10 @@ const client = new MongoClient(uri,  {
 }
 );
 const Alwael_Users_Database = client.db('Alwael_Users_Database');
+const Admins_Database = client.db('Admins');
 const AccountsCollection = Alwael_Users_Database.collection('Accounts');
 const TokensCollection = Alwael_Users_Database.collection('Tokens');
+const WalletRequestsCollection = Admins_Database.collection('WalletRequests');
+const ID = ObjectId;
 
-
-module.exports = {client, Alwael_Users_Database, AccountsCollection, TokensCollection};
+module.exports = {client, Alwael_Users_Database, AccountsCollection, TokensCollection, WalletRequestsCollection, ID};

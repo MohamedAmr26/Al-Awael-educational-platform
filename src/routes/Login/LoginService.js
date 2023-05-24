@@ -59,10 +59,11 @@ router.get('/getUserByToken', (req, res) =>{
                         Gorvernate: result.Gorvernate,
                         LanguageSection: result.LanguageSection,
                         Grade: result.Grade,
-                        StudyingSection: result.StudyingSection
+                        StudyingSection: result.StudyingSection,
+                        WalletBalance: result.WalletBalance
                     })
                 }else{
-                    res.redirect('/');
+                    res.send({DeleteToken: true})
                 }
             })
         }

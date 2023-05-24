@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - Wallet Requests</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+</head>
+<body>
+    <div id="Locker" class="hidden w-[100vw] h-[100vh] fixed z-50 bg-red-200 top-0 right-0 bg-opacity-25"><span style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size: 2em; font-weight: bold; color:red;">Loading</span></div>
+    <div class="flex flex-wrap justify-center items-center gap-4 mt-10">
+        {{#each response}}
+        <div class="card px-4 py-2 rounded-md w-fit bg-[--PrimaryColor] font-bold font-family-Cairo text-right text-[1.5em]">
+            <h1>أسم الطالب: <span id="Username">{{this.Username}}</span></h1><br>
+            <h1>رقم فودافون كاش المنصة: <span id="SendingNumber">{{this.SendingPhoneNumber}}</span></h1><br>
+            <h1>الرقم المرْسل: <span id="SenderNumber">{{this.SenderPhoneNumber}}</span></h1><br>
+            <h1>المبلغ: <span id="Amount">{{this.Amount}}</span></h1><br>
+            <h1 id="phoneNumber" class="hidden">{{this.phoneNumber}}</h1>
+            <h1 id="ObjectId" class="hidden">{{this._id}}</h1>
+            <h1>تاريخ الطلب: <span id="Amount">{{formatDate this.CreationDate}}</span></h1><br>
+            <button class="DepositButton mb-2 bg-white hover:bg-gray-300 flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">ايداع</button>
+            <button class="RejectButton bg-white hover:bg-gray-300 flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">رفض</button>
+        </div>
+        {{/each}}
+    </div>
+</body>
+
+<script src="js/routes/Admin/DepositButton.js"></script>

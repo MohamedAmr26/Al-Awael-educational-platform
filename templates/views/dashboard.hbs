@@ -19,15 +19,50 @@
         <a href="/dashboard/accountData">بيانات الحساب <hr></a>
         <a href="/dashboard/latestActivity">النشاط مؤخراً <hr></a>
         <a class="locked">الجدول <hr></a>
-        <a href="#">المحفظة <hr></a>
+        <a href="/dashboard/wallet">المحفظة <hr></a>
         <a href="#">الباقات <hr></a>
         <a href="#">المواد الدراسية <hr></a>
     </div>
     <div class="display min-h-[90%] mt-[7em]">
-        {{#if latestActivity}}
-            soon!
+        {{#if wallet}}
+            <div class="planCard noOutline relative w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] mt-10 ml-10 from-10% to-[#948D75] to-100%">
+                <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance"></span></h1>
+            </div>
+            <div class="flex flex-col items-center mt-4">
+                <h1 class="font-family-Cairo font-bold title2">إيداع المحفظة (فودافون كاش)</h1>
+                <form id="depositForm" action="/admin/walletRequests" class="font-family-Cairo mt-10" method="post">
+                    <label for="SendingPhoneNumber" class="block text-2xl font-medium text-right leading-6 text-gray-900">: الرقم</label>
+                    <div class="mt-4 w-[20em]">
+                        <select id="SendingPhoneNumber" name="SendingPhoneNumber" required class="block bg-[--PrimaryColor] w-full rounded-md border-0 py-1 px-1.5 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 sm:text-sm sm:leading-6 text-right">
+                            <option value="01211137847">01211137847</option>
+                            <option value="01556505133">01556505133</option>
+                        </select>
+                    </div>
+                    <br>
+                    <input id="phoneNumberInput" name="phoneNumber" type="text" class="hidden">
+                    <input id="AccUsername" name="Username" type="text" class="hidden">
+                    <label for="SenderPhoneNumber" class="block text-2xl font-medium text-right leading-6 text-gray-900">: رقم المرسل</label>
+                    <div class="mt-4 w-[20em]">
+                        <input id="SenderPhoneNumber" placeholder="ضع الرقم هنا" name="SenderPhoneNumber" minlength="11" maxlength="11" type="tel" required class="block bg-[--PrimaryColor] w-full rounded-md border-0 py-1 px-1.5 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-white focus:ring-2 sm:text-sm sm:leading-6 text-right appearance-none">
+                    </div>
+                    <br>
+                    <label for="Amount" class="block text-2xl font-medium text-right leading-6 text-gray-900">: المبلغ</label>
+                    <div class="mt-4 w-[20em]">
+                        <input id="Amount" placeholder="ضع المبلغ هنا" name="Amount" minlength="2" maxlength="40" type="text" required class="block bg-[--PrimaryColor] w-full rounded-md border-0 py-1 px-1.5 text-white shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-white focus:ring-2 sm:text-sm sm:leading-6 text-right appearance-none">
+                    </div>
+                    <br><br>
+                    <div class="w-36 mr-auto ml-auto">
+                        <button type="submit" id="FormSubmitButton" class="bg-[--PrimaryColor] hover:bg-[--PrimaryDarkerColor] flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">ايداع</button>
+                    </div>
+                    <br><br>
+                </form>
+                <img src="https://gcdnb.pbrd.co/images/jlkxwOHVfB3g.png?o=1" class="w-[20em]">
+            </div>
             <style>
-                .menu a:nth-child(2){
+                .menu a:not(.menu a:nth-child(4)){
+                    color: black;
+                }
+                .menu a:nth-child(4){
                     color: var(--SelectedColor);
                 }
             </style>
@@ -39,25 +74,25 @@
                     <a href="#" class="absolute text-[#445CAF] hover:text-[#1F2539]"><i class="fa-solid fa-caret-left"></i> للتغيير</a>
                 </div>
                 <div class="cardsHolder flex flex-row-reverse flex-wrap mt-4 w-[94%] ml-[3%] justify-between md:justify-center xl:justify-between lg:justify-between gap-4">
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70	px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الاسم الرباعي: </span> <span id="Name"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الصف الدراسي: </span> <span id="Grade"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">رقم التليفون: </span> <span id="phoneNumber"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">رقم ولي الامر: </span> <span id="ParentalPhoneNumber"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الشعبة: </span> <span id="Section"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">قسم اللغة: </span> <span id="LanguageSection"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold ml-5">النوع: </span>
                         <input type="radio" disabled id="Male"> 
                         <label for="html">ذكر</label>&nbsp;&nbsp;
@@ -65,49 +100,26 @@
                         <label for="Female">أنثي</label>
                     </h1>
                 </div>
-                <div class="card pic bg-[#D3534B] px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card pic bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الصورة <i class="fa-solid fa-image-portrait"></i> : </span> <img src="https://gcdnb.pbrd.co/images/1lR7uhWrttwT.png?o=1" class=" w-60" id="PersonalImage"></h1>
                 </div>
             </div>
                     <button id="logoutButton" class="bg-red-500 hover:bg-red-700 w-fit ml-2 mt-2 mb-2 rounded-md px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">تسجيل خروج</button>
             </div>
-            
             <style>
+                .menu a:not(.menu a:nth-child(1)){
+                    color: black;
+                }
                 .menu a:nth-child(1){
                     color: var(--SelectedColor);
                 }
-                .planCard{
-                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-                    border-radius: 15px;
-                }
-                .planCard::before{
-                    content: '';
-                    position: absolute;
-                    border: .5px solid rgba(0, 0, 0, 1);
-                    border-radius: 15px;
-                    width: 95%;
-                    height: 90%;
-                    top: 50%;
-                    left: 50%;
-                    transform: translate(-50%, -50%);
-                }
             </style>
-        {{/if}}
+            {{/if}}
     </div>
-    {{>footer}}
-    <style>
-        .footer-2{
-            position: absolute;
-            top: 100%;
-            right: 50%;
-            width: 100%;
-            transform: translate(50%, 0);
-            margin-top: 10%;
-        }
-    </style>
 </body>
 
 <script src="js/GetUserDataFromToken.js"></script>
 <script src="js/routes/Dashboard/AccountData.js"></script>
 <script src="js/routes/Dashboard/Logout.js"></script>
 <script src="js/routes/Dashboard/Redirecting.js"></script>
+<script src="js/routes/Dashboard/DepositFormValidation.js"></script>

@@ -27,7 +27,8 @@ router.post('/createUser', (req, res) =>{
                             Gorvernate: ParsedBody.Gorvernate,
                             LanguageSection: ParsedBody.LanguageSection,
                             Grade: ParsedBody.Grade,
-                            StudyingSection: ParsedBody.StudyingSection
+                            StudyingSection: ParsedBody.StudyingSection,
+                            WalletBalance: 0
                         });
                     }else if (result.length === 1){
                         res.send({error: "Account already exists in database!"});

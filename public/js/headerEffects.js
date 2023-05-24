@@ -11,17 +11,25 @@ const PromiseUserDataHeader = new Promise((resolve, reject) =>{
     CheckIfAccountWithoutTokenCollection('token');
 }).catch(err => console.log(err))
 
+var db = false;
 function CheckIfAccountWithoutTokenCollection(tokenName){
     if (getCookie(tokenName) == "") {return};
-    const token = getCookie(tokenName);
-    fetch(`${location.origin}/login/checkToken`, {method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({token})}).then(response => response.json()).then(response =>{
-        if (response.error){
-            removeTokenFromDatabase(token);
-            location.href = '/';
-        }
-    }).catch(err => {
-        console.log(err);
-    })    
+    if (db == false){
+        db = true;
+        setTimeout(() => {
+            const token = getCookie(tokenName);
+            fetch(`${location.origin}/login/checkToken`, {method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({token})}).then(response => response.json()).then(response =>{
+                if (response.error){
+                    removeTokenFromDatabase(token ,true);
+                    location.href = '/';
+                }
+                db = false;
+            }).catch(err => {
+                console.log(err);
+                db = false;
+            })
+        }, 500);    
+    }
 }
 
 function ChangeHeaderButton(UserData){

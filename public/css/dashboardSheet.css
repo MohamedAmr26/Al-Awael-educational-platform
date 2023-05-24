@@ -94,6 +94,53 @@
 .pic{
     max-height: fit-content !important;
 }
+.menu a:nth-child(1){
+    color: var(--SelectedColor);
+}
+.planCard{
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 15px;
+}
+.planCard:not(.noOutline)::before{
+    content: '';
+    position: absolute;
+    border: .5px solid rgba(0, 0, 0, 1);
+    border-radius: 15px;
+    width: 95%;
+    height: 90%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.title2{
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    font-size: 2em;
+}
+.LockEffect{
+    background-color: red;
+    color: black;
+    position: relative;
+}
+.LockEffect:hover{
+    background-color: red;
+    color: black;
+}
+.LockEffect::after{
+    content: '(30 secs)';
+    position: absolute;
+    right: -80%;
+}
+#WalletBalance{
+    user-select: none;
+}
+#WalletBalance::after{
+    content: "جنية";
+    position: absolute;
+    font-size: .5em;
+}
+#SendingPhoneNumber ,#SenderPhoneNumber, #Amount{
+    font-size: 1.5em;
+}
 @media screen and (min-width: 320px )and (max-width: 430px) { /* Mobiles */
     .menu{
         justify-content: flex-start;
@@ -140,6 +187,9 @@
         min-width: 80%;
         text-align: right;
     }
+    .title2{
+        font-size: 1.5em;
+    }    
 }
 
 @media screen and (min-width: 431px) and (max-width: 1024px) { /*Tablets*/

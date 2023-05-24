@@ -13,7 +13,8 @@ function getCookie(cname) {
     }
     return "";
 }
-function removeTokenFromDatabase(token){
+function removeTokenFromDatabase(token, yes){
+  if (yes){document.cookie = "yeah=true;"}
   document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
   fetch(`${location.origin}/login/getUserByToken`, {method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({token})}).then(response => response.json()).then(response =>{
     console.log(response);
@@ -32,7 +33,10 @@ if (tokenCookie !== ""){
       if (response.TokenExpired){
         console.log('Token expired', err)
         removeTokenFromDatabase(tokenCookie);
-      }else{
+      }else if(response.DeleteToken){
+        removeTokenFromDatabase(tokenCookie);
+      }
+      else if(response.Username){
         FetchUserData = response;
       }
     }).catch(err => {
