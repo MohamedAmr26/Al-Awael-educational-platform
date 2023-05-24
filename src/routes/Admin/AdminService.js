@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, WalletRequestsCollection, ID} = require('../../mongoDB');
-/*yeh*/
+/*yeah*/
 router.get('/walletRequests', (req, res) => {
     WalletRequestsCollection.find({}).toArray().then(response => {
         res.render('WalletRequests.hbs', {response});
