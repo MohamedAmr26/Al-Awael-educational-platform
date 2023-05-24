@@ -9,7 +9,19 @@ const PromiseUserDataHeader = new Promise((resolve, reject) =>{
     console.log('Welcome ' + UserData.Username + "!");
     ChangeHeaderButton(UserData);
     CheckIfAccountWithoutTokenCollection('token');
+    StopLoading();
 }).catch(err => console.log(err))
+
+function StopLoading(){
+    if (document.querySelector('.LoadingHolder')){
+        setTimeout(() => {
+            document.querySelector('.LoadingHolder').classList.add('Hide');
+            setTimeout(() => {
+                document.querySelector('.LoadingHolder').remove();
+            }, 700);
+        }, 1000);
+    }
+}
 
 var db = false;
 function CheckIfAccountWithoutTokenCollection(tokenName){

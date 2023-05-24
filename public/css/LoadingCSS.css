@@ -1,0 +1,64 @@
+  .strand {
+    position: relative;
+    width: 15px;
+    height: 40px;
+    animation: fadeIn 1s forwards;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .top, .bottom{
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 12px;
+    width: 12px;
+    border-radius: 100%;
+    animation: 3s move infinite ease-in-out;
+  }
+  .Hide{
+    animation: .7s hiding ease-in-out;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes hiding{
+    0%{opacity: 1;}
+    100%{opacity: 0;}
+  }
+
+  @keyframes move {
+    0% {
+      background-color: #45a1a0;
+      top: 100%;
+      z-index: -3;
+    }
+    25% { 
+      height: 8px;
+      width: 8px;
+      background-color: #AACDCD;
+      z-index: -3;
+    }
+    50% {
+      background-color: #45a1a0;
+      top: 0%;
+      z-index: -3;
+    }
+    75% {
+      height: 12px;
+      width: 12px;
+      background-color: rgba(69, 161, 160, .7);
+      z-index: 3;
+    }
+    100% {
+      top: 100%;
+      background-color: #45a1a0;
+      z-index: 3;
+    }
+  }
