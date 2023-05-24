@@ -141,6 +141,11 @@
 #SendingPhoneNumber ,#SenderPhoneNumber, #Amount{
     font-size: 1.5em;
 }
+select, input:focus{
+    outline: 0;
+    border: 0;
+}
+
 @media screen and (min-width: 320px )and (max-width: 430px) { /* Mobiles */
     .menu{
         justify-content: flex-start;

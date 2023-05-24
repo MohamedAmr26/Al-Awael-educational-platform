@@ -636,12 +636,20 @@ video {
   left: 0.75rem;
 }
 
+.left-\[15px\] {
+  left: 15px;
+}
+
 .left-\[25\%\] {
   left: 25%;
 }
 
 .right-0 {
   right: 0px;
+}
+
+.right-\[10px\] {
+  right: 10px;
 }
 
 .top-0 {
@@ -654,6 +662,14 @@ video {
 
 .top-\[20px\] {
   top: 20px;
+}
+
+.top-\[50\%\] {
+  top: 50%;
+}
+
+.top-\[55\%\] {
+  top: 55%;
 }
 
 .isolate {
@@ -2466,6 +2482,10 @@ video {
   padding-bottom: 2rem;
 }
 
+.pr-12 {
+  padding-right: 3rem;
+}
+
 .pr-2 {
   padding-right: 0.5rem;
 }
@@ -2587,6 +2607,14 @@ video {
 
 .text-\[1em\] {
   font-size: 1em;
+}
+
+.text-\[2\.25em\] {
+  font-size: 2.25em;
+}
+
+.text-\[2em\] {
+  font-size: 2em;
 }
 
 .text-\[3em\] {
@@ -3135,6 +3163,16 @@ video {
   transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
+.placeholder\:text-gray-200::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(229 231 235 / var(--tw-text-opacity));
+}
+
+.placeholder\:text-gray-200::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(229 231 235 / var(--tw-text-opacity));
+}
+
 .placeholder\:text-gray-400::-moz-placeholder {
   --tw-text-opacity: 1;
   color: rgb(156 163 175 / var(--tw-text-opacity));
@@ -3143,16 +3181,6 @@ video {
 .placeholder\:text-gray-400::placeholder {
   --tw-text-opacity: 1;
   color: rgb(156 163 175 / var(--tw-text-opacity));
-}
-
-.placeholder\:text-white::-moz-placeholder {
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
-}
-
-.placeholder\:text-white::placeholder {
-  --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
 }
 
 .hover\:bg-\[--PrimaryDarkerColor\]:hover {
