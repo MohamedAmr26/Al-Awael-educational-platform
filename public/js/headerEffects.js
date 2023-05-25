@@ -15,10 +15,14 @@ const PromiseUserDataHeader = new Promise((resolve, reject) =>{
 function StopLoading(){
     if (document.querySelector('.LoadingHolder')){
         setTimeout(() => {
-            document.querySelector('.LoadingHolder').classList.add('Hide');
-            setTimeout(() => {
-                document.querySelector('.LoadingHolder').remove();
-            }, 700);
+            if (document.querySelector('.LoadingHolder')){
+                document.querySelector('.LoadingHolder').classList.add('Hide');
+                setTimeout(() => {
+                    if (document.querySelector('.LoadingHolder')){
+                        document.querySelector('.LoadingHolder').remove();
+                    }
+                }, 700);    
+            }
         }, 1000);
     }
 }

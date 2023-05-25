@@ -1,0 +1,51 @@
+@import url(DefaultFramework.css);
+
+.background{
+    width: 100vw;
+    height: 100vh;
+    background-image: url(https://gcdnb.pbrd.co/images/JReUwDVzB0US.png?o=1);
+    background-size: contain;
+}
+.card{
+    filter: drop-shadow(0px 3.77223px 3.77223px rgba(0, 0, 0, 0.25));
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}.SubjectName{user-select: none;}
+.card:hover .SubjectName::after{
+    width: 40%;
+}
+.SubjectName::after{
+    content: '';
+    position: absolute;
+
+    width: 0%;
+    height: 2px;
+    background-color: #ffffff;
+
+    bottom: -4px;
+    right: 50%;
+    transform: translateX(50%);
+    transition: .22s;
+}
+
+.NameHolder{z-index: 5;}
+.ImageHolder{
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    transition: .2s;
+}
+.card:hover .ImageHolder{
+    transform: scale(1.2) rotateZ(7deg);
+    filter: blur(.4px);
+}
+
+.Title{
+    background: #BEC8D9;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 50px;
+}
+.Title h1{
+    text-shadow: 0px 3.77223px 2.82918px rgba(0, 0, 0, 0.25);
+}

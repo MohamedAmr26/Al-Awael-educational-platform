@@ -9,6 +9,7 @@ const client = require('./mongoDB');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
 const dashboardRoute = require('./routes/Dashboard/DashboardService');
+const SubjectsRoute = require('./routes/Subjects/SubjectsService');
 const adminRoute = require('./routes/Admin/AdminService');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 
@@ -36,6 +37,7 @@ app.use('/login', loginRoute);
 app.use('/register', registerRoute);
 app.use('/dashboard', dashboardRoute);
 app.use('/admin', adminRoute);
+app.use('/mySubjects', SubjectsRoute);
 
 app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));

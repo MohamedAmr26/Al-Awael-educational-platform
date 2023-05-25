@@ -1,0 +1,197 @@
+[{
+  "_id": {
+    "$oid": "646e8c7bffa505cb2a1507c1"
+  },
+  "Grade": "1P",
+  "LanguageSection": "Arabic",
+  "Subjects": {
+    "1PArabic1T": true,
+    "1PEnglish1T": true,
+    "1PSocialStudies1T": true,
+    "1PMathmatics1TAR": true,
+    "1PScience1TAR": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8d1fffa505cb2a1507c3"
+  },
+  "Grade": "1P",
+  "LanguageSection": "English",
+  "Subjects": {
+    "1PArabic1T": true,
+    "1PEnglish1T": true,
+    "1PSocialStudies1T": true,
+    "1PMathmatics1TEN": true,
+    "1PScience1TEN": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8d4effa505cb2a1507c4"
+  },
+  "Grade": "2P",
+  "LanguageSection": "English",
+  "Subjects": {
+    "2PArabic1T": true,
+    "2PEnglish1T": true,
+    "2PScience1TEN": true,
+    "2PMathmatics1TEN": true,
+    "2PSocialStudies1T": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8d8dffa505cb2a1507c5"
+  },
+  "Grade": "2P",
+  "LanguageSection": "Arabic",
+  "Subjects": {
+    "2PArabic1T": true,
+    "2PEnglish1T": true,
+    "2PScience1TAR": true,
+    "2PMathmatics1TAR": true,
+    "2PSocialStudies1T": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8da9ffa505cb2a1507c6"
+  },
+  "Grade": "3P",
+  "LanguageSection": "English",
+  "Subjects": {
+    "3PArabic1T": true,
+    "3PEnglish1T": true,
+    "3PScience1TEN": true,
+    "3PMathmatics1TEN": true,
+    "3PSocialStudies1T": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8dbcffa505cb2a1507c7"
+  },
+  "Grade": "3P",
+  "LanguageSection": "Arabic",
+  "Subjects": {
+    "3PArabic1T": true,
+    "3PEnglish1T": true,
+    "3PScience1TAR": true,
+    "3PMathmatics1TAR": true,
+    "3PSocialStudies1T": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8e4fffa505cb2a1507c8"
+  },
+  "Grade": "1S",
+  "LanguageSection": "Arabic",
+  "Subjects": {
+    "1SArabic1T": true,
+    "1SFrench1T": true,
+    "1SGerman1T": true,
+    "1SEnglish1T": true,
+    "1SHistory1T": true,
+    "1SBiology1TAR": true,
+    "1SGeography1T": true,
+    "1SPhysics1TAR": true,
+    "1SPhilosophy1T": true,
+    "1SChemistry1TAR": true,
+    "1SMathmatics1TAR": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e8f0bffa505cb2a1507c9"
+  },
+  "Grade": "1S",
+  "LanguageSection": "English",
+  "Subjects": {
+    "1SArabic1T": true,
+    "1SFrench1T": true,
+    "1SGerman1T": true,
+    "1SEnglish1T": true,
+    "1SHistory1T": true,
+    "1SBiology1TEN": true,
+    "1SGeography1T": true,
+    "1SPhysics1TEN": true,
+    "1SPhilosophy1T": true,
+    "1SChemistry1TEN": true,
+    "1SMathmatics1TEN": true
+  },
+  "StudyingSection": "General"
+},{
+  "_id": {
+    "$oid": "646e9014ffa505cb2a1507cd"
+  },
+  "Grade": "2S",
+  "LanguageSection": "English",
+  "StudyingSection": "Scientific",
+  "Subjects": {
+    "2SArabic1T": true,
+    "2SFrench1T": true,
+    "2SGerman1T": true,
+    "2SEnglish1T": true,
+    "2SBiology1TEN": true,
+    "2SPhysics1TEN": true,
+    "2SChemistry1TEN": true,
+    "2SPureMathmatics1TEN": true,
+    "2SAppliedMathmatics1TEN": true
+  }
+},{
+  "_id": {
+    "$oid": "646e9053ffa505cb2a1507ce"
+  },
+  "Grade": "2S",
+  "LanguageSection": "Arabic",
+  "StudyingSection": "Scientific",
+  "Subjects": {
+    "2SArabic1T": true,
+    "2SFrench1T": true,
+    "2SGerman1T": true,
+    "2SEnglish1T": true,
+    "2SBiology1TAR": true,
+    "2SPhysics1TAR": true,
+    "2SChemistry1TAR": true,
+    "2SPureMathmatics1TAR": true,
+    "2SAppliedMathmatics1TAR": true
+  }
+},{
+  "_id": {
+    "$oid": "646e922bffa505cb2a1507cf"
+  },
+  "Grade": "2S",
+  "LanguageSection": "Arabic",
+  "StudyingSection": "Cultural",
+  "Subjects": {
+    "2SArabic1T": true,
+    "2SEnglish1T": true,
+    "2SFrench1T": true,
+    "2SGerman1T": true,
+    "2SPhilosophy1T": true,
+    "2SSociology1T": true,
+    "2SHistory1T": true,
+    "2SGeography1T": true,
+    "2SPureMathmatics1TAR": true
+  }
+},{
+  "_id": {
+    "$oid": "646e9244ffa505cb2a1507d0"
+  },
+  "Grade": "2S",
+  "LanguageSection": "English",
+  "StudyingSection": "Cultural",
+  "Subjects": {
+    "2SArabic1T": true,
+    "2SEnglish1T": true,
+    "2SFrench1T": true,
+    "2SGerman1T": true,
+    "2SPhilosophy1T": true,
+    "2SSociology1T": true,
+    "2SHistory1T": true,
+    "2SGeography1T": true,
+    "2SPureMathmatics1TAR": true
+  }
+}]

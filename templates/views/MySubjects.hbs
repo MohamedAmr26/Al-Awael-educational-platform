@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <title>حسابي - منصة الأوائل التعليمية</title>
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <link rel="stylesheet" href="css/SubjectsSheet.css">
+        <link rel="stylesheet" href="css/LoadingCSS.css">
+</head>
+<body>
+    {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
+    <div class="fixed background"></div>
+    <div class="Title w-fit h-fit translate-y-36 mr-auto ml-auto py-3 px-10">
+        <h1 class="font-family-Cairo text-[2.5em] font-bold text-white">حصصي</h1>
+    </div>
+    <div class="cardsHolder font-family-Cairo absolute left-1/2 -translate-x-1/2 mt-36 w-full flex flex-row flex-wrap gap-4 p-10 justify-center">
+        <!--<div class="card w-[380px] h-[245px] bg-red-50 flex flex-col">
+            <div class="ImageHolder h-[70%] w-full"></div>
+            <div class="NameHolder h-[30%] w-full bg-black self-end rounded-b-[10px]">
+                <h1 class="SubjectName text-white text-[2em] text-center pt-2">الفيزياء</h1>
+            </div>
+        </div>-->
+    </div>
+</body>
+
+<script src="js/routes/Subjects/Redirecting.js"></script>
+<script src="js/GetUserDataFromToken.js"></script>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script src="js/routes/Subjects/LoadSubjects.js"></script>
+<script src="js/Loading.js"></script>
