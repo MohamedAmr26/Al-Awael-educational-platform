@@ -1,5 +1,5 @@
 const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
-    if (GotToken == false) {StopLoading(); reject("There's no token, cannot load account data!");};
+    if (GotToken == false) {reject("There's no token, cannot load account data!");};
     setInterval(() => {
         if (FetchUserData != undefined){
             resolve(FetchUserData);
@@ -10,7 +10,7 @@ const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
         const subjects = response.data.Subjects;
         CreateCards(subjects);
     }).catch(err => console.log(err));
-}).catch(err => console.log(err))
+}).catch(err => StopLoading())
 
 function CreateCards(subjects){
     const CardsHolder = document.querySelector(".cardsHolder");

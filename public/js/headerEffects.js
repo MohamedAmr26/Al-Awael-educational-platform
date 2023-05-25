@@ -1,5 +1,7 @@
 const PromiseUserDataHeader = new Promise((resolve, reject) =>{
-    if (GotToken == false) {StopLoading(); reject("There's no token, will not automatic login");};
+    if (GotToken == false) {
+        reject("There's no token, will not automatic login");
+    };
     setInterval(() => {
         if (FetchUserData != undefined){
             resolve(FetchUserData);
@@ -10,10 +12,10 @@ const PromiseUserDataHeader = new Promise((resolve, reject) =>{
     ChangeHeaderButton(UserData);
     CheckIfAccountWithoutTokenCollection('token');
     StopLoading();
-}).catch(err => console.log(err))
+}).catch(err => StopLoading())
 
 function StopLoading(){
-    if (document.querySelector('.LoadingHolder')){
+    //if (document.querySelector('.LoadingHolder')){
         setTimeout(() => {
             if (document.querySelector('.LoadingHolder')){
                 document.querySelector('.LoadingHolder').classList.add('Hide');
@@ -24,7 +26,7 @@ function StopLoading(){
                 }, 700);
             }
         }, 1000);
-    }
+    //}
 }
 
 var db = false;
