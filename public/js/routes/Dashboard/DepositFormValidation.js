@@ -58,34 +58,41 @@ if (location.href === "/dashboard/wallet") {
         document.cookie = encodeURI('Disabled') + "=" + encodeURI(value) + maxAgeSegment;    
     })
     
+    var Debounce = false;
+
     form.addEventListener('submit', (e) =>{
         e.preventDefault();
-    
-        var re = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im;
-        if (re.test(SendingPhoneNumber.value) == true && CountryKeyValidate(SendingPhoneNumber.value) == true){
-        }else{
-            CreateErrorMessage(SendingPhoneNumber, "رقم الهاتف غير صحيح!");
-            return;
+        if (Debounce == false){
+            Debounce = true;
+            setTimeout(() => {
+                Debounce = false;
+            }, 2000);
+            var re = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im;
+            if (re.test(SendingPhoneNumber.value) == true && CountryKeyValidate(SendingPhoneNumber.value) == true){
+            }else{
+                CreateErrorMessage(SendingPhoneNumber, "رقم الهاتف غير صحيح!");
+                return;
+            }
+            if (re.test(SenderPhoneNumber.value) == true && CountryKeyValidate(SenderPhoneNumber.value) == true){
+            }else{
+                CreateErrorMessage(SenderPhoneNumber, "رقم الهاتف غير صحيح!");
+                return;
+            }
+            if (ValidateAmount(AmountInput.value) == true){}else{
+                CreateErrorMessage(AmountInput, "المبلغ غير صحيح!");
+                return;
+            }
+        
+            const data ={
+                SendingPhoneNumber: SendingPhoneNumber.value,
+                SenderPhoneNumber: SenderPhoneNumber.value,
+                SenderPhoneNumber: SenderPhoneNumber.value,
+                phoneNumber: phoneNumberInput.value,
+                Username: AccUsername.value,
+                Amount: AmountInput.value
+            }
+            fetch(`${location.origin}/admin/walletRequests`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+            }).catch(err => console.log(err))    
         }
-        if (re.test(SenderPhoneNumber.value) == true && CountryKeyValidate(SenderPhoneNumber.value) == true){
-        }else{
-            CreateErrorMessage(SenderPhoneNumber, "رقم الهاتف غير صحيح!");
-            return;
-        }
-        if (ValidateAmount(AmountInput.value) == true){}else{
-            CreateErrorMessage(AmountInput, "المبلغ غير صحيح!");
-            return;
-        }
-    
-        const data ={
-            SendingPhoneNumber: SendingPhoneNumber.value,
-            SenderPhoneNumber: SenderPhoneNumber.value,
-            SenderPhoneNumber: SenderPhoneNumber.value,
-            phoneNumber: phoneNumberInput.value,
-            Username: AccUsername.value,
-            Amount: AmountInput.value
-        }
-        fetch(`${location.origin}/admin/walletRequests`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
-        }).catch(err => console.log(err))
     })
 }
