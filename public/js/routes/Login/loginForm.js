@@ -18,20 +18,12 @@ window.onload = function(){
         label.className = "text-red-500 mt-1";
     }
     function getCookie(cname) {
-        let name = cname + "=";
-        let decodedCookie = decodeURIComponent(document.cookie);
-        let ca = decodedCookie.split(';');
-        for(let i = 0; i <ca.length; i++) {
-          let c = ca[i];
-          while (c.charAt(0) == ' ') {
-            c = c.substring(1);
-          }
-          if (c.indexOf(name) == 0) {
-            return c.substring(name.length, c.length);
-          }
-        }
-        return "";
-    }    
+        if (localStorage.getItem(cname)){
+            return localStorage.getItem(cname);
+        }else{
+            return "";
+        }        
+    }
     function RemoveErrorMessage(input){
         if (document.getElementById(`${input.id}message`)){
             const label = document.getElementById(`${input.id}message`);
@@ -90,7 +82,7 @@ window.onload = function(){
                     fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
                         // Save the token to the cookies
                         console.log('yes token' + response.token);
-                        document.cookie = `token=${response.token}`;
+                        localStorage.setItem('token', response.token);
                         location.href = "/";
                     }).catch(err => {
                         location.href = "/login";

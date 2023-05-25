@@ -1,21 +1,12 @@
 function getCookie(cname) {
-    let name = cname + "=";
-    let decodedCookie = decodeURIComponent(document.cookie);
-    let ca = decodedCookie.split(';');
-    for(let i = 0; i <ca.length; i++) {
-      let c = ca[i];
-      while (c.charAt(0) == ' ') {
-        c = c.substring(1);
-      }
-      if (c.indexOf(name) == 0) {
-        return c.substring(name.length, c.length);
-      }
-    }
+  if (localStorage.getItem(cname)){
+    return localStorage.getItem(cname);
+  }else{
     return "";
+  }
 }
-function removeTokenFromDatabase(token, yes){
-  if (yes){document.cookie = "yeah=true;"}
-  document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+function removeTokenFromDatabase(token){
+  localStorage.removeItem('token');
   fetch(`${location.origin}/login/getUserByToken`, {method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({token})}).then(response => response.json()).then(response =>{
     console.log(response);
   }).catch(err => {

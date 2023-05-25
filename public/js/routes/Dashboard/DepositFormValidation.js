@@ -54,6 +54,8 @@ if (location.href === "/dashboard/wallet") {
     }
     Button.addEventListener('click', (event) =>{
         CheckDisabledCookies();
+        var maxAgeSegment = "; max-age=" + maxAgeSeconds;
+        document.cookie = encodeURI('Disabled') + "=" + encodeURI(value) + maxAgeSegment;    
     })
     
     form.addEventListener('submit', (e) =>{
@@ -83,14 +85,7 @@ if (location.href === "/dashboard/wallet") {
             Username: AccUsername.value,
             Amount: AmountInput.value
         }
-    
-        fetch(`${location.origin}/admin/walletRequests`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
-            if (response && response.success){
-                location.href = "/dashboard/wallet";
-            }
+        fetch(`${location.origin}/admin/walletRequests`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
         }).catch(err => console.log(err))
-    
-        var maxAgeSegment = "; max-age=" + 30;
-        document.cookie = encodeURI('Disabled') + "=" + encodeURI(true) + maxAgeSegment;
     })
 }
