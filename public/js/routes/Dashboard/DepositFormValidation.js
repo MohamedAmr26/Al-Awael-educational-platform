@@ -1,4 +1,4 @@
-if (location.href === "/dashboard/wallet") {
+if (location.href === `${location.origin}/dashboard/wallet`) {
     const form = document.querySelector('#depositForm');
     const SendingPhoneNumber = document.querySelector('#SendingPhoneNumber');
     const SenderPhoneNumber = document.querySelector('#SenderPhoneNumber');
@@ -40,7 +40,7 @@ if (location.href === "/dashboard/wallet") {
         return isnum;
     }
     function CheckDisabledCookies(){
-        if (getCookie('Disabled') == ""){
+        if (getRealCookie('Disabled') == ""){
             Button.removeAttribute('disabled');
             Button.classList.remove('LockEffect');
         }else{
@@ -54,19 +54,27 @@ if (location.href === "/dashboard/wallet") {
     }
     Button.addEventListener('click', (event) =>{
         CheckDisabledCookies();
-        var maxAgeSegment = "; max-age=" + maxAgeSeconds;
-        document.cookie = encodeURI('Disabled') + "=" + encodeURI(value) + maxAgeSegment;    
     })
     
-    var Debounce = false;
-
+    function getRealCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for(let i = 0; i <ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }
+    
     form.addEventListener('submit', (e) =>{
         e.preventDefault();
-        if (Debounce == false){
-            Debounce = true;
-            setTimeout(() => {
-                Debounce = false;
-            }, 2000);
+        if (getRealCookie('Disabled') == ""){
             var re = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im;
             if (re.test(SendingPhoneNumber.value) == true && CountryKeyValidate(SendingPhoneNumber.value) == true){
             }else{
@@ -92,6 +100,9 @@ if (location.href === "/dashboard/wallet") {
                 Amount: AmountInput.value
             }
             fetch(`${location.origin}/admin/walletRequests`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+                var maxAgeSegment = "; max-age=" + 30;
+                document.cookie = encodeURI('Disabled') + "=" + encodeURI(true) + maxAgeSegment;
+                location.reload();    
             }).catch(err => console.log(err))    
         }
     })

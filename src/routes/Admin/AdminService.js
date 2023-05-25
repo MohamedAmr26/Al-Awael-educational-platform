@@ -18,8 +18,8 @@ router.post('/walletRequests', (req, res) => {
         CreationDate: new Date()
     });
     WalletRequestsCollection.createIndex( {CreationDate: 1 }, { expireAfterSeconds: 86400*30 } );
-    res.redirect('/dashboard/wallet');
-    //res.send({success: true})
+
+    res.send({success: true});
 })
 router.put('/walletRequests', (req, res) =>{
     AccountsCollection.findOne({phoneNumber: {$in: [String(req.body.phoneNumber)]}}).then(response => {
