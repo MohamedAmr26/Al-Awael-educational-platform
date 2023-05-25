@@ -1,5 +1,5 @@
 const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
-    if (GotToken == false) {reject("There's no token, cannot load account data!")};
+    if (GotToken == false) {reject("There's no token, cannot load account data!"); StopLoading();};
     setInterval(() => {
         if (FetchUserData != undefined){
             resolve(FetchUserData);

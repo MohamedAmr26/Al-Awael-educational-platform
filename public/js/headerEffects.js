@@ -1,5 +1,5 @@
 const PromiseUserDataHeader = new Promise((resolve, reject) =>{
-    if (GotToken == false) {reject("There's no token, will not automatic login")};
+    if (GotToken == false) {reject("There's no token, will not automatic login"); StopLoading();};
     setInterval(() => {
         if (FetchUserData != undefined){
             resolve(FetchUserData);
@@ -21,7 +21,7 @@ function StopLoading(){
                     if (document.querySelector('.LoadingHolder')){
                         document.querySelector('.LoadingHolder').remove();
                     }
-                }, 700);    
+                }, 700);
             }
         }, 1000);
     }
