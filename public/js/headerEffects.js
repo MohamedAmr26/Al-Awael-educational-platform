@@ -1,5 +1,5 @@
 const PromiseUserDataHeader = new Promise((resolve, reject) =>{
-    if (GotToken == false) {reject("There's no token, will not automatic login"); StopLoading();};
+    if (GotToken == false) {StopLoading(); reject("There's no token, will not automatic login");};
     setInterval(() => {
         if (FetchUserData != undefined){
             resolve(FetchUserData);
