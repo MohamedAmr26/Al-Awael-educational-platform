@@ -46,12 +46,12 @@ window.onload = function(){
       function toggleVideo() {
         if (myVid.paused) {
           myVid.play();
-          controlPlay.textContent = `<i class="fa-solid fa-pause"></i>`;
+          controlPlay.innerHTML = `<i class="fa-solid fa-pause"></i>`;
           updateProgress();
           progression = window.setInterval(updateProgress, 200);
         } else {
           myVid.pause();
-          controlPlay.textContent = `<i class="fa-solid fa-play"></i>`;
+          controlPlay.innerHTML = `<i class="fa-solid fa-play"></i>`;
           clearInterval(progression);
         };
       }
@@ -64,7 +64,7 @@ window.onload = function(){
         progressBar.style.flexBasis = Math.floor(progress * 1000) / 10 + '%';
       
         if ((Math.floor(progress * 1000) / 10) == 100){
-          controlPlay.textContent = `<i class="fa-solid fa-play"></i>`;
+          controlPlay.innerHTML = `<i class="fa-solid fa-play"></i>`;
         }
       }
       function updateCurrentPos(e){
