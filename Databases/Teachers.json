@@ -1,0 +1,11 @@
+[{
+  "_id": {
+    "$oid": "646fafceb1f6b6650f0ff81c"
+  },
+  "Name": "طارق سليمان",
+  "JobDescription": "معلم مادة الفيزياء",
+  "Subjects": {
+    "1SPhysics1TAR": "1SPhysics1TAR",
+    "2SPhysics1TAR": "2SPhysics1TAR"
+  }
+}]

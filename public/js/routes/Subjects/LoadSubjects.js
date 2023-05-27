@@ -62,6 +62,11 @@ function CreateCards(subjects){
         Card.appendChild(ImageHolder);
         Card.appendChild(NameHolder);
         NameHolder.appendChild(SubjectName);
+
+        Card.addEventListener('click', () => {
+            const subjectID = Object.keys(subjects)[i];
+            location.href = `/mySubjects/${subjectID}&${localStorage.getItem('token')}`;
+        })
     }
     StopLoading();
 }

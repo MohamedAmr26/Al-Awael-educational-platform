@@ -5,124 +5,132 @@
   "Grade": "1P",
   "LanguageSection": "Arabic",
   "Subjects": {
-    "1PArabic1T": true,
-    "1PEnglish1T": true,
-    "1PSocialStudies1T": true,
-    "1PMathmatics1TAR": true,
-    "1PScience1TAR": true
+    "1PArabic1T": "اللغة العربية",
+    "1PEnglish1T": "اللغة الانجليزية",
+    "1PSocialStudies1T": "الدراسات الاجتماعية",
+    "1PMathmatics1TAR": "الرياضيات",
+    "1PScience1TAR": "العلوم"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8d1fffa505cb2a1507c3"
   },
   "Grade": "1P",
   "LanguageSection": "English",
   "Subjects": {
-    "1PArabic1T": true,
-    "1PEnglish1T": true,
-    "1PSocialStudies1T": true,
-    "1PMathmatics1TEN": true,
-    "1PScience1TEN": true
+    "1PArabic1T": "اللغة العربية",
+    "1PEnglish1T": "اللغة الانجليزية",
+    "1PSocialStudies1T": "الدراسات الاجتماعية",
+    "1PMathmatics1TEN": "Mathmatics",
+    "1PScience1TEN": "Science"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8d4effa505cb2a1507c4"
   },
   "Grade": "2P",
   "LanguageSection": "English",
   "Subjects": {
-    "2PArabic1T": true,
-    "2PEnglish1T": true,
-    "2PScience1TEN": true,
-    "2PMathmatics1TEN": true,
-    "2PSocialStudies1T": true
+    "2PArabic1T": "اللغة العربية",
+    "2PEnglish1T": "اللغة الانجليزية",
+    "2PScience1TEN": "Science",
+    "2PMathmatics1TEN": "Mathmatics",
+    "2PSocialStudies1T": "الدراسات الاجتماعية"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8d8dffa505cb2a1507c5"
   },
   "Grade": "2P",
   "LanguageSection": "Arabic",
   "Subjects": {
-    "2PArabic1T": true,
-    "2PEnglish1T": true,
-    "2PScience1TAR": true,
-    "2PMathmatics1TAR": true,
-    "2PSocialStudies1T": true
+    "2PArabic1T": "اللغة العربية",
+    "2PEnglish1T": "اللغة الانجليزية",
+    "2PScience1TAR": "العلوم",
+    "2PMathmatics1TAR": "الرياضيات",
+    "2PSocialStudies1T": "الدراسات الاجتماعية"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8da9ffa505cb2a1507c6"
   },
   "Grade": "3P",
   "LanguageSection": "English",
   "Subjects": {
-    "3PArabic1T": true,
-    "3PEnglish1T": true,
-    "3PScience1TEN": true,
-    "3PMathmatics1TEN": true,
-    "3PSocialStudies1T": true
+    "3PArabic1T": "اللغة العربية",
+    "3PEnglish1T": "اللغة الانجليزية",
+    "3PScience1TEN": "Science",
+    "3PMathmatics1TEN": "Mathmatics",
+    "3PSocialStudies1T": "الدراسات الاجتماعية"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8dbcffa505cb2a1507c7"
   },
   "Grade": "3P",
   "LanguageSection": "Arabic",
   "Subjects": {
-    "3PArabic1T": true,
-    "3PEnglish1T": true,
-    "3PScience1TAR": true,
-    "3PMathmatics1TAR": true,
-    "3PSocialStudies1T": true
+    "3PArabic1T": "اللغة العربية",
+    "3PEnglish1T": "اللغة الانجليزية",
+    "3PScience1TAR": "العلوم",
+    "3PMathmatics1TAR": "الرياضيات",
+    "3PSocialStudies1T": "الدراسات الاجتماعية"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8e4fffa505cb2a1507c8"
   },
   "Grade": "1S",
   "LanguageSection": "Arabic",
   "Subjects": {
-    "1SArabic1T": true,
-    "1SFrench1T": true,
-    "1SGerman1T": true,
-    "1SEnglish1T": true,
-    "1SHistory1T": true,
-    "1SBiology1TAR": true,
-    "1SGeography1T": true,
-    "1SPhysics1TAR": true,
-    "1SPhilosophy1T": true,
-    "1SChemistry1TAR": true,
-    "1SMathmatics1TAR": true
+    "1SArabic1T": "اللغة العربية",
+    "1SFrench1T": "اللغة الفرنسية",
+    "1SGerman1T": "اللغة الألمانية",
+    "1SEnglish1T": "اللغة الانجليزية",
+    "1SHistory1T": "التاريخ",
+    "1SBiology1TAR": "الاحياء",
+    "1SGeography1T": "الجغرافيا",
+    "1SPhysics1TAR": "الفيزياء",
+    "1SPhilosophy1T": "الفلسفة",
+    "1SChemistry1TAR": "الكيمياء",
+    "1SMathmatics1TAR": "الرياضيات"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e8f0bffa505cb2a1507c9"
   },
   "Grade": "1S",
   "LanguageSection": "English",
   "Subjects": {
-    "1SArabic1T": true,
-    "1SFrench1T": true,
-    "1SGerman1T": true,
-    "1SEnglish1T": true,
-    "1SHistory1T": true,
-    "1SBiology1TEN": true,
-    "1SGeography1T": true,
-    "1SPhysics1TEN": true,
-    "1SPhilosophy1T": true,
-    "1SChemistry1TEN": true,
-    "1SMathmatics1TEN": true
+    "1SArabic1T": "اللغة العربية",
+    "1SFrench1T": "اللغة الفرنسية",
+    "1SGerman1T": "اللغة الألمانية",
+    "1SEnglish1T": "اللغة الانجليزية",
+    "1SHistory1T": "التاريخ",
+    "1SBiology1TEN": "Biology",
+    "1SGeography1T": "الجغرافيا",
+    "1SPhysics1TEN": "Physics",
+    "1SPhilosophy1T": "الفلسفة",
+    "1SChemistry1TEN": "Chemistry",
+    "1SMathmatics1TEN": "Mathmatics"
   },
   "StudyingSection": "General"
-},{
+},
+{
   "_id": {
     "$oid": "646e9014ffa505cb2a1507cd"
   },
@@ -130,17 +138,18 @@
   "LanguageSection": "English",
   "StudyingSection": "Scientific",
   "Subjects": {
-    "2SArabic1T": true,
-    "2SFrench1T": true,
-    "2SGerman1T": true,
-    "2SEnglish1T": true,
-    "2SBiology1TEN": true,
-    "2SPhysics1TEN": true,
-    "2SChemistry1TEN": true,
-    "2SPureMathmatics1TEN": true,
-    "2SAppliedMathmatics1TEN": true
+    "2SArabic1T": "اللغة العربية",
+    "2SFrench1T": "اللغة الفرنسية",
+    "2SGerman1T": "اللغة الألمانية",
+    "2SEnglish1T": "اللغة الانجليزية",
+    "2SBiology1TEN": "Biology",
+    "2SPhysics1TEN": "Physics",
+    "2SChemistry1TEN": "Chemistry",
+    "2SPureMathmatics1TEN": "Pure Mathmatics",
+    "2SAppliedMathmatics1TEN": "Applied Mathmatics"
   }
-},{
+},
+{
   "_id": {
     "$oid": "646e9053ffa505cb2a1507ce"
   },
@@ -148,17 +157,18 @@
   "LanguageSection": "Arabic",
   "StudyingSection": "Scientific",
   "Subjects": {
-    "2SArabic1T": true,
-    "2SFrench1T": true,
-    "2SGerman1T": true,
-    "2SEnglish1T": true,
-    "2SBiology1TAR": true,
-    "2SPhysics1TAR": true,
-    "2SChemistry1TAR": true,
-    "2SPureMathmatics1TAR": true,
-    "2SAppliedMathmatics1TAR": true
+    "2SArabic1T": "اللغة العربية",
+    "2SFrench1T": "اللغة الفرنسية",
+    "2SGerman1T": "اللغة الألمانية",
+    "2SEnglish1T": "اللغة الانجليزية",
+    "2SBiology1TAR": "الاحياء",
+    "2SPhysics1TAR": "الفيزياء",
+    "2SChemistry1TAR": "الكيمياء",
+    "2SPureMathmatics1TAR": "الرياضيات البحتة",
+    "2SAppliedMathmatics1TAR": "الرياضيات التطبيقية"
   }
-},{
+},
+{
   "_id": {
     "$oid": "646e922bffa505cb2a1507cf"
   },
@@ -166,17 +176,18 @@
   "LanguageSection": "Arabic",
   "StudyingSection": "Cultural",
   "Subjects": {
-    "2SArabic1T": true,
-    "2SEnglish1T": true,
-    "2SFrench1T": true,
-    "2SGerman1T": true,
-    "2SPhilosophy1T": true,
-    "2SSociology1T": true,
-    "2SHistory1T": true,
-    "2SGeography1T": true,
-    "2SPureMathmatics1TAR": true
+    "2SArabic1T": "اللغة العربية",
+    "2SEnglish1T": "اللغة الانجليزية",
+    "2SFrench1T": "اللغة الفرنسية",
+    "2SGerman1T": "اللغة الألمانية",
+    "2SPhilosophy1T": "الفلسفة",
+    "2SSociology1T": "علم النفس والاجتماع",
+    "2SHistory1T": "التاريخ",
+    "2SGeography1T": "الجغرافيا",
+    "2SPureMathmatics1TAR": "الرياضيات البحتة"
   }
-},{
+},
+{
   "_id": {
     "$oid": "646e9244ffa505cb2a1507d0"
   },
@@ -184,14 +195,14 @@
   "LanguageSection": "English",
   "StudyingSection": "Cultural",
   "Subjects": {
-    "2SArabic1T": true,
-    "2SEnglish1T": true,
-    "2SFrench1T": true,
-    "2SGerman1T": true,
-    "2SPhilosophy1T": true,
-    "2SSociology1T": true,
-    "2SHistory1T": true,
-    "2SGeography1T": true,
-    "2SPureMathmatics1TAR": true
+    "2SArabic1T": "اللغة العربية",
+    "2SEnglish1T": "اللغة الانجليزية",
+    "2SFrench1T": "اللغة الفرنسية",
+    "2SGerman1T": "اللغة الألمانية",
+    "2SPhilosophy1T": "الفلسفة",
+    "2SSociology1T": "علم النفس والاجتماع",
+    "2SHistory1T": "التاريخ",
+    "2SGeography1T": "الجغرافيا",
+    "2SPureMathmatics1TAR": "Pure Mathmatics"
   }
 }]
