@@ -7,56 +7,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
-    <title>{{SubjectName}} - منصة الأوائل التعليمية</title>
-    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <title>{{locals.SubjectName}} - منصة الأوائل التعليمية</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
-    <!--<link rel="stylesheet" href="css/MySubjectSheet.css">-->
+    <link rel="stylesheet" href="css/MySubjectSheet.css">
 </head>
 <body>
     {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
-    <div class="Holder relative flex mt-24 w-full p-10 flex-row-reverse font-family-Cairo justify-evenly">
+    <div class="Holder relative flex mt-24 w-full p-10 flex-col xl:flex-row-reverse lg:flex-row-reverse font-family-Cairo justify-evenly">
         <div class="VideoAndCard flex flex-col gap-10">
-            <div class="video relative bg-red-400 rounded-lg h-[268px] w-[465px]">
+            <div class="video relative bg-red-400 rounded-lg h-[193px] w-[380px] lg:h-[268px] lg:w-[465px] xl:h-[268px] xl:w-[465px] self-center">
                 <i class="fa-solid fa-play absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white z-30"></i>
-                <style>
-                    .video{
-                        background-image: url(https://gcdnb.pbrd.co/images/1lR7uhWrttwT.png?o=1);
-                        background-size: cover;
-                        background-repeat: no-repeat;
-                        background-position: center;
-                    }
-                    .video::after{
-                        content: '';
-                        position: absolute;
-                        width: 100%;
-                        height: 100%;
-                        background-color: rgba(0, 0, 0, 0.5);
-                        border-radius: 10px;
-                        top: 0;
-                        right: 0;
-                    }
-                    .Lister::before{
-                        content: '';
-                        position: absolute;
-                        bottom: -10px;
-                        width: 90%;
-                        height: 3px;
-                        left: 50%;
-                        transform: translateX(-50%);
-                        background-color: #FF9900;
-                        border-radius: 10px;
-                    }
-                </style>
             </div>
             <div class="TeacherCard flex flex-col items-end">
-                <div class="TeacherPhoto rounded-full bg-red-600 w-[265px] h-[265px] mr-5 mt-5"></div>
+                <div class="TeacherPhoto rounded-full bg-red-600 w-[265px] h-[265px] mr-5 mt-5" style="background-image: url('/Assets/TeachersPhotos/{{TeacherName}}.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat"></div>
                 <div class="TeacherText text-center pt-11 leading-9 text-2xl font-bold rounded-tr-full rounded-tl-full rounded-br-full w-[227px] h-[160px] bg-white -translate-y-20 -translate-x-44">
-                    <h1 class="TeacherName">طارق سليمان</h1>
-                    <h1 class="TeacherJob">معلم مادة الفيزياء</h1>
+                    <h1 class="TeacherName">{{TeacherName}}</h1>
+                    <h1 class="TeacherJob">{{TeacherDescription}}</h1>
                 </div>
             </div>
         </div>
-        <span class="w-[4px] h-[60vh] bg-[#797979] mt-24 mr-36"></span>
+        <span class="w-[4px] h-[60vh] bg-[#797979] mt-24 mr-36 hidden lg:block xl:block"></span>
         <div class="SubjectHolder flex flex-col gap-10 mt-10 max-h-[70vh]">
             <nav class="flex gap-10 flex-row-reverse text-2xl font-bold">
                 <a class="Lister relative">المنهج</a>
@@ -136,17 +107,6 @@
             </div>
         </div>
     </div>
-    <style>
-        nav[class="fixed w-full z-50 "]{
-            margin-top: -6em;
-        }
-        .TeacherPhoto{
-            filter: drop-shadow(0px 4px 20px rgba(0, 0, 0, 0.25));
-        }
-        .TeacherText{
-            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.25);
-        }
-    </style>
 </body>
 
 <script src="js/routes/Subjects/Redirecting.js"></script>

@@ -3,7 +3,7 @@ const router = express.Router();
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const publicDirectory = path.join(__dirname, '../../../public');
-const {AccountsCollection, GradesCollection, Subjects_Database} = require('../../mongoDB');
+const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection} = require('../../mongoDB');
 
 function TranslateGrade(Grade){
     switch(Grade){
@@ -49,7 +49,12 @@ router.get('/:subjectID&:token', async (req, res) => {
                 const RequiredSubjects = await GradesCollection.findOne({Grade: {$eq: Grade}, StudyingSection: {$eq: StudyingSection}, LanguageSection: {$eq: LanguageSection}});
                 for (let i = 0; i < Object.values(RequiredSubjects.Subjects).length; i++){
                     if (Object.keys(RequiredSubjects.Subjects)[i] === subjectID){
-                        res.render('SubjectPage.hbs', {SubjectName: Object.values(RequiredSubjects.Subjects)[i]});
+                        const TeacherObject = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
+
+                        res.render('SubjectPage.hbs', {SubjectName: Object.values(RequiredSubjects.Subjects)[i],
+                                TeacherName: TeacherObject[0].Name,
+                                TeacherDescription: TeacherObject[0].JobDescription
+                            });
                         break;
                     }else if(Object.keys(RequiredSubjects.Subjects)[i] !== subjectID && i+1 === Object.values(RequiredSubjects.Subjects).length){
                         res.sendFile(path.join(publicDirectory, '404Page.html'));
