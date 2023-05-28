@@ -1,0 +1,59 @@
+.background{
+    background-image: url('https://gcdnb.pbrd.co/images/rjlgKKffitbc.png?o=1');
+    background-size: contain;
+    z-index: -10;
+}
+
+:root{
+    --MainColor: #B4C6D5;
+}
+
+.MainColor{
+    background-color: var(--MainColor);
+}
+.textShadow{
+    text-shadow: 0px 4.66667px 4.66667px rgba(0, 0, 0, 0.25);
+}
+
+.FilledBall::after, .UnfilledBall::after{
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 100%;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.FilledBall::after{
+    background-color: black;
+}
+.UnfilledBall::after{
+    border: 2px solid black;
+}
+.line{
+    height: 3px;
+    width: 70%;
+    background-color: black;
+    margin-top: -9px;
+}
+
+.TextShadow{
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+hr{
+    width: 70%;
+    border-width: 2px;
+    background-color: white;
+    margin-left: 50%;
+    transform: translateX(-20%);
+}
+.ContentObject{transition: .15s; cursor: pointer;}
+.ContentObject:hover{
+    background-color: #78848e;
+}
+.ContentObject:hover h1{
+    color: whitesmoke;
+}

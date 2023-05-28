@@ -35,6 +35,10 @@ router.get('/videoTest', (req, res) => {
     res.sendFile(path.join(publicDirectory, 'test.html'));
 })
 
+router.get('/lecture', (req, res) => {
+    res.render('LecturePage.hbs');
+})
+
 router.get('/:subjectID&:token', async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
     const token = req.params.token;

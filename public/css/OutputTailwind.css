@@ -628,6 +628,10 @@ video {
   bottom: 0px;
 }
 
+.bottom-\[20px\] {
+  bottom: 20px;
+}
+
 .left-0 {
   left: 0px;
 }
@@ -644,8 +648,16 @@ video {
   left: 15px;
 }
 
+.left-\[20\%\] {
+  left: 20%;
+}
+
 .left-\[25\%\] {
   left: 25%;
+}
+
+.left-\[30px\] {
+  left: 30px;
 }
 
 .right-0 {
@@ -729,9 +741,19 @@ video {
   margin-right: 0.5rem;
 }
 
+.mx-3 {
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+}
+
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
+}
+
+.my-1 {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .my-16 {
@@ -749,9 +771,19 @@ video {
   margin-bottom: 1rem;
 }
 
+.my-5 {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
 .my-8 {
   margin-top: 2rem;
   margin-bottom: 2rem;
+}
+
+.my-\[1px\] {
+  margin-top: 1px;
+  margin-bottom: 1px;
 }
 
 .-mt-1 {
@@ -802,6 +834,10 @@ video {
   margin-left: 1.25rem;
 }
 
+.ml-7 {
+  margin-left: 1.75rem;
+}
+
 .ml-\[3\%\] {
   margin-left: 3%;
 }
@@ -812,6 +848,10 @@ video {
 
 .ml-auto {
   margin-left: auto;
+}
+
+.mr-3 {
+  margin-right: 0.75rem;
 }
 
 .mr-36 {
@@ -1057,6 +1097,10 @@ video {
   height: 70%;
 }
 
+.h-\[80vh\] {
+  height: 80vh;
+}
+
 .h-fit {
   height: -moz-fit-content;
   height: fit-content;
@@ -1122,6 +1166,10 @@ video {
   width: 18rem;
 }
 
+.w-\[-webkit-fill-available\] {
+  width: -webkit-fill-available;
+}
+
 .w-\[100vw\] {
   width: 100vw;
 }
@@ -1150,12 +1198,20 @@ video {
   width: 380px;
 }
 
+.w-\[40\%\] {
+  width: 40%;
+}
+
 .w-\[4px\] {
   width: 4px;
 }
 
 .w-\[56rem\] {
   width: 56rem;
+}
+
+.w-\[60vw\] {
+  width: 60vw;
 }
 
 .w-\[90\%\] {
@@ -1252,6 +1308,11 @@ video {
 
 .-translate-y-20 {
   --tw-translate-y: -5rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-x-1\/2 {
+  --tw-translate-x: 50%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -2085,6 +2146,14 @@ video {
   border-radius: 1rem;
 }
 
+.rounded-3xl {
+  border-radius: 1.5rem;
+}
+
+.rounded-\[50px\] {
+  border-radius: 50px;
+}
+
 .rounded-full {
   border-radius: 9999px;
 }
@@ -2304,6 +2373,11 @@ video {
 .bg-\[\#797979\] {
   --tw-bg-opacity: 1;
   background-color: rgb(121 121 121 / var(--tw-bg-opacity));
+}
+
+.bg-\[\#ADFF00\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(173 255 0 / var(--tw-bg-opacity));
 }
 
 .bg-\[\#D3534B\] {
@@ -2603,6 +2677,11 @@ video {
   padding-right: 1rem;
 }
 
+.px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
 .px-6 {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
@@ -2611,6 +2690,11 @@ video {
 .px-7 {
   padding-left: 1.75rem;
   padding-right: 1.75rem;
+}
+
+.py-0 {
+  padding-top: 0px;
+  padding-bottom: 0px;
 }
 
 .py-1 {
@@ -2653,6 +2737,11 @@ video {
   padding-bottom: 1rem;
 }
 
+.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
 .py-6 {
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
@@ -2674,6 +2763,10 @@ video {
 
 .pb-4 {
   padding-bottom: 1rem;
+}
+
+.pb-5 {
+  padding-bottom: 1.25rem;
 }
 
 .pb-8 {
@@ -2976,6 +3069,11 @@ video {
   color: rgb(68 92 175 / var(--tw-text-opacity));
 }
 
+.text-\[\#4A4A4A\] {
+  --tw-text-opacity: 1;
+  color: rgb(74 74 74 / var(--tw-text-opacity));
+}
+
 .text-black {
   --tw-text-opacity: 1;
   color: rgb(0 0 0 / var(--tw-text-opacity));
@@ -3226,6 +3324,12 @@ video {
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
+.shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
 .shadow-sm {
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
@@ -3406,6 +3510,11 @@ video {
 .hover\:bg-\[\#378452\]:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(55 132 82 / var(--tw-bg-opacity));
+}
+
+.hover\:bg-\[\#8AC017\]:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(138 192 23 / var(--tw-bg-opacity));
 }
 
 .hover\:bg-\[--PrimaryDarkerColor\]:hover {
