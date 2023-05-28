@@ -15,9 +15,9 @@
 <body>
     <script src="js/routes/Subjects/Redirecting.js"></script>
     {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
-    <div class="Holder relative flex mt-24 w-full p-10 flex-col xl:flex-row-reverse lg:flex-row-reverse font-family-Cairo justify-evenly">
-        <div class="VideoAndCard flex flex-col gap-10">
-            <div class="video relative bg-red-400 rounded-lg h-[193px] w-[380px] lg:h-[268px] lg:w-[465px] xl:h-[268px] xl:w-[465px] self-center">
+    <div class="Holder relative flex mt-24 w-full p-10 flex-col xl:flex-row-reverse lg:flex-row-reverse font-family-Cairo justify-evenly self-auto md:self-center">
+        <div class="VideoAndCard flex flex-col md:flex-row lg:flex-col xl:flex-col gap-10">
+            <div class="video relative bg-red-400 rounded-lg h-[193px] w-[380px] lg:h-[268px] lg:w-[465px] xl:h-[268px] xl:w-[465px] self-center md:self-start">
                 <i class="fa-solid fa-play absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white z-30"></i>
             </div>
             <div class="TeacherCard flex flex-col items-end">
@@ -34,18 +34,19 @@
                 <a class="Lister relative h-fit">المنهج</a>
                 <a class="relative h-fit">المراجعة النهائية (قريبا)</a>
             </nav>
-            <div class="LecturesHolder flex flex-col gap-y-5 overflow-y-scroll p-0 lg:pl-20 xl:pl-20 w-full md:w-fit lg:w-fit xl:w-fit">
+            <div class="LecturesHolder flex flex-col gap-y-5 overflow-y-scroll p-0 lg:pl-20 xl:pl-20 w-full md:w-fit lg:w-fit xl:w-fit self-center md:self-end">
                 {{#if Lectures}}
                     {{#each Lectures}}
-                        <div class="Lecture p-0 justify-between rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
+                        <div class="Lecture p-0 justify-between rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex flex-col md:flex-row-reverse lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
                             <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.LectureName}}</h1>
                             <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                            <button id="CaretButton" class="rounded-full mx-2 bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full" onclick="OpenContent(this)"><i class="text-white fa-solid fa-caret-down"></i></button>
+                            <button id="CaretButton" class="rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full" onclick="OpenContent(this, {{@index}})"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
                         </div>
-                        <div class="LectureContent bg-gray-200 text-right text-lg -mt-5 p-4 hidden">
+                        <div class="LectureContent bg-gray-200 text-right text-lg h-fit -mt-5 p-4 hidden">
                             {{#each (getObjectKey this.LectureContent)}}
-                                <h1 class="my-2">{{this}}</h1>
+                                <h1 class="my-2 hidden">{{this}}</h1>
                             {{/each}}
+                            <h1 class="my-2 hidden text-red-600">مدة الحصة المتوقعة: {{this.EstimatedTime}}</h1>
                         </div>
                     {{/each}}
                 {{/if}}

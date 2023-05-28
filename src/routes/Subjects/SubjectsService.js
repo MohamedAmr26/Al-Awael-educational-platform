@@ -68,8 +68,6 @@ router.get('/:subjectID&:token', async (req, res) => {
                             LectureContents.push(Lectures[index].LectureContent);
                         })
 
-                        console.log(LecturesNames)
-
                         res.render('SubjectPage.hbs', {SubjectName: Object.values(RequiredSubjects.Subjects)[i],
                                 TeacherName: TeacherObject[0].Name,
                                 TeacherDescription: TeacherObject[0].JobDescription,
