@@ -32,6 +32,9 @@ app.get('', (req, res) =>{
 hbs.registerHelper('formatDate', function(date) {
     return format(date, 'MM/dd/yyyy');
 });
+hbs.registerHelper('getObjectKey', function(obj){
+    return Object.keys(obj);
+})
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);

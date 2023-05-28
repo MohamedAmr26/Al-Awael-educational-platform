@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
     <title>{{locals.SubjectName}} - منصة الأوائل التعليمية</title>
-    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
     <link rel="stylesheet" href="css/MySubjectSheet.css">
 </head>
@@ -35,37 +35,22 @@
                 <a class="relative h-fit">المراجعة النهائية (قريبا)</a>
             </nav>
             <div class="LecturesHolder flex flex-col gap-y-5 overflow-y-scroll p-0 lg:pl-20 xl:pl-20 w-full md:w-fit lg:w-fit xl:w-fit">
-                <div class="Lecture p-0 rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex gap-x-20 flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                    <h1 class="pt-1.5 text-center lg:text-right xl:text-right">الوحدة الأولي: الاحتكاك</h1>
-                    <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                    <button class="rounded-full bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full"><i class="text-white fa-solid fa-caret-down"></i></button>
-                </div>
-                <div class="Lecture p-0 rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex gap-x-20 flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                    <h1 class="pt-1.5 text-center lg:text-right xl:text-right">الوحدة الأولي: الاحتكاك</h1>
-                    <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                    <button class="rounded-full bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full"><i class="text-white fa-solid fa-caret-down"></i></button>
-                </div>
-                <div class="Lecture p-0 rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex gap-x-20 flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                    <h1 class="pt-1.5 text-center lg:text-right xl:text-right">الوحدة الأولي: الاحتكاك</h1>
-                    <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                    <button class="rounded-full bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full"><i class="text-white fa-solid fa-caret-down"></i></button>
-                </div>
-                <div class="Lecture p-0 rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex gap-x-20 flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                    <h1 class="pt-1.5 text-center lg:text-right xl:text-right">الوحدة الأولي: الاحتكاك</h1>
-                    <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                    <button class="rounded-full bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full"><i class="text-white fa-solid fa-caret-down"></i></button>
-                </div>
-                <div class="Lecture p-0 rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex gap-x-20 flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                    <h1 class="pt-1.5 text-center lg:text-right xl:text-right">الوحدة الأولي: الاحتكاك</h1>
-                    <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                    <button class="rounded-full bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full"><i class="text-white fa-solid fa-caret-down"></i></button>
-                </div>
-                <div class="Lecture p-0 rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex gap-x-20 flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                    <h1 class="pt-1.5 text-center lg:text-right xl:text-right">الوحدة الأولي: الاحتكاك</h1>
-                    <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
-                    <button class="rounded-full bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full"><i class="text-white fa-solid fa-caret-down"></i></button>
-                </div>
+                {{#if Lectures}}
+                    {{#each Lectures}}
+                        <div class="Lecture p-0 justify-between rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex flex-col lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
+                            <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.LectureName}}</h1>
+                            <button class="bg-[#44AF69] rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">شراء الحصة</button>
+                            <button id="CaretButton" class="rounded-full mx-2 bg-gray-500 px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full" onclick="OpenContent(this)"><i class="text-white fa-solid fa-caret-down"></i></button>
+                        </div>
+                        <div class="LectureContent bg-gray-200 text-right text-lg -mt-5 p-4 hidden">
+                            {{#each (getObjectKey this.LectureContent)}}
+                                <h1 class="my-2">{{this}}</h1>
+                            {{/each}}
+                        </div>
+                    {{/each}}
+                {{/if}}
             </div>
         </div>
     </div>
+    <script src="js/routes/Subjects/OpenContentEffect.js"></script>
 </body>

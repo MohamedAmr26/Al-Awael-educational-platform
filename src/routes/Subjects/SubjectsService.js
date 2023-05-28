@@ -31,9 +31,12 @@ function TranslateGrade(Grade){
 router.get('/', (req, res) =>{
     res.render('MySubjects.hbs');
 })
+router.get('/videoTest', (req, res) => {
+    res.sendFile(path.join(publicDirectory, 'test.html'));
+})
 
 router.get('/:subjectID&:token', async (req, res) => {
-    const Result = await Subjects_Database.listCollections().toArray();
+    //const Result = await Subjects_Database.listCollections().toArray();
     const token = req.params.token;
     const subjectID = req.params.subjectID;
 
@@ -49,11 +52,28 @@ router.get('/:subjectID&:token', async (req, res) => {
                 const RequiredSubjects = await GradesCollection.findOne({Grade: {$eq: Grade}, StudyingSection: {$eq: StudyingSection}, LanguageSection: {$eq: LanguageSection}});
                 for (let i = 0; i < Object.values(RequiredSubjects.Subjects).length; i++){
                     if (Object.keys(RequiredSubjects.Subjects)[i] === subjectID){
+                        const SubjectCollection = Subjects_Database.collection(subjectID);
                         const TeacherObject = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
+
+                        const Lectures = await SubjectCollection.find({}).toArray();
+                        var LecturesNames = [];
+                        var LecturesPrices = [];
+                        var EstimatedTimes = [];
+                        var LectureContents = [];
+
+                        Lectures.forEach((current, index) => {
+                            LecturesNames.push(Lectures[index].LectureName);
+                            EstimatedTimes.push(Lectures[index].EstimatedTime);
+                            LecturesPrices.push(Lectures[index].LecturePrice);
+                            LectureContents.push(Lectures[index].LectureContent);
+                        })
+
+                        console.log(LecturesNames)
 
                         res.render('SubjectPage.hbs', {SubjectName: Object.values(RequiredSubjects.Subjects)[i],
                                 TeacherName: TeacherObject[0].Name,
-                                TeacherDescription: TeacherObject[0].JobDescription
+                                TeacherDescription: TeacherObject[0].JobDescription,
+                                Lectures,
                             });
                         break;
                     }else if(Object.keys(RequiredSubjects.Subjects)[i] !== subjectID && i+1 === Object.values(RequiredSubjects.Subjects).length){
