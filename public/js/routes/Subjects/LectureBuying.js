@@ -1,0 +1,96 @@
+function OpenBuyModal(Name, Price, EstimatedTime){
+    const modal = document.querySelector('#modal');
+    const LectureNameInput = document.querySelector('.LectureNameModal');
+    const LecturePriceInput = document.querySelector('.LecturePriceModal');
+    const EstimatedTimeInput = document.querySelector('.LectureEstimatedModal');
+    const RemainingTimeInput = document.querySelector('.LectureRemainingModal');
+
+    if (modal.classList.contains('hidden')){
+        modal.classList.remove('hidden');
+        LectureNameInput.textContent = Name;
+        LecturePriceInput.textContent = Price + ' جنية';
+        EstimatedTimeInput.textContent = EstimatedTime;
+        RemainingTimeInput.textContent = EstimatedTime;
+    }else{
+        modal.classList.add('hidden');
+    }
+}
+
+function BuyLecture(){
+    // Validate that the balance equals or bigger than the lecture price
+    const WalletBalance = document.querySelector('#WalletBalance').textContent;
+    const LecturePrice = document.querySelector('.LecturePriceModal').textContent.split(' ')[0];
+    const modal = document.querySelector('#modal');
+    const LectureNameInput = document.querySelector('.LectureNameModal').textContent;
+    const LecturePriceInput = document.querySelector('.LecturePriceModal').textContent;
+    const EstimatedTimeInput = document.querySelector('.LectureEstimatedModal').textContent;
+    const RemainingTimeInput = document.querySelector('.LectureRemainingModal').textContent;
+
+    if (Number(WalletBalance) >= Number(LecturePrice)){
+        // Fetch to buy the lecture
+        modal.classList.add('hidden');
+
+        const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
+            if (GotToken == false) {reject("There's no token, cannot load account data!")};
+            setInterval(() => {
+                if (FetchUserData != undefined){
+                    resolve(FetchUserData);
+                }
+            }, 100);
+        }).then(UserData => {
+            axios.post(`${location.origin}/mySubjects/lecture`, {
+                // Request body
+                phoneNumber: UserData.phoneNumber,
+                LectureName: LectureNameInput,
+                LecturePrice: LecturePriceInput.split(' ')[0],
+                LectureEstimatedTime: EstimatedTimeInput,
+                LectureCollection: String(location.pathname).split('/mySubjects/')[1].split("&")[0]
+            }).then(response => {
+                if (response.data && response.data.success){
+                    console.log('successful transaction!');
+                    location.href = `${location.origin}/mySubjects/lecture?${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}&${LectureNameInput}`;
+                }
+            }).catch(err => {
+                modal.classList.add('hidden');
+            })
+        })
+
+    }else{
+        modal.classList.add('hidden');
+        const ErrorMessage = document.querySelector('#ErrorMessage');
+        ErrorMessage.classList.remove('hidden');
+        setTimeout(() => {
+            ErrorMessage.classList.add('hidden');
+        }, 1500);
+    }
+}
+
+//window.onload = function(){
+    const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
+        if (GotToken == false) {reject("There's no token, cannot load account data!")};
+        setInterval(() => {
+            if (FetchUserData != undefined){
+                resolve(FetchUserData);
+            }
+        }, 100);
+    }).then(UserData => {
+        fetch(`${location.origin}/mySubjects/getButtonSort?phoneNumber=${UserData.phoneNumber}&subjectID=${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            if (response.ButtonSort){
+                const BoughtButtons = document.getElementsByClassName('BoughtButton');
+                const BuyButtons = document.getElementsByClassName('BuyButton');
+                for (let y = 0; y < response.ButtonSort.length; y++){
+                    if (response.ButtonSort[y] == "Buy"){
+                        BuyButtons[y].classList.remove('hidden');
+                    }else if(response.ButtonSort[y] == "Bought"){
+                        BoughtButtons[y].classList.remove('hidden');
+                    }
+                }
+            }
+        }).catch(err => {
+            console.log(err)
+            //location.href = "/mySubjects";
+        })
+    }).catch(() => {
+        location.href = "/mySubjects";
+    })    
+//}

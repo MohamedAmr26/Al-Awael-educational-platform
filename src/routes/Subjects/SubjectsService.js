@@ -2,8 +2,9 @@ const express = require('express');
 const router = express.Router();
 const path = require('path');
 const jwt = require('jsonwebtoken');
+const datefns = require('date-fns');
 const publicDirectory = path.join(__dirname, '../../../public');
-const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection} = require('../../mongoDB');
+const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 
 function TranslateGrade(Grade){
     switch(Grade){
@@ -35,10 +36,83 @@ router.get('/videoTest', (req, res) => {
     res.sendFile(path.join(publicDirectory, 'test.html'));
 })
 
-router.get('/lecture', (req, res) => {
+router.get('/lecture/redirector', async (req, res) => {
+    // Check that subjectID is valid
+    const AllSubjects = await Subjects_Database.listCollections().toArray();
+    for (let i =0; i < AllSubjects.length; i++){
+        if (req.query.subjectID === AllSubjects[i].name){
+            // subjectID Validated
+            
+            const result = await Subjects_Database.collection(AllSubjects[i].name).findOne({LectureName: {$eq: req.query.LectureName}});
+            if (result) {
+                // Lecture Name Validated
+                const billingList = await BoughtLecturesCollection.find({LectureName: {$eq: req.query.LectureName}, phoneNumber: {$eq: req.query.phoneNumber}}).toArray();
+                for (let x = 0; x < billingList.length; x++){
+                    if (billingList[x].LectureRemainingTime !== "0:00:00"){
+                        res.send({success: true});
+                        break;
+                    }else if(billingList[x].LectureRemainingTime === "0:00:00" && x+1 === billingList.length){
+                        // Didn't buy a lecture
+                        res.send({failed: true});
+                    }
+                }
+            }else{
+                // Lecture Name is not valid
+                res.send({failed: true});
+            }
+            break;
+        } else if(req.query.subjectID !== AllSubjects[i].name && i+1 === AllSubjects.length){
+            // subjectID is not valid
+            console.log(req.query.subjectID, AllSubjects[i].name)
+            res.send({failed: true});
+        }
+    }
+})
+
+router.get('/lecture', async (req, res) => {
     res.render('LecturePage.hbs');
 })
 
+router.post('/lecture', async (req, res) => {
+    try{
+        // Withdraw from user balance
+        const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.body.phoneNumber}});
+        if (UserData){
+            await BoughtLecturesCollection.insertOne({
+                phoneNumber: req.body.phoneNumber,
+                LectureName: req.body.LectureName,
+                LecturePrice: Number(req.body.LecturePrice),
+                LectureCollection: req.body.LectureCollection,
+                LectureEstimatedTime: req.body.LectureEstimatedTime,
+                LectureRemainingTime: req.body.LectureEstimatedTime
+            });
+            
+            AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
+            res.send({success: true});
+        }else{
+            res.status(500).send({err: 'error while finding the account!'});
+        }
+    }catch(err){
+        res.status(500).send(err);
+    }
+})
+router.get('/getButtonSort', async (req, res) => {
+    var ButtonSort = [];
+    const SubjectCollection = Subjects_Database.collection(req.query.subjectID);
+    const Lectures = await SubjectCollection.find({}).toArray();
+    const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.query.phoneNumber}});
+
+    for (let x = 0; x < Lectures.length; x++){
+        const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: UserData.phoneNumber}, LectureRemainingTime: {$ne: "0:00:00"}});
+        if (boughtOrNot){
+            ButtonSort.push("Bought");
+        }else{
+            ButtonSort.push("Buy");
+        }
+    }
+
+    res.send({ButtonSort});
+})
 router.get('/:subjectID&:token', async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
     const token = req.params.token;
@@ -60,22 +134,13 @@ router.get('/:subjectID&:token', async (req, res) => {
                         const TeacherObject = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
 
                         const Lectures = await SubjectCollection.find({}).toArray();
-                        var LecturesNames = [];
-                        var LecturesPrices = [];
-                        var EstimatedTimes = [];
-                        var LectureContents = [];
-
-                        Lectures.forEach((current, index) => {
-                            LecturesNames.push(Lectures[index].LectureName);
-                            EstimatedTimes.push(Lectures[index].EstimatedTime);
-                            LecturesPrices.push(Lectures[index].LecturePrice);
-                            LectureContents.push(Lectures[index].LectureContent);
-                        })
+                        const WalletBalance = UserData.WalletBalance;
 
                         res.render('SubjectPage.hbs', {SubjectName: Object.values(RequiredSubjects.Subjects)[i],
                                 TeacherName: TeacherObject[0].Name,
                                 TeacherDescription: TeacherObject[0].JobDescription,
                                 Lectures,
+                                WalletBalance
                             });
                         break;
                     }else if(Object.keys(RequiredSubjects.Subjects)[i] !== subjectID && i+1 === Object.values(RequiredSubjects.Subjects).length){
@@ -83,6 +148,7 @@ router.get('/:subjectID&:token', async (req, res) => {
                     }
                 }
             }else{
+                // Error happened while collecting the user data
                 res.sendFile(path.join(publicDirectory, '404Page.html'));
             }
         }catch(err){
@@ -91,6 +157,7 @@ router.get('/:subjectID&:token', async (req, res) => {
         }
         
     }catch(err){
+        // token is invalid
         res.sendFile(path.join(publicDirectory, '404Page.html'));
     }
 })

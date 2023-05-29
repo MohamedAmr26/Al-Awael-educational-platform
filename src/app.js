@@ -34,7 +34,7 @@ hbs.registerHelper('formatDate', function(date) {
 });
 hbs.registerHelper('getObjectKey', function(obj){
     return Object.keys(obj);
-})
+});
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);

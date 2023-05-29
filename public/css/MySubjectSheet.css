@@ -52,3 +52,11 @@ nav[class="fixed w-full z-50 "]{
 .ReturningAnim{
     animation: .2s ReturningAnim both;
 }
+#WalletBalance{
+    user-select: none;
+}
+#WalletBalance::after{
+    content: "جنية";
+    position: absolute;
+    font-size: .5em;
+}

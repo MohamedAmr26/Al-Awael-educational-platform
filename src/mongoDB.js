@@ -18,7 +18,8 @@ const TokensCollection = Alwael_Users_Database.collection('Tokens');
 const WalletRequestsCollection = Admins_Database.collection('WalletRequests');
 const GradesCollection = Subjects_Database.collection('Grades');
 const TeachersCollection = Subjects_Database.collection('Teachers');
+const BoughtLecturesCollection = Alwael_Users_Database.collection('BoughtLectures');
 
 const ID = ObjectId;
 
-module.exports = {client, Alwael_Users_Database, AccountsCollection, TokensCollection, WalletRequestsCollection, ID, GradesCollection, Subjects_Database, TeachersCollection};
+module.exports = {client, Alwael_Users_Database, AccountsCollection, TokensCollection, WalletRequestsCollection, ID, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection};

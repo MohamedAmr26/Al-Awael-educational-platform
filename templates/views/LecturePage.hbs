@@ -14,29 +14,33 @@
 </head>
 <body>
     <div class="fixed background w-full h-full"></div>
-    <div class="FlexHolder flex flex-row-reverse">
-        <div class="VideoPlayerHolder p-10">
+    <div class="FlexHolder flex flex-col lg:flex-row-reverse xl:flex-row-reverse">
+        <div class="VideoPlayerHolder p-2 lg:p-10 xl:p-10">
             <div class="Title w-fit h-fit self-center mr-auto ml-auto py-3 px-10 MainColor rounded-[50px]">
-                <h1 class="font-family-Cairo text-[2.5em] font-bold text-white textShadow">الحصة الأولي - الاحتكاك</h1>
+                <h1 class="font-family-Cairo text-[1.25em] lg:text-[2.5em] xl:text-[2.5em] text-center font-bold text-white textShadow">الحصة الأولي - الاحتكاك</h1>
             </div>
-            <div class="PlayerHolder flex flex-col MainColor mt-10 px-10 py-0 pt-5 w-[60vw] font-family-Cairo rounded-xl">
-                <div class="TimeLine flex flex-row-reverse self-center my-5 justify-between w-[40%]">
+            <div class="PlayerHolder flex flex-col MainColor mt-5 lg:mt-10 xl:mt-10 px-2 lg:px-10 xl:px-10 py-0 pt-5 w-full lg:w-[60vw] xl:w-[60vw] font-family-Cairo rounded-xl">
+                <div class="TimeLine flex flex-row-reverse self-center my-5 justify-between w-[80%] lg:w-[40%] xl:w-[40%]">
                     <h1 class="relative font-bold text-lg FilledBall">الحصة</h1>
                     <span class="line"></span>
                     <h1 class="relative font-bold text-lg UnfilledBall">الواجب</h1>
                 </div>
-                <div style="position: relative; padding-top: 56.25%;">
+                <div style="position: relative; padding-top: 56.25%;" class="w-[100%] h-fit">
                     <iframe src="
                         https://iframe.mediadelivery.net/embed/125836/87e8a1b6-d163-4156-bc1b-1952b85634fa?autoplay=false" loading="lazy" 
                         style="border: none; position: absolute; top: 0; height: 100%; width: 100%;" allow="accelerometer; 
                         gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen="true" class="rounded-xl"></iframe>
                 </div>
-                <button class="bg-[#ADFF00] self-center my-8 hover:bg-[#8AC017] rounded-md px-12 py-1.5 text-lg font-bold text-[#4A4A4A] shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">أكمل</button>
+                <div class="flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around text-lg">
+                    <button class="bg-[#ADFF00] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#8AC017] rounded-md px-14 py-1.5 font-bold text-[#4A4A4A] shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">المحتوي التالي</button>
+                    <button class="bg-[#ADFF00] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#8AC017] rounded-md px-12 py-1.5 font-bold text-[#4A4A4A] shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">المحتوي السابق</button>
+                </div>
             </div>
         </div>
-        <div class="ContentHolder self-center font-family-Cairo w-[-webkit-fill-available] ml-7">
-            <div class="MainColor py-3 w-full text-4xl font-bold text-white TextShadow text-center pb-5">محتوي الحصة</div>
-            <div class="LectureContent relative h-[80vh] flex flex-col MainColor py-1.5 px-5 mt-3 items-end">
+        <div class="ContentHolder mt-5 lg:mt-0 xl:mt-0 self-center font-family-Cairo w-[-webkit-fill-available] ml-0 px-2 lg:ml-7 xl:ml-7 lg:px-0 xl:px-0 pb-4 lg:pb-0 xl:pb-0">
+            <div class="MainColor py-3 w-full text-4xl font-bold text-white TextShadow text-center pb-5"><i class="text-white fa-solid fa-caret-down"></i>&nbsp;&nbsp; محتوي الحصة</div>
+
+            <div class="LectureContent overflow-y-scroll relative h-[80vh] flex flex-col MainColor py-1.5 px-5 mt-3 items-end">
                 <div class="ContentObject w-full flex flex-row-reverse text-2xl py-5">
                     <i class="fa-solid fa-circle-play my-1"></i>&nbsp;&nbsp;
                     <h1>فيديو - شرح الاحتكاك</h1>
@@ -59,12 +63,17 @@
                     <h1>فيديو - شرح الاحتكاك</h1>
                     <i class="fa-solid fa-lock absolute left-[30px] text-3xl"></i>
                 </div>
+
                 <hr class="my-[1px]">
                 <div class="Timer text-[2em] self-end absolute bottom-[20px] left-[20%] translate-x-1/2 bg-white rounded-3xl flex flex-row-reverse">
                     <i class="fa-solid fa-stopwatch text-red-500 mt-2 mr-3"></i>
                     <h1 class="Timing mx-3 text-red-500 font-bold">1:15:00</h1>
                 </div>
             </div>
+
         </div>
     </div>
+
+    <script src="js/GetUserDataFromToken.js"></script>
+    <script src="js/routes/Subjects/LectureRedirecting.js"></script>
 </body>
