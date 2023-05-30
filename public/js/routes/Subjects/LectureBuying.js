@@ -77,12 +77,17 @@ function BuyLecture(){
         fetch(`${location.origin}/mySubjects/getButtonSort?phoneNumber=${UserData.phoneNumber}&subjectID=${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}`, {method:"GET"}).then(response => response.json()).then(response =>{
             if (response.ButtonSort){
                 const BoughtButtons = document.getElementsByClassName('BoughtButton');
+                const HMButtons = document.getElementsByClassName('HomeworkButton');
                 const BuyButtons = document.getElementsByClassName('BuyButton');
+
                 for (let y = 0; y < response.ButtonSort.length; y++){
                     if (response.ButtonSort[y] == "Buy"){
                         BuyButtons[y].classList.remove('hidden');
                     }else if(response.ButtonSort[y] == "Bought"){
                         BoughtButtons[y].classList.remove('hidden');
+                    }
+                    else if (response.ButtonSort[y] == "Homework"){
+                        HMButtons[y].classList.remove('hidden');
                     }
                 }
             }

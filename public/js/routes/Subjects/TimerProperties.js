@@ -63,7 +63,13 @@ function getCountdown(){
 	seconds = pad( parseInt( seconds_left % 60 ) );
 
 	// format countdown string + set tag value
-	Countdown.textContent = hours + ":" + minutes + ":" + seconds; 
+	Countdown.textContent = hours + ":" + minutes + ":" + seconds;
+    if (hours == "00" && minutes == "00" && seconds <= 01){
+        SaveRemainingTime(Countdown.textContent);
+        setTimeout(() => {
+            location.href = '/mySubjects';
+        }, 2000);
+    }
 }
 
 function pad(n) {
@@ -71,7 +77,7 @@ function pad(n) {
 }
 
 // Save remaining time when user leaves the page
-function SaveRemainingTime(){
+function SaveRemainingTime(val){
     new Promise((resolve, reject) =>{
         if (!GotToken) {reject("There's no token, cannot load account data!")};
         setInterval(() => {
@@ -81,7 +87,7 @@ function SaveRemainingTime(){
         }, 100);
     }).then(UserData => {
         var data = {
-            RemainingTime: Countdown.textContent,
+            RemainingTime: val,
             phoneNumber: UserData.phoneNumber,
             LectureName
         }
@@ -102,6 +108,6 @@ document.addEventListener('visibilitychange', function () {
 
 setInterval(function () {
   if (isActive) {
-    SaveRemainingTime();
+    SaveRemainingTime(Countdown.textContent);
   }
 }, 5000);

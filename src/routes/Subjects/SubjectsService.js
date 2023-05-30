@@ -124,7 +124,8 @@ router.post('/lecture', async (req, res) => {
                 LecturePrice: Number(req.body.LecturePrice),
                 LectureCollection: req.body.LectureCollection,
                 LectureEstimatedTime: req.body.LectureEstimatedTime,
-                LectureRemainingTime: req.body.LectureEstimatedTime
+                LectureRemainingTime: req.body.LectureEstimatedTime,
+                HomeworkFinished: false
             });
             
             AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
@@ -147,7 +148,12 @@ router.get('/getButtonSort', async (req, res) => {
         if (boughtOrNot){
             ButtonSort.push("Bought");
         }else{
-            ButtonSort.push("Buy");
+            const HomeworkCheck = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: UserData.phoneNumber}, LectureRemainingTime: {$eq: process.env.REMAINING_TIME_FINISHED}, HomeworkFinished: {$eq: false}});
+            if (HomeworkCheck){
+                ButtonSort.push("Homework");
+            }else{
+                ButtonSort.push("Buy");
+            }
         }
     }
 

@@ -75,6 +75,7 @@
                             <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.LectureName}}</h1>
                             <button class="BuyButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}')">شراء الحصة</button>
                             <button class="BoughtButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/mySubjects/lecture?${location.pathname.split('/mySubjects/')[1].split('&')[0]}&{{this.LectureName}}`">أكمل الدراسة</button>
+                            <button class="HomeworkButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0">أكمل الواجب</button>
                             <button id="CaretButton" class="rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 w-fit self-center h-full" onclick="OpenContent(this, {{@index}})"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
                         </div>
                         <div class="LectureContent bg-gray-200 text-right text-lg h-fit -mt-5 p-4 hidden">
