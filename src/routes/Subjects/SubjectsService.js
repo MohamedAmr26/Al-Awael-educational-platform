@@ -49,10 +49,15 @@ router.get('/lecture/redirector', async (req, res) => {
                 const billingList = await BoughtLecturesCollection.find({LectureName: {$eq: req.query.LectureName}, phoneNumber: {$eq: req.query.phoneNumber}}).toArray();
                 for (let x = 0; x < billingList.length; x++){
                     if (billingList[x].LectureRemainingTime !== process.env.REMAINING_TIME_FINISHED){
+                        // Bought
                         res.send({success: true});
                         break;
-                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && x+1 === billingList.length){
-                        // Didn't buy a lecture
+                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && billingList[x].HomeworkFinished === false){
+                        // Homework
+                        res.send({Homework: true});
+                        break;
+                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && billingList[x].HomeworkFinished === true && x+1 === billingList.length){
+                        // Buy
                         res.send({failed: true});
                     }
                 }
@@ -74,15 +79,19 @@ router.get('/lecture', async (req, res) => {
     const LectureName = Object.keys(req.query)[1];
     const SubjectCollection = Subjects_Database.collection(subjectID);
 
-    // Get lecture content from the database
-    const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
-    if (LectureDocument){
-        res.render('LecturePage.hbs', {
-            LectureContent: LectureDocument.LectureContent,
-            LectureName
-        });
+    if (Object.keys(req.query)[2] && Object.keys(req.query)[2] === "HomeworkTRUE"){
+        res.render('HomeworkPage.hbs')
     }else{
-        res.status(500).send({err: 'cannot find the lecture!'});
+        // Get lecture content from the database
+        const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
+        if (LectureDocument){
+            res.render('LecturePage.hbs', {
+                LectureContent: LectureDocument.LectureContent,
+                LectureName
+            });
+        }else{
+            res.status(500).send({err: 'cannot find the lecture!'});
+        }
     }
 })
 

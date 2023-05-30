@@ -13,8 +13,20 @@ new Promise((resolve, reject) =>{
     fetch(`${location.origin}/mySubjects/lecture/redirector?LectureName=${LectureName}&subjectID=${subjectID}&phoneNumber=${UserData.phoneNumber}`, {method:"GET"}).then(response => response.json()).then(response =>{
         if (response.success){
             console.log('User validated!')
+            
+            if (location.href.split('&')[2] === "HomeworkTRUE"){
+                location.href = String(location.href.split('&')[0]) + '&' + String(location.href.split('&')[1]);
+            }
             StopLoading();
-            }else{
+        }else if (response.Homework){
+            console.log('User homework!')
+
+            if (location.href.split('&')[2] !== "HomeworkTRUE"){
+                location.href = location.href+ '&HomeworkTRUE';
+            }
+            
+            StopLoading();
+        }else{
             location.href = "/mySubjects";
         }
     })

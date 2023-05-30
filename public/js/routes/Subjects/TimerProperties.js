@@ -67,7 +67,7 @@ function getCountdown(){
     if (hours == "00" && minutes == "00" && seconds <= 01){
         SaveRemainingTime(Countdown.textContent);
         setTimeout(() => {
-            location.href = '/mySubjects';
+            location.href = location.href+ '&HomeworkTRUE';
         }, 2000);
     }
 }

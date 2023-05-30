@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <title>الواجب - منصة الأوائل التعليمية</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+    <link rel="stylesheet" href="css/Homework.css">
+</head>
+<body>
+    {{>headerV1 BGcolor='#45a1a0' TextColor='white' ContactUs="hidden"}}
+    <div class="fixed background w-full h-full"></div>
+    <div class="pt-24"></div>
+    <div class="FlexHolder flex flex-col lg:flex-row-reverse xl:flex-row-reverse">
+        <div class="VideoPlayerHolder p-6">
+            <div class="PlayerHolder flex flex-col MainColor px-2 lg:px-10 xl:px-10 py-0 pt-5 w-full lg:w-[60vw] xl:w-[60vw] font-family-Cairo rounded-xl h-[82vh]">
+                <div class="TimeLine flex flex-row-reverse self-center my-5 justify-between w-[80%] lg:w-[40%] xl:w-[40%]">
+                    <h1 class="relative font-bold text-lg UnfilledBall">الحصة</h1>
+                    <span class="line"></span>
+                    <h1 class="relative font-bold text-lg FilledBall">الواجب</h1>
+                </div>
+                <div class="QuestionBox px-2 py-1 rounded-2xl border-2 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col">
+                    <h1 class="QuestionTitle font-bold text-xl text-center py-2">اجب عما يلي: هل الكرة الارضية مسطحة؟</h1>
+                    <div class="Answers self-center my-2 flex gap-4 text-lg font-bold">
+                        <div>
+                            <input type="radio" id="AnswerOne" name="radio-group">
+                            <label for="AnswerOne" class="ItsLabel">نعم, مسطحة</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="AnswerTwo" name="radio-group">
+                            <label for="AnswerTwo" class="ItsLabel">نعم, مسطحة</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="AnswerThree" name="radio-group">
+                            <label for="AnswerThree" class="ItsLabel">نعم, مسطحة</label>
+                        </div>
+
+                        <div>
+                            <input type="radio" id="AnswerFour" name="radio-group">
+                            <label for="AnswerFour" class="ItsLabel">نعم, مسطحة</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col lg:flex-row xl:flex-row justify-around text-lg">
+                    <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-14 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="NextContent()"><i class="fa-solid fa-angle-left translate-y-[2px]"></i> السؤال التالي</button>
+                    <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-12 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="PreviousContent()">السؤال السابق <i class="fa-solid fa-angle-right translate-y-[2px]"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="ContentHolder relative h-[80vh] flex flex-col MainColor py-1.5 items-end mt-5 self-center font-family-Cairo w-[90%] lg:w-[-webkit-fill-available] xl:w-[-webkit-fill-available] ml-0 px-4 lg:ml-7 xl:ml-7 lg:pb-0 xl:pb-0 mb-4 lg:mb-0 xl:mb-0">
+            <div class="MainColor py-3 w-full text-4xl font-bold text-white TextShadow text-center pb-5">محتوي الحصة</div>
+        </div>
+    </div>
+
+    <script src="js/GetUserDataFromToken.js"></script>
+    <script src="js/routes/Subjects/LectureRedirecting.js"></script>
+</body>
