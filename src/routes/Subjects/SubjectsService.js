@@ -48,10 +48,10 @@ router.get('/lecture/redirector', async (req, res) => {
                 // Lecture Name Validated
                 const billingList = await BoughtLecturesCollection.find({LectureName: {$eq: req.query.LectureName}, phoneNumber: {$eq: req.query.phoneNumber}}).toArray();
                 for (let x = 0; x < billingList.length; x++){
-                    if (billingList[x].LectureRemainingTime !== "0:00:00"){
+                    if (billingList[x].LectureRemainingTime !== process.env.REMAINING_TIME_FINISHED){
                         res.send({success: true});
                         break;
-                    }else if(billingList[x].LectureRemainingTime === "0:00:00" && x+1 === billingList.length){
+                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && x+1 === billingList.length){
                         // Didn't buy a lecture
                         res.send({failed: true});
                     }
@@ -86,6 +86,33 @@ router.get('/lecture', async (req, res) => {
     }
 })
 
+router.get('/lecture/loadRemainingTime', async (req, res) => {
+    const LectureName = Object.keys(req.query)[1];
+    const phoneNumber = Object.keys(req.query)[0];
+
+    const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
+    if (billingLec){
+        res.send({RemainingTime: billingLec.LectureRemainingTime});
+    }else{
+        res.send({error: true});
+    }
+})
+
+router.put('/lecture', async (req, res) => {
+    // Save the remaining time
+    const RemainingTime = req.body.RemainingTime;
+    const phoneNumber = req.body.phoneNumber;
+    const LectureName = req.body.LectureName;
+    
+    const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
+    if (billingLec){
+        BoughtLecturesCollection.updateOne(billingLec, {$set:{LectureRemainingTime: RemainingTime}});
+        res.send({success: true});
+    }else{
+        res.send({error: true});
+    }
+})
+
 router.post('/lecture', async (req, res) => {
     try{
         // Withdraw from user balance
@@ -116,7 +143,7 @@ router.get('/getButtonSort', async (req, res) => {
     const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.query.phoneNumber}});
 
     for (let x = 0; x < Lectures.length; x++){
-        const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: UserData.phoneNumber}, LectureRemainingTime: {$ne: "0:00:00"}});
+        const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: UserData.phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
         if (boughtOrNot){
             ButtonSort.push("Bought");
         }else{

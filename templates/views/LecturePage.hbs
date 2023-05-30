@@ -14,6 +14,30 @@
     <link rel="stylesheet" href="css/LoadingCSS.css">
 </head>
 <body>
+    <div class="relative z-10" id="modal" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+  <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+
+  <div class="fixed inset-0 z-10 overflow-y-auto font-family-Cairo">
+    <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+        <div class="relative block md:overflow-hidden lg:overflow-hidden xl:overflow-hidden transform rounded-lg bg-white self-center text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg">
+            <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                <div class="sm:flex sm:items-start">
+                <div class="mt-3 text-center sm:mt-0 sm:text-left flex flex-col items-center">
+                    <h3 class="text-center font-semibold leading-4 mb-4 text-gray-900 text-lg" id="modal-title">نظام الساعات المتوقعة</h3>
+                    <p class="para text-right mt-2 border-[.5px] border-gray-500 rounded-sm h-[400px] p-2 text-gray-500 text-md overflow-y-scroll">
+                        
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+            <button type="submit" id="SubmitButton" class="bg-[--PrimaryColor] hover:bg-[--PrimaryDarkerColor] inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto" onclick="document.getElementById('modal').style.display = 'none'">موافق</button>
+    </div>
+    </div>
+    </div>
+    </div>
+</div>
+
     {{>headerV1 BGcolor='#45a1a0' TextColor='white' ContactUs="hidden"}}
     <div class="fixed background w-full h-full"></div>
     <div class="pt-24"></div>
@@ -56,7 +80,7 @@
 
                 <div class="Timer text-[2em] self-end absolute bottom-[20px] left-[20%] translate-x-1/2 bg-white rounded-3xl flex flex-row-reverse">
                     <i class="fa-solid fa-stopwatch text-red-500 mt-2 mr-3"></i>
-                    <h1 class="Timing mx-3 text-red-500 font-bold">1:15:00</h1>
+                    <h1 class="Countdown mx-3 text-red-500 font-bold"></h1>
                 </div>
             </div>
 
@@ -67,4 +91,5 @@
     <script src="js/GetUserDataFromToken.js"></script>
     <script src="js/routes/Subjects/LectureRedirecting.js"></script>
     <script src="js/routes/Subjects/OnClickPlayer.js"></script>
+    <script src="js/routes/Subjects/TimerProperties.js"></script>
 </body>

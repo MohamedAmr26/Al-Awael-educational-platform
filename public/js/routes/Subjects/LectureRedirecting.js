@@ -2,7 +2,7 @@ const subjectID = String(location.search).slice(1,-1).split('&')[0];
 const EncodedLectureName = String(location.search).slice(1,-1).split('&')[1];
 const LectureName = decodeURI(location.search).split('&')[1];
 
-const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
+new Promise((resolve, reject) =>{
     if (GotToken == false) {reject("There's no token, cannot load account data!")};
     setInterval(() => {
         if (FetchUserData != undefined){

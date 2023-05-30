@@ -30,7 +30,7 @@ function BuyLecture(){
         // Fetch to buy the lecture
         modal.classList.add('hidden');
 
-        const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
+        new Promise((resolve, reject) =>{
             if (GotToken == false) {reject("There's no token, cannot load account data!")};
             setInterval(() => {
                 if (FetchUserData != undefined){
@@ -66,7 +66,7 @@ function BuyLecture(){
 }
 
 //window.onload = function(){
-    const PromiseUserDataAccountData = new Promise((resolve, reject) =>{
+    new Promise((resolve, reject) =>{
         if (GotToken == false) {reject("There's no token, cannot load account data!")};
         setInterval(() => {
             if (FetchUserData != undefined){

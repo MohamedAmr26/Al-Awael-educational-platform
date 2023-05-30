@@ -1,4 +1,4 @@
-const PromiseUserDataHeader = new Promise((resolve, reject) =>{
+new Promise((resolve, reject) =>{
     if (GotToken == false) {
         reject("There's no token, will not automatic login");
     };
