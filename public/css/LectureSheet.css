@@ -50,6 +50,13 @@ hr{
     margin-left: 50%;
     transform: translateX(-20%);
 }
+.Selected{
+    background-color: #78848e;
+}
+.Selected h1{
+    color: whitesmoke;
+}
+
 .ContentObject{transition: .15s; cursor: pointer;}
 .ContentObject:hover{
     background-color: #78848e;

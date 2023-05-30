@@ -70,7 +70,20 @@ router.get('/lecture/redirector', async (req, res) => {
 })
 
 router.get('/lecture', async (req, res) => {
-    res.render('LecturePage.hbs');
+    const subjectID = Object.keys(req.query)[0];
+    const LectureName = Object.keys(req.query)[1];
+    const SubjectCollection = Subjects_Database.collection(subjectID);
+
+    // Get lecture content from the database
+    const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
+    if (LectureDocument){
+        res.render('LecturePage.hbs', {
+            LectureContent: LectureDocument.LectureContent,
+            LectureName
+        });
+    }else{
+        res.status(500).send({err: 'cannot find the lecture!'});
+    }
 })
 
 router.post('/lecture', async (req, res) => {
