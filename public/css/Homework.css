@@ -46,8 +46,11 @@
 [type="radio"]:checked,
 [type="radio"]:not(:checked) {
     position: absolute;
-    left: -9999px;
-}
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
 [type="radio"]:checked + label,
 [type="radio"]:not(:checked) + label
 {
@@ -57,8 +60,8 @@
     line-height: 20px;
     display: inline-block;
 }
-[type="radio"]:checked + label:before,
-[type="radio"]:not(:checked) + label:before {
+[type="radio"]:checked + label::before,
+[type="radio"]:not(:checked) + label::before {
     content: '';
     position: absolute;
     right: -25px;
