@@ -67,10 +67,10 @@
     height: 18px;
     outline: 2px solid black;
     border-radius: 100%;
-    background: #fff;
+    background: transparent;
 }
-[type="radio"]:checked + label:after,
-[type="radio"]:not(:checked) + label:after {
+[type="radio"]:checked + label::after,
+[type="radio"]:not(:checked) + label::after {
     content: '';
     width: 12px;
     height: 12px;
@@ -82,13 +82,22 @@
     -webkit-transition: all 0.2s ease;
     transition: all 0.2s ease;
 }
-[type="radio"]:not(:checked) + label:after {
+[type="radio"]:not(:checked) + label::after {
     opacity: 0;
     -webkit-transform: scale(0);
     transform: scale(0);
 }
-[type="radio"]:checked + label:after {
+[type="radio"]:checked + label::after {
     opacity: 1;
     -webkit-transform: scale(1);
     transform: scale(1);
+}
+.Question{transition: all 0.15s; user-select: none; cursor: pointer;}
+.Question:hover{
+    background-color: black;
+    color:white;
+}
+.QuestionChecked{
+    background-color: black;
+    color:white;
 }

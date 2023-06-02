@@ -15,7 +15,7 @@
 <body>
     <script src="js/routes/Subjects/Redirecting.js"></script>
     {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
-
+<div class="Main">
     <div class="planCard noOutline translate-y-[18px] mt-[6rem] w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] ml-10 from-10% to-[#948D75] to-100% rounded-2xl">
         <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance">{{WalletBalance}}</span></h1>
     </div>
@@ -89,6 +89,9 @@
             </div>
         </div>
     </div>
+</div>
+
+    {{>footer}}
     <script src="js/routes/Subjects/OpenContentEffect.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="js/GetUserDataFromToken.js"></script>

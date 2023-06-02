@@ -80,6 +80,13 @@ function BuyLecture(){
                 const HMButtons = document.getElementsByClassName('HomeworkButton');
                 const BuyButtons = document.getElementsByClassName('BuyButton');
 
+                function DeleteAll(buttons){
+                    for (let z = 0; z < buttons.length; z++){
+                        if (buttons[z].classList.contains('hidden')){
+                            buttons[z].remove();
+                        }
+                    }
+                }
                 for (let y = 0; y < response.ButtonSort.length; y++){
                     if (response.ButtonSort[y] == "Buy"){
                         BuyButtons[y].classList.remove('hidden');
@@ -90,6 +97,9 @@ function BuyLecture(){
                         HMButtons[y].classList.remove('hidden');
                     }
                 }
+                DeleteAll(BuyButtons);
+                DeleteAll(BoughtButtons);
+                DeleteAll(HMButtons);    
             }
         }).catch(err => {
             console.log(err)

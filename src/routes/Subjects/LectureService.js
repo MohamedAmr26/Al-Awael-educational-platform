@@ -1,0 +1,156 @@
+const express = require('express');
+const router = express.Router();
+const path = require('path');
+const jwt = require('jsonwebtoken');
+const datefns = require('date-fns');
+const publicDirectory = path.join(__dirname, '../../../public');
+const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
+
+router.get('/redirector', async (req, res) => {
+    // Check that subjectID is valid
+    const AllSubjects = await Subjects_Database.listCollections().toArray();
+    for (let i =0; i < AllSubjects.length; i++){
+        if (req.query.subjectID === AllSubjects[i].name){
+            // subjectID Validated
+            
+            const result = await Subjects_Database.collection(AllSubjects[i].name).findOne({LectureName: {$eq: req.query.LectureName}});
+            if (result) {
+                // Lecture Name Validated
+                const billingList = await BoughtLecturesCollection.find({LectureName: {$eq: req.query.LectureName}, phoneNumber: {$eq: req.query.phoneNumber}}).toArray();
+                for (let x = 0; x < billingList.length; x++){
+                    if (billingList[x].LectureRemainingTime !== process.env.REMAINING_TIME_FINISHED){
+                        // Bought
+                        res.send({success: true});
+                        break;
+                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && billingList[x].HomeworkFinished === false){
+                        // Homework
+                        res.send({Homework: true});
+                        break;
+                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && billingList[x].HomeworkFinished === true && x+1 === billingList.length){
+                        // Buy
+                        res.send({failed: true});
+                    }
+                }
+            }else{
+                // Lecture Name is not valid
+                res.send({failed: true});
+            }
+            break;
+        } else if(req.query.subjectID !== AllSubjects[i].name && i+1 === AllSubjects.length){
+            // subjectID is not valid
+            console.log(req.query.subjectID, AllSubjects[i].name)
+            res.send({failed: true});
+        }
+    }
+})
+
+router.get('/', async (req, res) => {
+    const subjectID = Object.keys(req.query)[0];
+    const LectureName = Object.keys(req.query)[1];
+    const SubjectCollection = Subjects_Database.collection(subjectID);
+
+    if (Object.keys(req.query)[2] && Object.keys(req.query)[2] === "HomeworkTRUE"){
+        res.render('HomeworkPage.hbs')
+    }else{
+        // Get lecture content from the database
+        const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
+        if (LectureDocument){
+            res.render('LecturePage.hbs', {
+                LectureContent: LectureDocument.LectureContent,
+                LectureName
+            });
+        }else{
+            res.status(500).send({err: 'cannot find the lecture!'});
+        }
+    }
+})
+
+router.get('/loadRemainingTime', async (req, res) => {
+    const LectureName = Object.keys(req.query)[1];
+    const phoneNumber = Object.keys(req.query)[0];
+
+    const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
+    if (billingLec){
+        res.send({RemainingTime: billingLec.LectureRemainingTime});
+    }else{
+        res.send({error: true});
+    }
+})
+
+router.put('/', async (req, res) => {
+    // Save the remaining time
+    const RemainingTime = req.body.RemainingTime;
+    const phoneNumber = req.body.phoneNumber;
+    const LectureName = req.body.LectureName;
+    
+    const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
+    if (billingLec){
+        BoughtLecturesCollection.updateOne(billingLec, {$set:{LectureRemainingTime: RemainingTime}});
+        res.send({success: true});
+    }else{
+        res.send({error: true});
+    }
+})
+
+router.post('/', async (req, res) => {
+    try{
+        // Withdraw from user balance
+        const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.body.phoneNumber}});
+        if (UserData){
+            await BoughtLecturesCollection.insertOne({
+                phoneNumber: req.body.phoneNumber,
+                LectureName: req.body.LectureName,
+                LecturePrice: Number(req.body.LecturePrice),
+                LectureCollection: req.body.LectureCollection,
+                LectureEstimatedTime: req.body.LectureEstimatedTime,
+                LectureRemainingTime: req.body.LectureEstimatedTime,
+                HomeworkFinished: false
+            });
+            
+            AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
+            res.send({success: true});
+        }else{
+            res.status(500).send({err: 'error while finding the account!'});
+        }
+    }catch(err){
+        res.status(500).send(err);
+    }
+})
+
+router.get('/loadHomework', async (req, res) => {
+    const subjectID = req.query.subjectID;
+    const LectureName = req.query.LectureName;
+    const token = req.query.token;
+
+    // Decode the token, catch any error to know whether token is right or not
+    // List subjects collections and check if the subjectID query is available between the collections
+    // Find the LectureName query between Subject documents, catch any errors
+    // Get Questions from 'LectureHomework' document
+    // Get Question Images from 'LectureHomeworkImageURLs'
+    // Send them to the response to the client
+    
+    try{
+        const stringifiedToken = await jwt.verify(token, process.env.JWT_SECRET_KEY);
+        const AllSubjects = await Subjects_Database.listCollections().toArray();
+    
+        for (let i =0; i < AllSubjects.length; i++){
+            if (subjectID === AllSubjects[i].name){
+                try{
+                    const Lecture = await Subjects_Database.collection(AllSubjects[i].name).findOne({LectureName: {$eq: LectureName}});
+                    var Homework = Lecture.LectureHomework;
+                    var HomeworkImageURLs = Lecture.LectureHomeworkImageURLs;
+                    res.send({Homework, HomeworkImageURLs});
+                }catch(err){
+                    res.status(401).send(' .something wrong, try again!');
+                }
+                break;
+            }else if(i+1 === AllSubjects.length && subjectID != AllSubjects[i].name){
+                res.status(401).send(', subjectID is invalid!');
+            }
+        }
+    }catch(err){
+        res.status(401).send(' ,refresh and try again!');
+    }
+})
+
+module.exports = router;

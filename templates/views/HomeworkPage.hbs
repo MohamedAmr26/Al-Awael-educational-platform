@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
     <title>الواجب - منصة الأوائل التعليمية</title>
-    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
     <link rel="stylesheet" href="css/Homework.css">
 </head>
@@ -25,40 +25,37 @@
                     <h1 class="relative font-bold text-lg FilledBall">الواجب</h1>
                 </div>
                 <div class="QuestionBox px-2 py-1 rounded-2xl border-2 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col">
+                    <img id="QuestionImage" class="hidden rounded-lg self-center max-w-[95%] md:max-w-[80%] lg:max-w-[80%] xl:max-w-[80%] max-h-[400px]">
                     <h1 class="QuestionTitle font-bold text-xl text-center py-2">اجب عما يلي: هل الكرة الارضية مسطحة؟</h1>
-                    <div class="Answers self-center my-2 flex gap-4 text-lg font-bold">
-                        <div>
-                            <input type="radio" id="AnswerOne" name="radio-group">
-                            <label for="AnswerOne" class="ItsLabel">نعم, مسطحة</label>
-                        </div>
-
-                        <div>
-                            <input type="radio" id="AnswerTwo" name="radio-group">
-                            <label for="AnswerTwo" class="ItsLabel">نعم, مسطحة</label>
-                        </div>
-
-                        <div>
-                            <input type="radio" id="AnswerThree" name="radio-group">
-                            <label for="AnswerThree" class="ItsLabel">نعم, مسطحة</label>
-                        </div>
-
-                        <div>
-                            <input type="radio" id="AnswerFour" name="radio-group">
-                            <label for="AnswerFour" class="ItsLabel">نعم, مسطحة</label>
+                    <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-4 text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0">
+                        <div class="Answer hidden" index="">
+                            <input type="radio" id="AnswerO" name="radio-group">
+                            <label for="AnswerO" class="AnswerTitle">نعم, مسطحة</label>
                         </div>
                     </div>
                 </div>
-                <div class="flex flex-col lg:flex-row xl:flex-row justify-around text-lg">
+                <div class="flex flex-col md:flex-row lg:flex-row xl:flex-row justify-around text-lg">
                     <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-14 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="NextContent()"><i class="fa-solid fa-angle-left translate-y-[2px]"></i> السؤال التالي</button>
                     <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-12 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="PreviousContent()">السؤال السابق <i class="fa-solid fa-angle-right translate-y-[2px]"></i></button>
                 </div>
             </div>
         </div>  
-        <div class="ContentHolder relative h-[80vh] flex flex-col MainColor py-1.5 items-end mt-5 self-center font-family-Cairo w-[90%] lg:w-[-webkit-fill-available] xl:w-[-webkit-fill-available] ml-0 px-4 lg:ml-7 xl:ml-7 lg:pb-0 xl:pb-0 mb-4 lg:mb-0 xl:mb-0">
-            <div class="MainColor py-3 w-full text-4xl font-bold text-white TextShadow text-center pb-5">محتوي الحصة</div>
+        <div class="ContentHolder relative h-[80vh] flex flex-col MainColor py-1.5 items-end mt-5 self-center font-family-Cairo w-[90%] lg:w-[-webkit-fill-available] xl:w-[-webkit-fill-available] ml-0 px-4 lg:ml-7 xl:ml-7 lg:pb-0 xl:pb-0 mb-4 lg:mb-0 xl:mb-0 font-family-Cairo">
+            <div class="MainColor py-3 w-full text-4xl font-bold text-white TextShadow text-center pb-5">الاسئلة</div>
+            <div class="QuestionsHolder mt-5 flex-wrap self-center w-[90%] flex-row gap-4  justify-center">
+                <div class="Question hidden rounded-full border-4 border-solid border-black p-4 w-12 h-12 items-center justify-center font-bold text-3xl">1</div>
+            </div>
+            <div class="ScoreHolder bg-[#D9D9D9] p-4 rounded-2xl self-center mt-10 w-[95%] md:w-[80%] lg:w-[80%] xl:w-[80%]">
+                <h1 class="w-full text-4xl font-bold text-white TextShadow text-center">الدرجة الحالية</h1>
+                <h1 class="w-full text-4xl mt-5 font-bold text-white TextShadow text-center"><span class="Correct text-green-500">صحيح 11</span> من اصل <span class="Total">20</span></h1>
+            </div>
+            <button class="SubmitButton absolute bottom-[20px] bg-[#44AF69] rounded-3xl text-2xl py-1.5 text-white hover:bg-[#378452] transition w-fit px-14 self-center my-2 lg:my-0 xl:my-0">تسليم</button>
         </div>
     </div>
+    {{>footer}}
+
 
     <script src="js/GetUserDataFromToken.js"></script>
     <script src="js/routes/Subjects/LectureRedirecting.js"></script>
+    <script src="js/routes/Subjects/HomeworkClientServe.js"></script>
 </body>
