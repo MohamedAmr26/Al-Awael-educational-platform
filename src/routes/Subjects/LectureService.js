@@ -50,7 +50,7 @@ router.get('/', async (req, res) => {
     const SubjectCollection = Subjects_Database.collection(subjectID);
 
     if (Object.keys(req.query)[2] && Object.keys(req.query)[2] === "HomeworkTRUE"){
-        res.render('HomeworkPage.hbs')
+        res.render('HomeworkPage.hbs', {LectureName})
     }else{
         // Get lecture content from the database
         const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
