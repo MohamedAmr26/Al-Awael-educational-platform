@@ -104,3 +104,22 @@
     background-color: black;
     color:white;
 }
+.CorrectAnswer::after, .WrongAnswer::after{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    z-index: 0;
+    right: 50%;
+    top: 50%;
+    transform: translate(75%, -50%);
+    padding: 20px 50px;
+    border: 1px solid black;
+    border-radius: 10px;
+}
+.WrongAnswer::after{
+    background-color: red;
+}
+.CorrectAnswer::after{
+    background-color: green;
+}

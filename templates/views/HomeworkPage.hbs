@@ -27,16 +27,17 @@
                 <div class="QuestionBox px-2 py-1 rounded-2xl border-2 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col">
                     <img id="QuestionImage" class="hidden rounded-lg self-center max-w-[95%] md:max-w-[80%] lg:max-w-[80%] xl:max-w-[80%] max-h-[400px]">
                     <h1 class="QuestionTitle font-bold text-xl text-center py-2">اجب عما يلي: هل الكرة الارضية مسطحة؟</h1>
-                    <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-4 text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0">
-                        <div class="Answer hidden" index="">
+                    <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-4 text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
+                        <div class="Answer relative hidden" index="">
                             <input type="radio" id="AnswerO" name="radio-group">
-                            <label for="AnswerO" class="AnswerTitle">نعم, مسطحة</label>
+                            <label for="AnswerO" class="AnswerTitle z-10">نعم, مسطحة</label>
                         </div>
                     </div>
                 </div>
                 <div class="flex flex-col md:flex-row lg:flex-row xl:flex-row justify-around text-lg">
-                    <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-14 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="NextContent()"><i class="fa-solid fa-angle-left translate-y-[2px]"></i> السؤال التالي</button>
-                    <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-12 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="PreviousContent()">السؤال السابق <i class="fa-solid fa-angle-right translate-y-[2px]"></i></button>
+                    <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-14 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="nextQuestion(this)"><i class="fa-solid fa-angle-left translate-y-[2px]"></i> السؤال التالي</button>
+                    <button class="bg-[#FF7F11] translate-y-5 self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-14 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="checkAnswer(this)"><i class="fa-solid fa-angle-left translate-y-[2px]"></i> تحقق من الأجابة</button>
+                    <button class="bg-[#FF7F11] self-center my-2 lg:my-8 xl:my-8 hover:bg-[#D6711B] rounded-md px-12 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="previousQuestion(this)">السؤال السابق <i class="fa-solid fa-angle-right translate-y-[2px]"></i></button>
                 </div>
             </div>
         </div>  
