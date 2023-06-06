@@ -16,6 +16,39 @@ const Answer = document.querySelector('.Answer');
 var ResponseGlobal = {};
 let AnswersCorrection = {
 };
+let UnmarkedAnswers = {
+
+};
+const CorrectText = document.querySelector('.Correct');
+const TotalText = document.querySelector('.Total');
+
+function LoadObjectsFromLocalStorage(){
+    if (localStorage.getItem('AnswersCorrection')){
+        AnswersCorrection = JSON.parse(localStorage.getItem('AnswersCorrection'));
+    }
+    if (localStorage.getItem('UnmarkedAnswers')){
+        UnmarkedAnswers = JSON.parse(localStorage.getItem('UnmarkedAnswers'));
+    }
+    LoadText();
+}
+LoadObjectsFromLocalStorage();
+function LoadText(){
+    if (!ResponseGlobal.Homework){return}
+    var counting = 0;
+    Object.values(AnswersCorrection).forEach((current) => {
+        console.log(current.Correct, current)
+        if (current.Correct === true){
+            counting++;
+        }
+    })
+    TotalText.textContent = Object.keys(ResponseGlobal.Homework).length;
+    CorrectText.textContent = "صحيح " + counting;
+}
+function AddObjectsIntoLocalstorage(){
+    localStorage.setItem('AnswersCorrection', JSON.stringify(AnswersCorrection));
+    localStorage.setItem('UnmarkedAnswers', JSON.stringify(UnmarkedAnswers));
+    LoadText();
+}
 
 function SetQuestion(Question, response, index){
     Checked = false;
@@ -44,6 +77,7 @@ function SetQuestion(Question, response, index){
 
     //Set answers
     const AnswersARR = Object.values(Object.values(response.Homework)[index]);
+    const Checkingbutton = document.querySelector('.Checkingbutton');
     for (let x = 0; x < AnswersARR.length; x++){
         const newAnswer = Answer.cloneNode(true);
         newAnswer.setAttribute('index', x);
@@ -52,6 +86,25 @@ function SetQuestion(Question, response, index){
         newAnswer.childNodes.item(3).textContent = Object.keys(Object.values(response.Homework)[index])[x];
         newAnswer.classList.remove('hidden');
         newAnswer.classList.add('flex');
+        Checkingbutton.childNodes.item(0).classList.add('fa-circle-check');
+        Checkingbutton.childNodes.item(0).classList.remove('fa-lock');        
+
+        // Remove mark effects
+        newAnswer.childNodes.item(1).removeAttribute('disabled');
+        if (newAnswer.classList.contains('WrongAnswer')){
+            newAnswer.classList.remove('WrongAnswer')
+        }else if(newAnswer.classList.contains('CorrectAnswer')){
+            newAnswer.classList.remove('CorrectAnswer')
+        }
+
+        Object.values(UnmarkedAnswers).forEach((current, index) => {
+            if (current === Answers.getAttribute('Qindex')){
+                if (newAnswer.childNodes.item(3).textContent === Object.keys(UnmarkedAnswers)[index]){
+                    newAnswer.childNodes.item(1).checked = true;
+                }
+            }
+        });
+
         Object.values(AnswersCorrection).forEach((current, index) => {
             if (current.Qindex === Answers.getAttribute('Qindex')){
                 if (newAnswer.childNodes.item(3).textContent === Object.keys(AnswersCorrection)[index]){
@@ -60,17 +113,11 @@ function SetQuestion(Question, response, index){
                 if (newAnswer.getAttribute('index') === Answers.getAttribute('cIndex')){
                     newAnswer.classList.add('CorrectAnswer');
                 }
-                newAnswer.setAttribute('disabled', '');
+                newAnswer.childNodes.item(1).setAttribute('disabled', '');
+                Checkingbutton.childNodes.item(0).classList.remove('fa-circle-check');
+                Checkingbutton.childNodes.item(0).classList.add('fa-lock');        
             }
         });
-
-        // Remove mark effects
-        if (newAnswer.classList.contains('WrongAnswer')){
-            newAnswer.classList.remove('WrongAnswer')
-        }else if(newAnswer.classList.contains('CorrectAnswer')){
-            newAnswer.classList.remove('CorrectAnswer')
-        }
-        newAnswer.childNodes.item(1).removeAttribute('disabled');
 
         Object.values(Object.values(response.Homework)[index]).forEach((current, index) => {
             if (current === true){
@@ -81,12 +128,26 @@ function SetQuestion(Question, response, index){
 
         newAnswer.childNodes.item(1).addEventListener('click', () => {
             Checked = true;
+            if (Object.values(UnmarkedAnswers).length > 0){
+                Object.values(UnmarkedAnswers).forEach((cuur, index) => {
+                    if (cuur === Answers.getAttribute('Qindex')){
+                        delete UnmarkedAnswers[Object.keys(UnmarkedAnswers)[index]];
+                        UnmarkedAnswers[newAnswer.childNodes.item(3).textContent] = Answers.getAttribute('Qindex');
+                    }else if(index+1 === Object.values(UnmarkedAnswers).length && cuur != Answers.getAttribute('Qindex')){
+                        UnmarkedAnswers[newAnswer.childNodes.item(3).textContent] = Answers.getAttribute('Qindex');
+                    }
+                })    
+            }else{
+                UnmarkedAnswers[newAnswer.childNodes.item(3).textContent] = Answers.getAttribute('Qindex');
+            }
+
             Answers.childNodes.forEach((current) => {
                 if (current.classList && current.classList.contains('selected')){
                     current.classList.remove('selected');
                 }
             })
             newAnswer.classList.add('selected');
+            AddObjectsIntoLocalstorage()
         })
     }
 }
@@ -105,6 +166,7 @@ function LoadOnPage(response){
     }
 
     AddListeners(response);
+    LoadText();
 }
 
 function AddListeners(response){
@@ -142,8 +204,9 @@ function MarkQuestion(){
             }
             current.childNodes.item(1).setAttribute('disabled', '');
         })
-        console.log(AnswersCorrection);    
+        console.log(AnswersCorrection);
     }
+    AddObjectsIntoLocalstorage();
 }
 
 function checkAnswer(button){
@@ -151,6 +214,9 @@ function checkAnswer(button){
         Debounce = true;
         MarkQuestion()
 
+        button.childNodes.item(0).classList.remove('fa-circle-check');
+        button.childNodes.item(0).classList.add('fa-lock');
+        
         // Move to next question
         QuestionsHolder.childNodes.forEach((current, index) => {
             if (current.classList && Number(current.textContent) === Number(Answers.getAttribute('Qindex'))+2){
