@@ -97,7 +97,6 @@ router.get('/:subjectID&:token', async (req, res) => {
                 res.sendFile(path.join(publicDirectory, '404Page.html'));
             }
         }catch(err){
-            console.log(err)
             res.sendFile(path.join(publicDirectory, '404Page.html'));
         }
         

@@ -47,7 +47,6 @@ router.get('/redirector', async (req, res) => {
             break;
         } else if(req.query.subjectID !== AllSubjects[i].name && i+1 === AllSubjects.length){
             // subjectID is not valid
-            console.log(req.query.subjectID, AllSubjects[i].name)
             res.send({failed: true});
         }
     }
@@ -180,6 +179,25 @@ router.put('/loadHomework', async (req, res) => {
             res.send({success: true});
         }else{
             res.status(401).send(err+ ' , the lecture is not available!');
+        }
+    }catch(err){
+        res.status(401).send(err+ ' , problem in searching for user bought lecture!');
+    }
+})
+
+router.get('/checkCurrentLecture', async (req, res) => {
+    const token = req.query.token;
+    const lectureName = req.query.LectureName;
+    const stringifiedToken = await getUserDataFromToken(token);
+    if (stringifiedToken.error) {return res.status(401).send(' ,refresh and try again!');}
+    const phoneNumber = String(stringifiedToken.phoneNumber);
+
+    try{
+        const billingLec = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
+        if (billingLec){
+            res.send({fail: true});
+        }else{
+            res.send({success: true});
         }
     }catch(err){
         res.status(401).send(err+ ' , problem in searching for user bought lecture!');

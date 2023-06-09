@@ -16,8 +16,7 @@ function OpenBuyModal(Name, Price, EstimatedTime){
     }
 }
 
-function BuyLecture(){
-    // Validate that the balance equals or bigger than the lecture price
+async function BuyLecture(){
     const WalletBalance = document.querySelector('#WalletBalance').textContent;
     const LecturePrice = document.querySelector('.LecturePriceModal').textContent.split(' ')[0];
     const modal = document.querySelector('#modal');
@@ -25,38 +24,57 @@ function BuyLecture(){
     const LecturePriceInput = document.querySelector('.LecturePriceModal').textContent;
     const EstimatedTimeInput = document.querySelector('.LectureEstimatedModal').textContent;
     const RemainingTimeInput = document.querySelector('.LectureRemainingModal').textContent;
+    var SuccessCurrent = false;
 
+    // Validate that the balance equals or bigger than the lecture price
     if (Number(WalletBalance) >= Number(LecturePrice)){
-        // Fetch to buy the lecture
-        modal.classList.add('hidden');
-
-        new Promise((resolve, reject) =>{
-            if (GotToken == false) {reject("There's no token, cannot load account data!")};
-            setInterval(() => {
-                if (FetchUserData != undefined){
-                    resolve(FetchUserData);
-                }
-            }, 100);
-        }).then(UserData => {
-            axios.post(`${location.origin}/mySubjects/lecture`, {
-                // Request body
-                phoneNumber: UserData.phoneNumber,
-                LectureName: LectureNameInput,
-                LecturePrice: LecturePriceInput.split(' ')[0],
-                LectureEstimatedTime: EstimatedTimeInput,
-                LectureCollection: String(location.pathname).split('/mySubjects/')[1].split("&")[0]
-            }).then(response => {
-                if (response.data && response.data.success){
-                    console.log('successful transaction!');
-                    location.href = `${location.origin}/mySubjects/lecture?${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}&${LectureNameInput}`;
-                }
-            }).catch(err => {
-                modal.classList.add('hidden');
-            })
+        // Validate that the user don't have any current lecture
+        await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}&token=${localStorage.getItem('token')}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            if (response.success){
+                SuccessCurrent = true;
+            }else if (response.fail){
+                SuccessCurrent = false;
+                console.log('you are already in a lecture, finish it first!');
+                const ErrorMessage2 = document.querySelector('#ErrorMessage2');
+                ErrorMessage2.classList.remove('hidden');
+                setTimeout(() => {
+                    ErrorMessage2.classList.add('hidden');
+                }, 1500);        
+            }
+        }).catch(err => {
+            console.log(err)
         })
 
+        if (SuccessCurrent === true){
+            modal.classList.add('hidden');
+
+            new Promise((resolve, reject) =>{
+                if (GotToken == false) {reject("There's no token, cannot load account data!")};
+                setInterval(() => {
+                    if (FetchUserData != undefined){
+                        resolve(FetchUserData);
+                    }
+                }, 100);
+            }).then(UserData => {
+                // Fetch to buy the lecture
+                axios.post(`${location.origin}/mySubjects/lecture`, {
+                    // Request body
+                    phoneNumber: UserData.phoneNumber,
+                    LectureName: LectureNameInput,
+                    LecturePrice: LecturePriceInput.split(' ')[0],
+                    LectureEstimatedTime: EstimatedTimeInput,
+                    LectureCollection: String(location.pathname).split('/mySubjects/')[1].split("&")[0]
+                }).then(response => {
+                    if (response.data && response.data.success){
+                        console.log('successful transaction!');
+                        location.href = `${location.origin}/mySubjects/lecture?${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}&${LectureNameInput}`;
+                    }
+                }).catch(err => {
+                    modal.classList.add('hidden');
+                })
+            })    
+        }
     }else{
-        modal.classList.add('hidden');
         const ErrorMessage = document.querySelector('#ErrorMessage');
         ErrorMessage.classList.remove('hidden');
         setTimeout(() => {
