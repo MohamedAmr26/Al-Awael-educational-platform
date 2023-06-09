@@ -6,6 +6,15 @@ const datefns = require('date-fns');
 const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 
+async function getUserDataFromToken(token){
+    try{
+        const stringifiedToken = await jwt.verify(token, process.env.JWT_SECRET_KEY);
+        return stringifiedToken;
+    }catch(err){
+        return {error: true};
+    }
+}
+
 router.get('/redirector', async (req, res) => {
     // Check that subjectID is valid
     const AllSubjects = await Subjects_Database.listCollections().toArray();
@@ -104,7 +113,8 @@ router.post('/', async (req, res) => {
                 LectureCollection: req.body.LectureCollection,
                 LectureEstimatedTime: req.body.LectureEstimatedTime,
                 LectureRemainingTime: req.body.LectureEstimatedTime,
-                HomeworkFinished: false
+                HomeworkFinished: false,
+                HomeworkScore: ''
             });
             
             AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
@@ -130,26 +140,49 @@ router.get('/loadHomework', async (req, res) => {
     // Send them to the response to the client
     
     try{
-        const stringifiedToken = await jwt.verify(token, process.env.JWT_SECRET_KEY);
-        const AllSubjects = await Subjects_Database.listCollections().toArray();
+        const stringifiedToken = await getUserDataFromToken(token);
+        if (stringifiedToken.error){return res.status(401).send(' .something wrong, try again!')};
+            const AllSubjects = await Subjects_Database.listCollections().toArray();
     
-        for (let i =0; i < AllSubjects.length; i++){
-            if (subjectID === AllSubjects[i].name){
-                try{
-                    const Lecture = await Subjects_Database.collection(AllSubjects[i].name).findOne({LectureName: {$eq: LectureName}});
-                    var Homework = Lecture.LectureHomework;
-                    var HomeworkImageURLs = Lecture.LectureHomeworkImageURLs;
-                    res.send({Homework, HomeworkImageURLs});
-                }catch(err){
-                    res.status(401).send(' .something wrong, try again!');
+            for (let i =0; i < AllSubjects.length; i++){
+                if (subjectID === AllSubjects[i].name){
+                    try{
+                        const Lecture = await Subjects_Database.collection(AllSubjects[i].name).findOne({LectureName: {$eq: LectureName}});
+                        var Homework = Lecture.LectureHomework;
+                        var HomeworkImageURLs = Lecture.LectureHomeworkImageURLs;
+                        res.send({Homework, HomeworkImageURLs});
+                    }catch(err){
+                        res.status(401).send(' .something wrong, try again!');
+                    }
+                    break;
+                }else if(i+1 === AllSubjects.length && subjectID != AllSubjects[i].name){
+                    res.status(401).send(', subjectID is invalid!');
                 }
-                break;
-            }else if(i+1 === AllSubjects.length && subjectID != AllSubjects[i].name){
-                res.status(401).send(', subjectID is invalid!');
-            }
-        }
+            }    
     }catch(err){
         res.status(401).send(' ,refresh and try again!');
+    }
+})
+
+router.put('/loadHomework', async (req, res) => {
+    const homeworkScore = req.body.HomeworkScore;
+    const lectureName = req.body.LectureName;
+    const token = req.body.token;
+
+    const stringifiedToken = await getUserDataFromToken(token);
+    if (stringifiedToken.error) {return res.status(401).send(' ,refresh and try again!');}
+    const phoneNumber = String(stringifiedToken.phoneNumber);
+    try{
+        const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: lectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$eq: process.env.REMAINING_TIME_FINISHED}, HomeworkFinished: {$eq: false}});
+        
+        if (billingLec){
+            BoughtLecturesCollection.updateOne(billingLec, {$set:{HomeworkFinished: true, HomeworkScore: homeworkScore}});
+            res.send({success: true});
+        }else{
+            res.status(401).send(err+ ' , the lecture is not available!');
+        }
+    }catch(err){
+        res.status(401).send(err+ ' , problem in searching for user bought lecture!');
     }
 })
 

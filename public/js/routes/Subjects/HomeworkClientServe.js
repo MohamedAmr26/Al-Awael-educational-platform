@@ -1,7 +1,14 @@
 // fetch call to the server to get homework data response
 fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&subjectID=${subjectID}&LectureName=${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
     if (response){
-        LoadOnPage(response);
+        if (ProcessDone == false){
+            const inter = setInterval(() => {
+                if (ProcessDone == true){
+                    LoadOnPage(response);
+                    clearInterval(inter);
+                }
+            }, 200);
+        }
     }
 }).catch(err => {
     alert(err + ", refresh the page and try again!");
@@ -32,8 +39,7 @@ function LoadObjectsFromLocalStorage(){
     LoadText();
 }
 LoadObjectsFromLocalStorage();
-function LoadText(){
-    if (!ResponseGlobal.Homework){return}
+function GetCorrectAnswers(){
     var counting = 0;
     Object.values(AnswersCorrection).forEach((current) => {
         console.log(current.Correct, current)
@@ -41,7 +47,12 @@ function LoadText(){
             counting++;
         }
     })
+    return counting;
+}
+function LoadText(){
+    if (!ResponseGlobal.Homework){return}
     TotalText.textContent = Object.keys(ResponseGlobal.Homework).length;
+    const counting = GetCorrectAnswers();
     CorrectText.textContent = "صحيح " + counting;
 }
 function AddObjectsIntoLocalstorage(){
@@ -195,13 +206,14 @@ function MarkQuestion(){
                 current.classList.add('CorrectAnswer');
                 if (current.classList.contains('selected')){
                     AnswersCorrection[current.childNodes.item(3).textContent] = {Correct: true, Qindex: Answers.getAttribute('Qindex')};
-                }    
+                    document.querySelector('.CorrectSound').play();
+                }
             }else{
                 // Wrong answer
                 current.classList.add('WrongAnswer');
                 if (current.classList.contains('selected')){
                     AnswersCorrection[current.childNodes.item(3).textContent] = {Correct: false, Qindex: Answers.getAttribute('Qindex')};            }
-            }
+                }
             current.childNodes.item(1).setAttribute('disabled', '');
         })
         console.log(AnswersCorrection);
@@ -256,5 +268,52 @@ function nextQuestion(button){
 function previousQuestion(button){
     if (Debounce == false && CheckThatQuestionExists(Number(Answers.getAttribute('Qindex'))-2) == true){
         SetQuestion(getQuestionFromIndex(Number(Answers.getAttribute('Qindex'))-1), ResponseGlobal, Number(Answers.getAttribute('Qindex'))-1);
+    }
+}
+
+let submitDebounce = false;
+function Submit(){
+    if (submitDebounce == false && ResponseGlobal.Homework && AnswersCorrection){
+        submitDebounce = true;
+        // Check that all questions are answered
+        const answersNumber = Object.keys(ResponseGlobal.Homework).length;
+        const answersAnswered = Object.keys(AnswersCorrection).length;
+        if (answersNumber === answersAnswered){
+            // Send request to the server to finish the lecture
+            const data = {
+                token: localStorage.getItem('token'),
+                LectureName,
+                HomeworkScore: String(answersNumber) + '/' + String(GetCorrectAnswers())
+            }
+            fetch(`${location.
+                origin}/mySubjects/lecture/loadHomework`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+                if (response){
+                    // Empty AnswersCorrection and UnmarkedAnswers objects
+                    AnswersCorrection = {};
+                    UnmarkedAnswers = {};
+                    localStorage.setItem('AnswersCorrection', '{}');
+                    localStorage.setItem('UnmarkedAnswers', '{}');
+                    
+                    // Show lecture finished page
+                    document.querySelector('.Main').classList.add('hidden');
+                    document.querySelector('.LectureFinished').classList.add('flex');
+                    document.querySelector('.LectureFinished').classList.remove('hidden');
+                    document.querySelector('.CongratsSound').play();
+                    document.querySelector('.Score').textContent = `درجة الواجب: ${data.HomeworkScore}`
+                }
+            }).catch(err => {
+                alert(err);
+            });
+            
+        }else{
+            document.querySelector('#ErrorMessage').classList.remove("hidden");
+            setTimeout(() => {
+                document.querySelector('#ErrorMessage').classList.add("hidden");
+            }, 1000);
+        }
+
+        setTimeout(() => {
+            submitDebounce = false;
+        }, 5000);
     }
 }
