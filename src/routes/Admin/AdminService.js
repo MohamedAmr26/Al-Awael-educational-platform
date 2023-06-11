@@ -35,7 +35,7 @@ router.put('/walletRequests', (req, res) =>{
                 }
                 else{
                     res.send({CardDelete: true});
-                }
+              }
             })
         }else{
             res.send({CardDelete: true});
