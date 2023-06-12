@@ -8,21 +8,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
     <title>حسابي - منصة الأوائل التعليمية</title>
-    <!--<script src="tailwindDev.js"></script> Development Ppose-->
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/dashboardSheet.css">
 </head>
 <body class="overflow-x-hidden">
     {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
     <div class="fixed background"></div>
-    
-    <div class="menu flex items-center font-family-Cairo mt-[6.5em]">
-        <a href="/dashboard/accountData">بيانات الحساب <hr></a>
-        <a href="/dashboard/latestActivity">النشاط مؤخراً <hr></a>
-        <a class="locked">الجدول <hr></a>
-        <a href="/dashboard/wallet">المحفظة <hr></a>
-        <a href="#">الباقات <hr></a>
-        <a href="#">المواد الدراسية <hr></a>
-    </div>
+    <div class="main flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around">
+        <div class="menu flex items-center self-center font-family-Cairo mt-[6.5em]">
+            <a href="/dashboard/accountData">بيانات الحساب <hr></a>
+            <a href="/dashboard/latestActivity">النشاط مؤخراً <hr></a>
+            <a class="locked">الجدول <hr></a>
+            <a href="/dashboard/wallet">المحفظة <hr></a>
+            <a href="#">الباقات <hr></a>
+            <a href="#">المواد الدراسية <hr></a>
+        </div>
     <div class="display min-h-[90%] mt-[7em]">
         {{#if wallet}}
             <div class="planCard noOutline relative w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] mt-10 ml-10 from-10% to-[#948D75] to-100%">
@@ -118,6 +118,7 @@
                 }
             </style>
             {{/if}}
+    </div>
     </div>
 </body>
 

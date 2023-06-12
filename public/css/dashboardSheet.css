@@ -9,28 +9,27 @@
     height: 100vh;
     background-image: url(https://gcdnb.pbrd.co/images/I9NxN8gy8PE3.png?o=1);
     background-size: cover;
+    z-index: -1;
 }
 .menu{
     justify-content: flex-start;
     flex-direction: column;
-    position: absolute;
     width: 17.813vw;
-    height: 90%;
+    height: 100%;
     top: 50%;
     right: 20px;
 
-    transform: translateY(-50%);
+    /*transform: translateY(-50%);*/
     background: #FFFFFF;
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     border-radius: 15px;
 }
 .display{
-    position: absolute;
     width: calc(100vw - 23vw);
     left: 35px;
     top: 50%;
 
-    transform: translateY(-50%);
+    /*transform: translateY(-50%);*/
     background: #FFFFFF;
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
     border-radius: 15px;
@@ -154,10 +153,6 @@ select, input:focus{
         overflow-x: scroll;
         height: 12vh;
         width: 100%;
-        top: 10px;
-        right: 50%;
-    
-        transform: translateX(50%);
     }
     .menu a:nth-child(1){
         margin-top: 0px;
@@ -183,10 +178,9 @@ select, input:focus{
     .display{
         width: 95%;
         height: fit-content;
+        align-self: center;
+        margin-top: 30px;
         padding-bottom: 30px;
-        left: 50%;
-        top: 15vh;
-        transform: translateX(-50%);
     }
     .card{
         min-width: 80%;
@@ -205,10 +199,6 @@ select, input:focus{
         overflow-x: scroll;
         height: 12vh;
         width: 100%;
-        top: 10px;
-        right: 50%;
-    
-        transform: translateX(50%);
     }
     .menu a:nth-child(1){
         margin-top: 0px;
@@ -232,9 +222,8 @@ select, input:focus{
     }
     .display{
         width: 95%;
-        left: 50%;
-        top: 15vh;
-        transform: translateX(-50%);
+        align-self: center;
+        margin-top: 30px;
     }
     .card{
         min-width: 80%;
