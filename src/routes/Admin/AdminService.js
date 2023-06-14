@@ -2,6 +2,32 @@ const express = require('express');
 const router = express.Router();
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, WalletRequestsCollection, ID} = require('../../mongoDB');
 
+router.get('/', (req, res) => {
+    res.render('AdminLogin.hbs');
+})
+
+router.get('/getDataFromToken', (req, res) => {
+    const token = req.query.token;
+    // jwt the token
+    // if valid, get the id from it
+    // send success message if id is in database
+    // wether that send failed message!
+})
+
+router.put('/login', (req, res) => {
+    const id = req.id;
+    const password = req.password;
+
+    // check that id is valid
+    // check that password is valid
+    // if they are valid, 
+    /*
+        / make a cookie for adminToken
+        / put id value inside the token
+        / redirect to the admin panel
+    */
+})
+
 router.get('/walletRequests', (req, res) => {
     WalletRequestsCollection.find({}).toArray().then(response => {
         res.render('WalletRequests.hbs', {response});

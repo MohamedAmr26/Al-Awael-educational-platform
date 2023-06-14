@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - Login</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+    <script src='js/routes/Admin/loginForm.js'></script>
+</head>
+<body class="flex flex-col h-screen justify-between">    
+    <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8 font-family-Cairo">
+    <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+        <h2 class="mt-10 text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">تسجيل الدخول - أدمن</h2>
+        <h3 class="text-center text-xl leading-9 tracking-tight text-red-400 hidden" id="ErrorMessage1">رسالة خطأ</h3>
+    </div>
+
+<div class="mt-5 sm:mx-auto sm:w-full sm:max-w-sm text-right">
+    <form class="space-y-6" id="form" method="POST">
+    <div>
+        <label for="id" class="block text-sm font-medium leading-6 text-gray-900">الكود</label>
+        <div class="mt-2">
+            <input id="id" minlength="11" maxlength="11" name="id" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+        </div>
+    </div>
+
+    <div>
+        <div class="mt-2 text-right relative">
+            <i class="fa-solid fa-eye-slash absolute left-3 top-[70%] -translate-y-1/2 cursor-pointer" id="eyeButton" onclick="RemovePasswordUnseeeyeButton(this, document.getElementById('Password'))"></i>
+            <label for="Password" class="text-right block text-sm font-medium leading-6 text-gray-900">كلمة المرور</label>
+            <input id="Password" maxlength="40" minlength="8" name="Password" type="Password" autocomplete="current-password" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+        </div>
+    </div>
+
+    <div>
+        <button type="submit" class="bg-[--PrimaryColor] hover:bg-[--PrimaryDarkerColor] flex w-full justify-center rounded-md px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">تأكيد</button>
+    </div>
+    </form>
+</div>
+</div>
+
+    {{>footer}}
+    <script>
+        function RemovePasswordUnseeeyeButton(eyeButton, passwordInput){
+            event.preventDefault();
+            if (eyeButton.classList.contains('fa-eye-slash')){
+                passwordInput.type = "text";
+                eyeButton.classList.add('fa-eye');
+                eyeButton.classList.remove('fa-eye-slash');
+            }else{
+                passwordInput.type = "password";
+                eyeButton.classList.remove('fa-eye');
+                eyeButton.classList.add('fa-eye-slash');
+            }
+        }
+    </script>
+    <script src="js/routes/Admin/adminRedirecting.js"></script>
+</body>
+</html>
