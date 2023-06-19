@@ -1138,6 +1138,10 @@ video {
   max-height: 70vh;
 }
 
+.min-h-\[80\%\] {
+  min-height: 80%;
+}
+
 .min-h-\[90\%\] {
   min-height: 90%;
 }
@@ -1148,6 +1152,10 @@ video {
 
 .min-h-full {
   min-height: 100%;
+}
+
+.w-1 {
+  width: 0.25rem;
 }
 
 .w-10 {
@@ -2841,6 +2849,10 @@ video {
 .py-\[8\.5px\] {
   padding-top: 8.5px;
   padding-bottom: 8.5px;
+}
+
+.pb-12 {
+  padding-bottom: 3rem;
 }
 
 .pb-20 {

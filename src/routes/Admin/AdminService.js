@@ -1,31 +1,41 @@
 const express = require('express');
 const router = express.Router();
-const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, WalletRequestsCollection, ID} = require('../../mongoDB');
+const {client, Alwael_Users_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection} = require('../../mongoDB');
+const jwt = require('jsonwebtoken');
 
 router.get('/', (req, res) => {
     res.render('AdminLogin.hbs');
 })
-
-router.get('/getDataFromToken', (req, res) => {
-    const token = req.query.token;
-    // jwt the token
-    // if valid, get the id from it
-    // send success message if id is in database
-    // wether that send failed message!
+router.get('/panel', (req, res) => {
+    res.render('AdminPanel.hbs');
 })
 
-router.put('/login', (req, res) => {
-    const id = req.id;
-    const password = req.password;
 
-    // check that id is valid
-    // check that password is valid
-    // if they are valid, 
-    /*
-        / make a cookie for adminToken
-        / put id value inside the token
-        / redirect to the admin panel
-    */
+router.get('/getDataFromToken', async (req, res) => {
+    const token = req.query.token;
+
+    try{
+        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+        res.send({success: true});
+    }catch(err){
+        res.send({error: `${err} ,error in stringing the token!`}).status(500);
+    }
+})
+
+router.post('/login', async (req, res) => {
+    const id = Number(req.body.id);
+    const password = String(req.body.password);
+
+    try{
+        const accountResult = await AdminsAccountsCollection.findOne({id: {$eq: id}, password: {$eq: password}}, {_id: 0});
+        if (accountResult){
+            res.send({success: true, token: jwt.sign({id: accountResult.id, rank: accountResult.rank}, process.env.JWT_SECRET_KEY)});
+        }else{
+            res.send({error: 'cannot find account with the same input!'}).status(404);
+        }
+    }catch(err){
+        res.send({error: `${err} ,error in finding the account!`}).status(500);
+    }
 })
 
 router.get('/walletRequests', (req, res) => {
