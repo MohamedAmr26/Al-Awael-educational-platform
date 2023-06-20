@@ -16,6 +16,21 @@ router.get('/upload', (req, res) => {
     res.render('UploadVideos.hbs');
 })
 
+router.get('/getAPIInformation', async (req, res) => {
+    const token = req.query.token;
+
+    try{
+        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+        const BunnyAPIData = {
+            ACCESS_KEY: process.env.ACCESS_KEY,
+            LIBRARY_ID: process.env.LIBRARY_ID,
+            COLLECTION_ID: process.env.COLLECTION_ID
+        }
+        res.send({success: true, BunnyAPIData});
+    }catch(err){
+        res.send({error: `${err} ,error in stringing the token!`}).status(500);
+    }
+})
 
 router.get('/getDataFromToken', async (req, res) => {
     const token = req.query.token;
