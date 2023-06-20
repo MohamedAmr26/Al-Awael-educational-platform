@@ -16,7 +16,7 @@ router.get('/getDataFromToken', async (req, res) => {
 
     try{
         const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-        res.send({success: true});
+        res.send({success: true, stringifiedToken});
     }catch(err){
         res.send({error: `${err} ,error in stringing the token!`}).status(500);
     }

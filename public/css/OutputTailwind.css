@@ -1138,6 +1138,10 @@ video {
   max-height: 70vh;
 }
 
+.min-h-\[250px\] {
+  min-height: 250px;
+}
+
 .min-h-\[80\%\] {
   min-height: 80%;
 }
@@ -1220,6 +1224,10 @@ video {
 
 .w-\[227px\] {
   width: 227px;
+}
+
+.w-\[250px\] {
+  width: 250px;
 }
 
 .w-\[265px\] {
@@ -2998,6 +3006,11 @@ video {
   line-height: 2.5rem;
 }
 
+.text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+
 .text-6xl {
   font-size: 3.75rem;
   line-height: 1;
@@ -3620,6 +3633,12 @@ video {
   color: rgb(156 163 175 / var(--tw-text-opacity));
 }
 
+.hover\:scale-110:hover {
+  --tw-scale-x: 1.1;
+  --tw-scale-y: 1.1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .hover\:bg-\[\#378452\]:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(55 132 82 / var(--tw-bg-opacity));
@@ -3657,6 +3676,11 @@ video {
 .hover\:bg-red-700:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(185 28 28 / var(--tw-bg-opacity));
+}
+
+.hover\:bg-slate-400:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(148 163 184 / var(--tw-bg-opacity));
 }
 
 .hover\:text-\[\#1F2539\]:hover {
