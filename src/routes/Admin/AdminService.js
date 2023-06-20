@@ -9,6 +9,12 @@ router.get('/', (req, res) => {
 router.get('/panel', (req, res) => {
     res.render('AdminPanel.hbs');
 })
+router.get('/createLecture', (req, res) => {
+    res.render('CreateLecture.hbs');
+})
+router.get('/upload', (req, res) => {
+    res.render('UploadVideos.hbs');
+})
 
 
 router.get('/getDataFromToken', async (req, res) => {

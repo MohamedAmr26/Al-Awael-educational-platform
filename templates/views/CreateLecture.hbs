@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - Create New Lecture</title>
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+</head>
+<body rank="1">
+        <h1 class="font-family-Cairo text-5xl font-bold text-center my-5">انشاء حصة جديدة</h1>
+        <form class="font-family-Cairo text-right flex items-center p-5 flex-col gap-5">
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="StudyingSection" class="block text-lg font-bold leading-6 text-gray-900">الصف الدراسي</label>
+                <div class="mt-2">
+                    <select id="Grade" name="Grade" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
+                        <option value="middleFirst">الأول الأعدادي</option>
+                        <option value="middleSecond">الثاني الأعدادي</option>
+                        <option value="middleThird">الثالث الأعدادي</option>
+                        <option value="secondaryOne">الأول الثانوي</option>
+                        <option value="secondaryTwo">الثاني الثانوي</option>
+                        <option value="secondaryThree">الثالث الثانوي</option>
+                    </select>
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="StudyingSection" class="block text-lg font-bold leading-6 text-gray-900">المادة</label>
+                <div class="mt-2">
+                    <select id="Subject" name="Subject" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                        <option value="General">الأول الاعدادي</option>
+                    </select>
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="LectureName" class="block text-lg font-bold leading-6 text-gray-900">أسم الحصة</label>
+                <div class="mt-2">
+                    <input id="id" name="id" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="LectureName" class="block text-lg font-bold leading-6 text-gray-900">سعر الحصة</label>
+                <div class="mt-2">
+                    <input id="LectureName" name="LectureName" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="EstimatedTime" class="block text-lg font-bold leading-6 text-gray-900">وقت الحصة المتوقع</label>
+                <div class="mt-2">
+                    <input value="00:00:01" id="EstimatedTime" name="EstimatedTime" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="LectureContent" class="block text-lg font-bold leading-6 text-gray-900">مقاطع الحصة</label>
+                <div class="mt-2 flex gap-2">
+                    <input placeholder="اسم المقطع" id="LectureContent" name="LectureContent" type="text" required class="block w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                    <strong class="self-center text-xl">:</strong>
+                    <input placeholder="أيدي المقطع" id="LectureContent" name="LectureContent" type="text" required class="block w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+                <div class="mt-2 flex gap-2">
+                    <input placeholder="اسم المقطع" id="LectureContent" name="LectureContent" type="text" required class="block w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                    <strong class="self-center text-xl">:</strong>
+                    <input placeholder="أيدي المقطع" id="LectureContent" name="LectureContent" type="text" required class="block w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+                <a class="cursor-pointer text-xl"><i class="fa-solid fa-circle-plus text-green-700"></i></a>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="LectureContent" class="block text-lg font-bold leading-6 text-gray-900">أسئلة الواجب</label>
+                <input type="checkbox" id="HomeworkCheck" name="HomeworkCheck" class="my-5" checked>
+                <label for="HomeworkCheck" class="text-md text-gray-900">يوجد واجب للحصة</label>
+                <div class="relative mt-2 flex flex-col gap-2 border-2 p-5 border-black items-center">
+                    <input placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                    <a class="cursor-pointer text-xl absolute top-[-10px] right-0"><i class="fa-solid fa-image text-white bg-black p-2 rounded-full"></i></a>
+                    <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
+                        <div class="Answer border-2 border-black flex gap-3 px-3 py-1 relative self-end" index="1">
+                            <input type="radio" id="AnswerO" name="radio-group" checked>
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                        <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="2">
+                            <input type="radio" id="AnswerO" name="radio-group">
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                        <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="3">
+                            <input type="radio" id="AnswerO" name="radio-group">
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                        <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="4">
+                            <input type="radio" id="AnswerO" name="radio-group">
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                    </div>
+                </div>
+                <div class="relative mt-2 flex flex-col gap-2 border-2 p-5 border-black items-center">
+                    <img src="https://gcdnb.pbrd.co/images/mNM5KOMisQpV.png?o=1" class="w-[70%] h-auto rounded-xl">
+                    <input placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                    <a class="cursor-pointer text-xl absolute top-[-10px] right-0"><i class="fa-solid fa-image text-white bg-black p-2 rounded-full"></i></a>
+                    <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
+                        <div class="Answer border-2 border-black flex gap-3 px-3 py-1 relative self-end" index="1">
+                            <input type="radio" id="AnswerO" name="radio-group-2" checked>
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                        <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="2">
+                            <input type="radio" id="AnswerO" name="radio-group-2">
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                        <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="3">
+                            <input type="radio" id="AnswerO" name="radio-group-2">
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                        <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="4">
+                            <input type="radio" id="AnswerO" name="radio-group-2">
+                            <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                        </div>
+                    </div>
+                </div>
+                <a class="cursor-pointer text-xl"><i class="fa-solid fa-clone"></i></a>
+                <a class="cursor-pointer text-xl"><i class="fa-solid fa-circle-plus text-green-700"></i></a>
+            </div>
+        </form>
+</body>
+
+<script src="js/routes/Admin/adminRedirecting.js"></script>
+<script src="js/routes/Admin/rankCheck.js"></script>
+</html>
