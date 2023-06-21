@@ -24,7 +24,11 @@ router.get('/getAPIInformation', async (req, res) => {
         const BunnyAPIData = {
             ACCESS_KEY: process.env.ACCESS_KEY,
             LIBRARY_ID: process.env.LIBRARY_ID,
-            COLLECTION_ID: process.env.COLLECTION_ID
+            COLLECTION_ID: process.env.COLLECTION_ID,
+            STORAGE_PASSWORD: process.env.STORAGE_PASSWORD,
+            STORAGE_ZONE: process.env.STORAGE_ZONE,
+            STORAGE_ZONE_NAME: process.env.STORAGE_ZONE_NAME,
+            STORAGE_READ_ONLY_PASSWORD: process.env.STORAGE_READ_ONLY_PASSWORD
         }
         res.send({success: true, BunnyAPIData});
     }catch(err){

@@ -79,7 +79,7 @@
                         <input placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
                         <a class="ImageInput text-xl absolute top-[-10px] right-0">
                             <i class="fa-solid fa-image text-white bg-black p-2 rounded-full"></i>
-                            <input oninput="onImageInput(this)" accept="image/*" class="cursor-pointer z-10 w-full h-full right-0 top-0 overflow-hidden absolute opacity-0" type="file">
+                            <input oninput="onImageInput(this)" accept="image/*" class="testingInput cursor-pointer z-10 w-full h-full right-0 top-0 overflow-hidden absolute opacity-0" type="file">
                         </a>
                         <a class="DeleteImage cursor-pointer text-xl absolute top-[-10px] right-[40px]"><i class="fa-solid fa-trash text-white bg-black p-[9px] rounded-full"></i></a>
                         <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
@@ -108,7 +108,7 @@
             </div>
             <div class="flex flex-row-reverse gap-5 mt-10 text-xl">
                 <button type="submit" id="SubmitButton" class="bg-[--PrimaryColor] hover:bg-[--PrimaryDarkerColor] inline-flex w-full justify-center rounded-md px-3 py-2 font-semibold text-white shadow-sm sm:ml-3 sm:w-auto">رفع الحصة</button>
-                <button type="button" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="document.getElementById('modal').style.display = 'none'">الغاء</button>
+                <button type="button" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="location.href='/admin/panel'">الغاء</button>
             </div>
     </form>
 </body>
@@ -117,4 +117,5 @@
 <script src="js/routes/Admin/rankCheck.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.9.0/sha256.min.js"></script>
 <script src="js/routes/Admin/LectureCreation.js"></script>
+<script src="js/routes/Admin/FetchLecture.js"></script>
 </html>
