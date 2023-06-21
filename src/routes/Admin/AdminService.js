@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const {client, Alwael_Users_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 
 router.get('/', (req, res) => {
@@ -30,6 +30,12 @@ router.get('/getAPIInformation', async (req, res) => {
     }catch(err){
         res.send({error: `${err} ,error in stringing the token!`}).status(500);
     }
+})
+
+router.get('/subjectsFromGrade', async (req, res) => {
+    const grade = req.query.Grade;
+    const gradeSubjects = await GradesCollection.find({Grade: {$eq: grade}}).toArray();
+    res.send(gradeSubjects);
 })
 
 router.get('/getDataFromToken', async (req, res) => {

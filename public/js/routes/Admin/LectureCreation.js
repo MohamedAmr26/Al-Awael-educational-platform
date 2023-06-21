@@ -1,0 +1,175 @@
+const gradeSelect = document.querySelector('#Grade');
+const subjectsSelect = document.querySelector('#Subjects');
+const estimatedTimeInput = document.getElementById("EstimatedTime");
+const lecturePrice = document.getElementById("LecturePrice");
+
+function CreateOption(select, Option_Text , Option_Value){
+    let newOption = new Option(Option_Text,Option_Value);
+    select.add(newOption, undefined);
+}
+
+function UpdateOptions(){
+    const Grade = gradeSelect.value;
+    while (subjectsSelect.options.length > 0) {
+        subjectsSelect.remove(0);
+    }
+    fetch(`${location.origin}/admin/subjectsFromGrade?Grade=${gradeSelect.value}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+        var addedOptions = {};
+        result.forEach((current, index) => {
+            for (let i = 0; i < Object.values(current.Subjects).length; i++){
+                if (!addedOptions.hasOwnProperty(Object.keys(current.Subjects)[i])){
+                    addedOptions[Object.keys(current.Subjects)[i]] = Object.values(current.Subjects)[i];
+                    CreateOption(subjectsSelect, Object.values(current.Subjects)[i], Object.keys(current.Subjects)[i]);    
+                }
+            }
+            if (index+1 === current.length){
+                addedOptions = {};
+            }
+        });
+    }).catch(error =>{
+        // failed
+        alert('please try again, error in fetching!')
+        location.href = '/admin/panel';
+    })
+}
+
+UpdateOptions();
+
+// force the time input into a certain format
+
+    // Add an event listener to the input field
+estimatedTimeInput.addEventListener("input", function(event) {
+    var input = event.target.value;
+    var start = event.target.selectionStart;
+    var end = event.target.selectionEnd;
+
+    // Remove any non-digit and extra colon characters from the input
+    input = input.replace(/[^\d:]/g, "");
+    input = input.replace(/::+/g, ":");
+    input = input.replace(/(^:|:$)/g, "");
+
+    // Format the input as "00:00:00"
+    if (input.length > 0) {
+      var parts = input.split(":");
+      var formatted = [];
+
+      for (var i = 0; i < 3; i++) {
+        if (i < parts.length) {
+          formatted.push(parts[i].padStart(2, "0"));
+        } else {
+          formatted.push("00");
+        }
+      }
+
+      input = formatted.join(":");
+    }
+
+    // Set the modified input value back to the input field
+    event.target.value = input;
+
+    // Restore the cursor position
+    event.target.setSelectionRange(start, end);
+});
+
+lecturePrice.addEventListener('input', function() {
+    // Get the entered value
+    const enteredValue = parseFloat(lecturePrice.value);
+
+    // Check if the entered value is not a positive number
+    if (isNaN(enteredValue) || enteredValue <= 0) {
+        lecturePrice.value = '';
+    }
+});
+
+// Content Inputs
+const ContentVideo = document.querySelector('#ContentVideo');
+const DeleteContent = document.querySelector('.DeleteContent');
+const AddContent = document.querySelector('.AddContent');
+const ContentHolder = document.querySelector('.ContentHolder');
+
+DeleteContent.addEventListener('click', () => {
+    if (ContentHolder.children.length > 1){
+        ContentHolder.removeChild(ContentHolder.lastElementChild);
+    }
+})
+AddContent.addEventListener('click', () => {
+    const cloned = ContentVideo.cloneNode(true);
+    cloned.childNodes.item(1).value = '';
+    cloned.childNodes.item(5).value = '';
+    ContentHolder.appendChild(cloned)
+})
+
+// Homework Inputs
+const ContentQuestion = document.querySelector('.Question');
+const DeleteQuestion = document.querySelector('.DeleteQuestion');
+const AddQuestion = document.querySelector('.AddQuestion');
+const CloneQuestion = document.querySelector('.CloneQuestion');
+const QuestionsHolder = document.querySelector('.QuestionsHolder');
+const QuestionImage = document.querySelector('.QuestionImage');
+const DeleteImage = document.querySelector('.DeleteImage');
+DeleteQuestion.addEventListener('click', () => {
+    if (QuestionsHolder.children.length > 1){
+        QuestionsHolder.removeChild(QuestionsHolder.lastElementChild);
+    }
+})
+
+function AddQuestionu(cloned, append){
+    cloned.childNodes.item(1).setAttribute('src', '');
+    cloned.childNodes.item(3).value = '';
+    cloned.setAttribute('qindex', QuestionsHolder.children.length);
+
+    const i = cloned.getAttribute('qindex');
+    cloned.childNodes.item(9).childNodes.forEach((current, index) => {
+        if (!current.classList){return};
+        
+        current.childNodes.forEach((inputs) => {
+            if (!inputs.classList || append== true){return};
+            if (inputs.getAttribute('type') === "radio"){
+                inputs.setAttribute('name', "radio-group-"+i);
+            }else{
+                inputs.value = '';
+            }
+        })
+    })
+
+    cloned.childNodes.item(7).addEventListener('click', () => {
+        const questionImage = cloned.childNodes.item(1);
+        questionImage.setAttribute('src', '');
+    })
+}
+
+AddQuestionu(ContentQuestion, true);
+
+AddQuestion.addEventListener('click', () => {
+    const cloned = ContentQuestion.cloneNode(true);
+    AddQuestionu(cloned);
+    QuestionsHolder.appendChild(cloned);
+})
+
+CloneQuestion.addEventListener('click', () => {
+    const cloned = QuestionsHolder.lastElementChild.cloneNode(true);
+    cloned.setAttribute('qindex', QuestionsHolder.children.length);
+
+    const i = cloned.getAttribute('qindex');
+    cloned.childNodes.item(9).childNodes.forEach(current => {
+        if (!current.classList){return};
+        current.childNodes.forEach(inputs => {
+            if (!inputs.classList ){return};
+            if (inputs.getAttribute('type') === "radio"){
+                inputs.setAttribute('name', "radio-group-"+i)
+            }
+        })
+    })
+    QuestionsHolder.appendChild(cloned)
+
+    cloned.childNodes.item(7).addEventListener('click', () => {
+        const questionImage = cloned.childNodes.item(1);
+        questionImage.setAttribute('src', '');
+    })    
+})
+
+function onImageInput(input){
+    const file = input.files[0];
+    const questionImage = input.parentElement.parentElement.childNodes.item(1);
+    questionImage.setAttribute('src', window.URL.createObjectURL(file));
+}
