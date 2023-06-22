@@ -6,13 +6,13 @@ fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&s
                 if (ProcessDone == true){
                     LoadOnPage(response);
                     clearInterval(inter);
-                    for (let i = 0; i < response.HomeworkImageURLs.length; i++){
+                    /*for (let i = 0; i < response.HomeworkImageURLs.length; i++){
                         if (response.HomeworkImageURLs[i] === 'None'){
                             DownloadedImages.push('None');
                         }else{
                             DownloadQuestionImages(response.HomeworkImageURLs[i]);
                         }
-                    }
+                    }*/
                 }
             }, 200);
         }
@@ -96,7 +96,7 @@ function SetQuestion(Question, response, index){
     Answers.setAttribute('Qindex', index);
     if(response.HomeworkImageURLs[index] != 'None'){
         if (QuestionImage.classList.contains('hidden')) { QuestionImage.classList.remove('hidden');}
-        QuestionImage.src = response.DownloadedImages[index];
+        QuestionImage.src = response.HomeworkImageURLs[index];
     }else{
         if (!QuestionImage.classList.contains('hidden')) { QuestionImage.classList.add('hidden');}
     }
