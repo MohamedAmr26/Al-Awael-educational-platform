@@ -81,7 +81,8 @@ router.get('/:subjectID&:token', async (req, res) => {
                         const Lectures = await SubjectCollection.find({}).toArray();
                         const WalletBalance = UserData.WalletBalance;
 
-                        res.render('SubjectPage.hbs', {SubjectName: Object.values(RequiredSubjects.Subjects)[i],
+                        res.render('SubjectPage.hbs', {
+                                SubjectName: Object.values(RequiredSubjects.Subjects)[i],
                                 TeacherName: TeacherObject[0].Name,
                                 TeacherDescription: TeacherObject[0].JobDescription,
                                 Lectures,

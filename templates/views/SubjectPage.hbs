@@ -83,6 +83,7 @@
                             {{#each (getObjectKey this.LectureContent)}}
                                 <h1 class="my-2 hidden">{{this}}</h1>
                             {{/each}}
+                            <h1 class="my-2 hidden text-red-600">الواجب: {{count this.LectureHomework}} أسئلة</h1>
                             <h1 class="my-2 hidden text-red-600">مدة الحصة المتوقعة: {{this.EstimatedTime}}</h1>
                         </div>
                     {{/each}}

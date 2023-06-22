@@ -6,6 +6,13 @@ fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&s
                 if (ProcessDone == true){
                     LoadOnPage(response);
                     clearInterval(inter);
+                    for (let i = 0; i < response.HomeworkImageURLs.length; i++){
+                        if (response.HomeworkImageURLs[i] === 'None'){
+                            DownloadedImages.push('None');
+                        }else{
+                            DownloadQuestionImages(response.HomeworkImageURLs[i]);
+                        }
+                    }
                 }
             }, 200);
         }
@@ -26,9 +33,24 @@ let AnswersCorrection = {
 let UnmarkedAnswers = {
 
 };
+var DownloadedImages = [];
 const CorrectText = document.querySelector('.Correct');
 const TotalText = document.querySelector('.Total');
 
+function DownloadQuestionImages(url){
+    const options = {
+        method: 'GET',
+        mode: "no-cors",
+        headers: {accept: '*/*', AccessKey: 'ca9289e3-a591-4c27-a21c77a5d456-267e-40bf'}
+    };
+    
+    fetch(url, options)
+    .then(res => {
+        console.log(res, 'yeah');
+        DownloadedImages.push(window.URL.createObjectURL(res));
+    })
+    .catch(err => console.error('error:' + err));
+}
 function LoadObjectsFromLocalStorage(){
     if (localStorage.getItem('AnswersCorrection')){
         AnswersCorrection = JSON.parse(localStorage.getItem('AnswersCorrection'));
@@ -74,7 +96,7 @@ function SetQuestion(Question, response, index){
     Answers.setAttribute('Qindex', index);
     if(response.HomeworkImageURLs[index] != 'None'){
         if (QuestionImage.classList.contains('hidden')) { QuestionImage.classList.remove('hidden');}
-        QuestionImage.src = response.HomeworkImageURLs[index];
+        QuestionImage.src = response.DownloadedImages[index];
     }else{
         if (!QuestionImage.classList.contains('hidden')) { QuestionImage.classList.add('hidden');}
     }
