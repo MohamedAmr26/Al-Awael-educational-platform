@@ -52,23 +52,24 @@ var target_date;
 var hours, minutes, seconds; // variables for time units
 
 function getCountdown(){
-	// find the amount of "seconds" between now and target
-	var current_date = new Date().getTime();
-	var seconds_left = (target_date - current_date) / 1000;
-
-	hours = pad( parseInt(seconds_left / 3600) );
-	seconds_left = seconds_left % 3600;
-
-	minutes = pad( parseInt(seconds_left / 60) );
-	seconds = pad( parseInt( seconds_left % 60 ) );
-
-	// format countdown string + set tag value
-	Countdown.textContent = hours + ":" + minutes + ":" + seconds;
-    if (hours == "00" && minutes == "00" && seconds <= 01){
+    if (hours === "00" && minutes === "00" && seconds === "01"){
         SaveRemainingTime(Countdown.textContent);
         setTimeout(() => {
             location.href = location.href+ '&HomeworkTRUE';
         }, 2000);
+    }else{
+	    // find the amount of "seconds" between now and target
+	    var current_date = new Date().getTime();
+	    var seconds_left = (target_date - current_date) / 1000;
+
+	    hours = pad( parseInt(seconds_left / 3600) );
+	    seconds_left = seconds_left % 3600;
+
+	    minutes = pad( parseInt(seconds_left / 60) );
+	    seconds = pad( parseInt( seconds_left % 60 ) );
+
+	    // format countdown string + set tag value
+	    Countdown.textContent = hours + ":" + minutes + ":" + seconds;
     }
 }
 
