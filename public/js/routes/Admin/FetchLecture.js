@@ -1,4 +1,74 @@
-const fileInput = document.querySelector('.testingInput');
+///////////////// COLLECT LECTURE DATA //////////////////////////
+const Grade = gradeSelect;
+const Subject = subjectsSelect;
+const LectureName = document.querySelector('#LectureName');
+const LecturePrice = lecturePrice;
+const EstimatedTime = estimatedTimeInput;
+const form = document.querySelector('form');
+//ContentHolder, QuestionsHolder
+
+form.addEventListener('keypress', function(e) {
+    if (e.keyCode === 13) {
+        e.preventDefault();
+    }
+});
+form.onsubmit = function(e){
+    e.preventDefault();
+    var LocalImages = [];
+    var Lecture = {
+        LectureName: LectureName.value,
+        LecturePrice: LecturePrice.value,
+        EstimatedTime: EstimatedTime.value,
+        LectureContent: {},
+        LectureHomework: {},
+        LectureHomeworkImageURLs: []
+    }
+    for (let i = 0; i < ContentHolder.children.length; i++){
+        Lecture.LectureContent[ContentHolder.children[i].children[0].value] = ContentHolder.children[i].children[2].value;
+    }
+    for (let i = 0; i < QuestionsHolder.children.length; i++){
+        const questionTitle = QuestionsHolder.children[i].children[1];
+        const answers = QuestionsHolder.children[i].children[4];
+        const image = QuestionsHolder.children[i].children[0];
+        var answersList = {};
+        for (let x = 0; x < 4; x++){
+            answersList[answers.children[x].children[1].value] = answers.children[x].children[0].checked;
+        }
+
+        Lecture.LectureHomework[questionTitle.value] = answersList;
+        if (image.getAttribute('src') === ""){
+            LocalImages.push('None');
+        }else{
+            LocalImages.push(image.getAttribute('src'));
+        }
+    }
+
+    // Upload Local images
+    document.querySelector('.Loading').classList.remove('hidden');
+    uploadImages(LocalImages, Lecture).then(result => {
+        const NewLecture = result;
+        const data = {
+            NewLecture,
+            Subject: Subject.value,
+            token: getCheckCookie('adminToken')
+        }
+        
+        // Send the Lecture to the database
+        fetch(`${location.origin}/admin/uploadLecture`, {method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+            if (response.success){
+                alert('تم رفع الحصة بنجاح!');
+                document.querySelector('.Loading').classList.add('hidden');
+                location.href = "/admin/panel";    
+            }else if(response.error){
+                alert(response.error);
+            }
+        }).catch(err => {
+            console.log("cannot upload the lecture to the database, ",err);
+        })    
+    });
+}
+
+/////////////////////////////////////////////////////////////////
 var AccessKey = '';
 var libraryID = '';
 var collectionId = '';
@@ -26,36 +96,66 @@ fetch(`${location.origin}/admin/getAPIInformation?token=${getCheckCookie('adminT
     location.href = '/';
 })
 
-/*fileInput.addEventListener('input', (event) => {
-    const file = event.target.files[0];
-    const filePath = window.URL.createObjectURL(file);
-
-    const formData = new FormData();
-    formData.append('file', file);
-
-    const requestOptions = {
-        method: 'PUT',
-        headers: {
-            AccessKey
-        },
-        body: file,
-    };
-
-    fetch(`https://storage.bunnycdn.com/${storageZoneName}/${folderName}/${file.name}`, requestOptions)
-    .then((response) => {
-        if (response.ok) {
-            console.log('Image uploaded successfully!', response);
-        } else {
-            throw new Error('Image upload failed.');
-        }
-    })
-    .catch((error) => {
-        console.log(error);
-    });
-});*/
-
 function getReadAccessKey(){
     return ReadOnlyAccessKey;
+}
+function replaceElement(arr, targetElement, newElement) {
+    const index = arr.indexOf(targetElement);
+    if (index !== -1) {
+        arr.splice(index, 1, newElement);
+    }
+}  
+
+function uploadImages(LocalImages, Lecture){
+    var UploadedImages = LocalImages;
+    return new Promise((resolve) => {
+        for (let index = 0; index < LocalImages.length; index++){
+            const element = LocalImages[index];
+            if (element !== 'None') {
+                function imageUrlToBlob(url) {
+                    return fetch(url)
+                    .then(response => response.blob());
+                }
+        
+                imageUrlToBlob(element).then(blob => {
+                    const formData = new FormData();
+                    formData.append('file', blob);
+                    const requestOptions = {
+                        method: 'PUT',
+                        headers: {
+                            AccessKey
+                        },
+                        body: blob,
+                    };
+        
+                    function generateUUID() {
+                        return self.crypto.randomUUID();
+                    }
+                    const uuid = generateUUID();
+                    
+                    fetch(`https://storage.bunnycdn.com/${storageZoneName}/${folderName}/${uuid}.${blob.type.split('/')[1]}`, requestOptions)
+                    .then((response) => {
+                        if (response.ok) {
+                            console.log('Image uploaded successfully!', response);
+                            replaceElement(UploadedImages, element, `https://storage.bunnycdn.com/alawael-images/QuestionsImages/${uuid}.${blob.type.split('/')[1]}?AccessKey=${ReadOnlyAccessKey}`);
+                            if (index+1 === LocalImages.length){
+                                resolve(Lecture);
+                            }
+                        } else {
+                            throw new Error('Image upload failed.');
+                        }
+                    })
+                    .catch((error) => {
+                        console.log(error);
+                    });
+                }).catch(error => {
+                    // Handle any errors that occur during the conversion
+                    console.error('Error converting image URL to Blob:', error);
+                });    
+            }
+        }
+        Lecture.LectureHomeworkImageURLs = UploadedImages;
+    }) 
 }
 
 //this.setAttribute('src', `https://storage.bunnycdn.com/alawael-images/QuestionsImages/8302-beluga.png?AccessKey=${getReadAccessKey()}`)

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const {client, Alwael_Users_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 
 router.get('/', (req, res) => {
@@ -74,7 +74,23 @@ router.get('/walletRequests', (req, res) => {
         res.render('WalletRequests.hbs', {response});
     }).catch(err => res.send(err));
 })
-
+router.post('/uploadLecture', async (req, res) => {
+    const token = req.body.token;
+    const Lecture = req.body.NewLecture;
+    const Subject = req.body.Subject;
+    
+    try{
+        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+        try{
+            Subjects_Database.collection(Subject).insertOne(Lecture);
+            res.send({success: true});
+        }catch(err){
+            res.send({error: `${err} ,error in uploading to database!`}).status(500);
+        }
+    }catch(err){
+        res.send({error: `${err} ,error in stringing the token!`}).status(500);
+    }
+})
 router.post('/walletRequests', (req, res) => {
     WalletRequestsCollection.insertOne({
         SendingPhoneNumber: req.body.SendingPhoneNumber,
@@ -102,7 +118,7 @@ router.put('/walletRequests', (req, res) =>{
                 }
                 else{
                     res.send({CardDelete: true});
-              }
+            }
             })
         }else{
             res.send({CardDelete: true});

@@ -26,6 +26,7 @@ const ID = ObjectId;
 module.exports = {
     client,
     Alwael_Users_Database,
+    Admins_Database,
     AccountsCollection,
     TokensCollection,
     WalletRequestsCollection,
