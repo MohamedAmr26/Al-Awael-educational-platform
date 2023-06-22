@@ -64,7 +64,7 @@ form.onsubmit = function(e){
             }
         }).catch(err => {
             console.log("cannot upload the lecture to the database, ",err);
-        })    
+        })
     });
 }
 
@@ -137,8 +137,9 @@ function uploadImages(LocalImages, Lecture){
                     .then((response) => {
                         if (response.ok) {
                             console.log('Image uploaded successfully!', response);
+                            console.log(index, UploadedImages.length)
                             replaceElement(UploadedImages, element, `https://storage.bunnycdn.com/alawael-images/QuestionsImages/${uuid}.${blob.type.split('/')[1]}?AccessKey=${ReadOnlyAccessKey}`);
-                            if (index+1 === LocalImages.length){
+                            if (index+1 === UploadedImages.length){
                                 resolve(Lecture);
                             }
                         } else {
