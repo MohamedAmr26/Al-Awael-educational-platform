@@ -16,15 +16,15 @@
     {{>headerV1 BGcolor='#45a1a0' TextColor='white' ContactUs="hidden"}}
     <div class="fixed background w-full h-full"></div>
     <div class="pt-24"></div>
-    <div class="Main FlexHolder flex flex-col lg:flex-row-reverse xl:flex-row-reverse">
+    <div class="Main overflow-visible FlexHolder flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-between">
         <div class="VideoPlayerHolder p-6">
-            <div class="PlayerHolder flex flex-col MainColor px-2 lg:px-10 xl:px-10 py-0 pt-5 w-full lg:w-[60vw] xl:w-[60vw] font-family-Cairo rounded-xl h-[82vh]">
+            <div class="PlayerHolder flex flex-col MainColor px-2 lg:px-10 xl:px-10 py-0 pt-5 w-fit lg:min-w-[60vw] xl:min-w-[60vw] font-family-Cairo rounded-xl h-fit">
                 <div class="TimeLine flex flex-row-reverse self-center my-5 justify-between w-[80%] lg:w-[40%] xl:w-[40%]">
                     <h1 class="relative font-bold text-lg UnfilledBall">الحصة</h1>
                     <span class="line"></span>
                     <h1 class="relative font-bold text-lg FilledBall">الواجب</h1>
                 </div>
-                <div class="QuestionBox overflow-hidden px-10 py-1 rounded-2xl border-2 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col min-w-full lg:min-w-[105%] xl:min-w-[105%] self-center">
+                <div class="QuestionBox h-fit px-10 py-1 rounded-2xl border-2 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col min-w-full lg:min-w-[105%] xl:min-w-[105%] self-center">
                     <img id="QuestionImage" class="hidden rounded-lg self-center max-w-[95%] md:max-w-[80%] lg:max-w-[80%] xl:max-w-[80%] max-h-[400px]">
                     <h1 class="QuestionTitle font-bold text-xl text-center py-2"></h1>
                     <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[40px] gap-y-[15px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
@@ -41,7 +41,7 @@
                 <button class="bg-[#FF7F11] min-w-fit self-center mb-2 lg:mb-8 xl:mb-8 hover:bg-[#D6711B] rounded-md px-12 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 Checkingbutton" onclick="checkAnswer(this)"><i class="fa-solid fa-circle-check translate-y-[2px]"></i> تحقق من الأجابة</button>
             </div>
         </div>
-        <div class="ContentHolder relative h-[80vh] flex flex-col MainColor py-1.5 items-end mt-5 self-center font-family-Cairo w-[90%] lg:w-[-webkit-fill-available] xl:w-[-webkit-fill-available] ml-0 px-4 lg:ml-7 xl:ml-7 lg:pb-0 xl:pb-0 mb-4 lg:mb-0 xl:mb-0 font-family-Cairo">
+        <div class="ContentHolder relative h-[80vh] flex flex-col MainColor py-1.5 items-end mt-5 self-center font-family-Cairo w-[90%] lg:max-w-[30%] xl:max-w-[30%] lg:w-[-webkit-fill-available] xl:w-[-webkit-fill-available] ml-0 px-4 lg:ml-7 xl:ml-7 lg:pb-0 xl:pb-0 mb-4 lg:mb-0 xl:mb-0 font-family-Cairo">
             <div class="MainColor py-3 w-full text-4xl font-bold text-white TextShadow text-center pb-5">الاسئلة</div>
             <div class="QuestionsHolder mt-5 flex-wrap self-center w-[100%] flex-row gap-4  justify-center">
                 <div class="Question hidden rounded-full border-4 border-solid border-black p-4 w-12 h-12 items-center justify-center font-bold text-3xl">1</div>
@@ -60,7 +60,7 @@
         <h1 class="Score py-3 w-full text-2xl font-bold text-[#363636] TextShadow text-center pb-5">درجة الواجب: 20/11</h1>
         <a href="/mySubjects" class="bg-[#44AF69] rounded-lg text-2xl py-1.5 text-white hover:bg-[#378452] transition w-fit px-14 self-center my-2 lg:my-0 xl:my-0">العودة لصفحة المواد</a>
     </div>
-    {{>footer}}
+    {{>footer style='mt-5'}}
 
     <audio class="CongratsSound"><source src="Assets/Audio/CongratulationsSoundEffect.mp3"></audio>
     <audio class="CorrectSound"><source src="Assets/Audio/CorrectChoice.mp3"></audio>

@@ -12,7 +12,7 @@ form.addEventListener('keypress', function(e) {
         e.preventDefault();
     }
 });
-form.onsubmit = function(e){
+form.onsubmit = async function(e){
     e.preventDefault();
     var LocalImages = [];
     var Lecture = {
@@ -23,30 +23,38 @@ form.onsubmit = function(e){
         LectureHomework: {},
         LectureHomeworkImageURLs: []
     }
-    for (let i = 0; i < ContentHolder.children.length; i++){
-        Lecture.LectureContent[ContentHolder.children[i].children[0].value] = ContentHolder.children[i].children[2].value;
-    }
-    for (let i = 0; i < QuestionsHolder.children.length; i++){
-        const questionTitle = QuestionsHolder.children[i].children[1];
-        const answers = QuestionsHolder.children[i].children[4];
-        const image = QuestionsHolder.children[i].children[0];
-        var answersList = {};
-        for (let x = 0; x < 4; x++){
-            answersList[answers.children[x].children[1].value] = answers.children[x].children[0].checked;
-        }
 
-        Lecture.LectureHomework[questionTitle.value] = answersList;
-        if (image.getAttribute('src') === ""){
-            LocalImages.push('None');
-        }else{
-            LocalImages.push(image.getAttribute('src'));
+    await new Promise(async (resolve) => {
+        for (let i = 0; i < ContentHolder.children.length; i++){
+            Lecture.LectureContent[ContentHolder.children[i].children[0].value] = ContentHolder.children[i].children[2].value;
         }
-    }
+        for (let i = 0; i < QuestionsHolder.children.length; i++){
+            const questionTitle = QuestionsHolder.children[i].children[1];
+            const answers = QuestionsHolder.children[i].children[5];
+            const image = QuestionsHolder.children[i].children[0];
+            var answersList = {};
+
+            for (let x = 0; x < 4; x++){
+                answersList[answers.children[x].children[1].value] = answers.children[x].children[0].checked;
+            }
+    
+            Lecture.LectureHomework[questionTitle.value] = answersList;
+            
+            if (image.getAttribute('src') === ""){
+                LocalImages.push('None');
+            }else{
+                LocalImages.push(image.getAttribute('src'));
+            }
+
+            if (i+1 === QuestionsHolder.children.length){
+                resolve(Lecture);
+            }
+        }
+    })
 
     // Upload Local images
     document.querySelector('.Loading').classList.remove('hidden');
-    uploadImages(LocalImages, Lecture).then(result => {
-        const NewLecture = result;
+    uploadImages(LocalImages, Lecture).then(NewLecture => {
         const data = {
             NewLecture,
             Subject: Subject.value,
@@ -64,7 +72,7 @@ form.onsubmit = function(e){
             }
         }).catch(err => {
             console.log("cannot upload the lecture to the database, ",err);
-        })
+        })    
     });
 }
 
@@ -104,12 +112,12 @@ function replaceElement(arr, targetElement, newElement) {
     if (index !== -1) {
         arr.splice(index, 1, newElement);
     }
-}  
-
+}
 function uploadImages(LocalImages, Lecture){
+    const OriginalLocalImages = LocalImages;
     var UploadedImages = LocalImages;
-    return new Promise((resolve) => {
-        for (let index = 0; index < LocalImages.length; index++){
+    return new Promise(async (resolve) => {
+        for (let index = 0; index < OriginalLocalImages.length; index++){
             const element = LocalImages[index];
             if (element !== 'None') {
                 function imageUrlToBlob(url) {
@@ -117,7 +125,7 @@ function uploadImages(LocalImages, Lecture){
                     .then(response => response.blob());
                 }
         
-                imageUrlToBlob(element).then(blob => {
+                await imageUrlToBlob(element).then(async blob => {
                     const formData = new FormData();
                     formData.append('file', blob);
                     const requestOptions = {
@@ -133,15 +141,12 @@ function uploadImages(LocalImages, Lecture){
                     }
                     const uuid = generateUUID();
                     
-                    fetch(`https://storage.bunnycdn.com/${storageZoneName}/${folderName}/${uuid}.${blob.type.split('/')[1]}`, requestOptions)
+                    await fetch(`https://storage.bunnycdn.com/${storageZoneName}/${folderName}/${uuid}.${blob.type.split('/')[1]}`, requestOptions)
                     .then((response) => {
                         if (response.ok) {
                             console.log('Image uploaded successfully!', response);
-                            console.log(index, UploadedImages.length)
                             replaceElement(UploadedImages, element, `https://storage.bunnycdn.com/alawael-images/QuestionsImages/${uuid}.${blob.type.split('/')[1]}?AccessKey=${ReadOnlyAccessKey}`);
-                            if (index+1 === UploadedImages.length){
-                                resolve(Lecture);
-                            }
+                            Lecture.LectureHomeworkImageURLs = UploadedImages;
                         } else {
                             throw new Error('Image upload failed.');
                         }
@@ -154,9 +159,11 @@ function uploadImages(LocalImages, Lecture){
                     console.error('Error converting image URL to Blob:', error);
                 });    
             }
+            if (index+1 === OriginalLocalImages.length){
+                resolve(Lecture);
+            }
         }
-        Lecture.LectureHomeworkImageURLs = UploadedImages;
-    }) 
+    })
 }
 
 //this.setAttribute('src', `https://storage.bunnycdn.com/alawael-images/QuestionsImages/8302-beluga.png?AccessKey=${getReadAccessKey()}`)

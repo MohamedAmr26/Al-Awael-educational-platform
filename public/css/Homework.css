@@ -109,16 +109,21 @@
     width: 100%;
     height: 100%;
     z-index: 0;
-    right: 50%;
+    left: 50%;
     top: 50%;
-    transform: translate(calc(50% + 24px), -50%);
-    padding: 20px 60px;
+    transform: translate(-50%, -50%);
     border: 1px solid black;
     border-radius: 10px;
+    padding: 15px 12px;
 }
 .WrongAnswer::after{
     background-color: red;
 }
 .CorrectAnswer::after{
     background-color: green;
+}
+.CorrectAnswer, .WrongAnswer{ 
+    margin-right: -30px;
+    padding-right: 30px;
+    padding-left: 10px;
 }

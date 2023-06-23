@@ -70,7 +70,7 @@ function SetQuestion(Question, response, index){
         }
     })
     Question.classList.add('QuestionChecked');
-    QuestionTitle.textContent = Object.keys(response.Homework)[index];
+    QuestionTitle.innerHTML = Object.keys(response.Homework)[index];
     Answers.setAttribute('Qindex', index);
     if(response.HomeworkImageURLs[index] != 'None'){
         if (QuestionImage.classList.contains('hidden')) { QuestionImage.classList.remove('hidden');}
@@ -116,6 +116,13 @@ function SetQuestion(Question, response, index){
             }
         });
 
+        Object.values(Object.values(response.Homework)[index]).forEach((current, index) => {
+            if (current === true){
+                Answers.setAttribute('cIndex', index);
+            }
+        })
+        Answers.appendChild(newAnswer);
+
         Object.values(AnswersCorrection).forEach((current, index) => {
             if (current.Qindex === Answers.getAttribute('Qindex')){
                 if (newAnswer.childNodes.item(3).textContent === Object.keys(AnswersCorrection)[index]){
@@ -129,13 +136,6 @@ function SetQuestion(Question, response, index){
                 Checkingbutton.childNodes.item(0).classList.add('fa-lock');        
             }
         });
-
-        Object.values(Object.values(response.Homework)[index]).forEach((current, index) => {
-            if (current === true){
-                Answers.setAttribute('cIndex', index);
-            }
-        })
-        Answers.appendChild(newAnswer);
 
         newAnswer.childNodes.item(1).addEventListener('click', () => {
             Checked = true;

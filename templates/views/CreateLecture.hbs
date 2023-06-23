@@ -52,7 +52,7 @@
             <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
                 <label for="EstimatedTime" class="block text-lg font-bold leading-6 text-gray-900">وقت الحصة المتوقع</label>
                 <div class="mt-2">
-                    <input value="00:00:01" pattern="^(?:[0-1]\d|2[0-3]):[0-5]\d:[0-5]\d$" maxlength="8" id="EstimatedTime" name="EstimatedTime" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                    <input value="00:00:00" pattern="^(?:[0-1]\d|2[0-3]):[0-5]\d:[0-5]\d$" maxlength="8" id="EstimatedTime" name="EstimatedTime" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
                 </div>
             </div>
             <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
@@ -76,10 +76,11 @@
                 <label for="LectureContent" class="block text-lg font-bold leading-6 text-gray-900">أسئلة الواجب</label>
                 <input type="checkbox" id="HomeworkCheck" name="HomeworkCheck" class="my-5" checked>
                 <label for="HomeworkCheck" class="text-md text-gray-900">يوجد واجب للحصة</label>
-                <div class="QuestionsHolder">
-                    <div class="Question relative mt-2 flex flex-col gap-2 border-2 p-5 border-black items-center" qindex="0">
+                <div class="relative QuestionsHolder flex items-center gap-5 flex-col">
+                    <div class="relative Question mt-2 flex flex-col gap-2 border-2 p-5 border-black items-center min-w-full" qindex="0">
                         <img src="" class="QuestionImage w-[70%] h-auto rounded-xl">
-                        <input value="question titlo" placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                        <input placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="QuestionInput w-full lg:w-1/2 xl:w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                        <h1 id="SimiliarMessage" class="hidden text-lg text-red-500">يجب ان نص السؤال مميز عن باقي الاسئلة</h1>
                         <a class="ImageInput text-xl absolute top-[-10px] right-0">
                             <i class="fa-solid fa-image text-white bg-black p-2 rounded-full"></i>
                             <input oninput="onImageInput(this)" accept="image/*" class="testingInput cursor-pointer z-10 w-full h-full right-0 top-0 overflow-hidden absolute opacity-0" type="file">
@@ -88,19 +89,19 @@
                         <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
                             <div class="Answer border-2 border-black flex gap-3 px-3 py-1 relative self-end" index="1">
                                 <input type="radio" id="AnswerO" name="radio-group" checked>
-                                <input value="choice 1" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                             <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="2">
                                 <input type="radio" id="AnswerO" name="radio-group">
-                                <input value="choice 2" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                             <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="3">
                                 <input type="radio" id="AnswerO" name="radio-group">
-                                <input value="choice 3" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                             <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="4">
                                 <input type="radio" id="AnswerO" name="radio-group">
-                                <input value="choice 4" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                         </div>
                     </div>

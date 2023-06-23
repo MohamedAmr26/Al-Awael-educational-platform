@@ -107,8 +107,13 @@ const CloneQuestion = document.querySelector('.CloneQuestion');
 const QuestionsHolder = document.querySelector('.QuestionsHolder');
 const QuestionImage = document.querySelector('.QuestionImage');
 const DeleteImage = document.querySelector('.DeleteImage');
+var questionsTitles = {
+
+}
+
 DeleteQuestion.addEventListener('click', () => {
     if (QuestionsHolder.children.length > 1){
+        delete questionsTitles[QuestionsHolder.lastElementChild.getAttribute('qindex')];
         QuestionsHolder.removeChild(QuestionsHolder.lastElementChild);
     }
 })
@@ -116,16 +121,23 @@ DeleteQuestion.addEventListener('click', () => {
 function AddQuestionu(cloned, append){
     cloned.childNodes.item(1).setAttribute('src', '');
     cloned.childNodes.item(3).value = '';
-    cloned.setAttribute('qindex', QuestionsHolder.children.length);
+    if (append == true){
+        cloned.setAttribute('qindex', 0);
+    }else{
+        cloned.setAttribute('qindex', QuestionsHolder.children.length);
+    }
 
     const i = cloned.getAttribute('qindex');
-    cloned.childNodes.item(9).childNodes.forEach((current, index) => {
+
+    cloned.childNodes.item(11).childNodes.forEach((current, index) => {
         if (!current.classList){return};
         
-        current.childNodes.forEach((inputs) => {
-            if (!inputs.classList || append== true){return};
+        current.childNodes.forEach(inputs => {
+            if (!inputs.classList){return};
+
             if (inputs.getAttribute('type') === "radio"){
                 inputs.setAttribute('name', "radio-group-"+i);
+                inputs.value = '';
             }else{
                 inputs.value = '';
             }
@@ -151,7 +163,7 @@ CloneQuestion.addEventListener('click', () => {
     cloned.setAttribute('qindex', QuestionsHolder.children.length);
 
     const i = cloned.getAttribute('qindex');
-    cloned.childNodes.item(9).childNodes.forEach(current => {
+    cloned.childNodes.item(11).childNodes.forEach(current => {
         if (!current.classList){return};
         current.childNodes.forEach(inputs => {
             if (!inputs.classList ){return};
@@ -165,7 +177,7 @@ CloneQuestion.addEventListener('click', () => {
     cloned.childNodes.item(7).addEventListener('click', () => {
         const questionImage = cloned.childNodes.item(1);
         questionImage.setAttribute('src', '');
-    })    
+    })
 })
 
 function onImageInput(input){
@@ -173,3 +185,23 @@ function onImageInput(input){
     const questionImage = input.parentElement.parentElement.childNodes.item(1);
     questionImage.setAttribute('src', window.URL.createObjectURL(file));
 }
+
+setInterval(() => {    
+    var inputs = document.getElementsByClassName('QuestionInput');
+    for (let inputIndex = 0; inputIndex < inputs.length; inputIndex++){
+        const input = inputs[inputIndex];
+        if (input.value != ''){
+            input.parentElement.querySelector('#SimiliarMessage').classList.add('hidden');
+            questionsTitles[input.parentElement.getAttribute('qindex')] = input.value;
+
+            for (let i = 0; i < Object.values(questionsTitles).length; i++){
+                if (questionsTitles[input.parentElement.getAttribute('qindex')] === Object.values(questionsTitles)[i] && input.parentElement.getAttribute('qindex') != Object.keys(questionsTitles)[i]){
+                    input.parentElement.querySelector('#SimiliarMessage').classList.remove('hidden');
+                }else if(questionsTitles[input.parentElement.getAttribute('qindex')] !== Object.values(questionsTitles)[i]){
+                    input.parentElement.querySelector('#SimiliarMessage').classList.add('hidden');
+                }
+            }
+        }
+    }
+}, 500);
+
