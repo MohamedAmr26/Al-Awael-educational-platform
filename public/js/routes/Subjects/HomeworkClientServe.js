@@ -296,6 +296,7 @@ function Submit(){
                     
                     // Show lecture finished page
                     document.querySelector('.Main').classList.add('hidden');
+                    document.querySelector('.footer').classList.add('hidden');
                     document.querySelector('.LectureFinished').classList.add('flex');
                     document.querySelector('.LectureFinished').classList.remove('hidden');
                     document.querySelector('.CongratsSound').play();

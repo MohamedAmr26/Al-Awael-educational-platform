@@ -145,7 +145,7 @@ function uploadImages(LocalImages, Lecture){
                     .then((response) => {
                         if (response.ok) {
                             console.log('Image uploaded successfully!', response);
-                            replaceElement(UploadedImages, element, `https://storage.bunnycdn.com/alawael-images/QuestionsImages/${uuid}.${blob.type.split('/')[1]}?AccessKey=${ReadOnlyAccessKey}`);
+                            replaceElement(UploadedImages, element, `https://alawael.b-cdn.net/QuestionsImages/${uuid}.${blob.type.split('/')[1]}`);
                             Lecture.LectureHomeworkImageURLs = UploadedImages;
                         } else {
                             throw new Error('Image upload failed.');
