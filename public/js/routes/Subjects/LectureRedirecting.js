@@ -19,7 +19,9 @@ new Promise((resolve, reject) =>{
             if (location.href.split('&')[2] === "HomeworkTRUE"){
                 location.href = String(location.href.split('&')[0]) + '&' + String(location.href.split('&')[1]);
             }
-            StopLoading();
+            if (typeof StopLoading === 'function'){
+                StopLoading();
+            }
         }else if (response.Homework){
             console.log('User homework!')
             ProcessDone = true;
@@ -27,8 +29,9 @@ new Promise((resolve, reject) =>{
             if (location.href.split('&')[2] !== "HomeworkTRUE"){
                 location.href = location.href+ '&HomeworkTRUE';
             }
-            
-            StopLoading();
+            if (typeof StopLoading === 'function'){
+                StopLoading();
+            }
         }else{
             location.href = "/mySubjects";
         }

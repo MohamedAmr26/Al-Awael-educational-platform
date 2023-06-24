@@ -309,7 +309,7 @@ function Submit(){
             document.querySelector('#ErrorMessage').classList.remove("hidden");
             setTimeout(() => {
                 document.querySelector('#ErrorMessage').classList.add("hidden");
-            }, 1000);
+            }, 4000);
         }
 
         setTimeout(() => {
