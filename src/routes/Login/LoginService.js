@@ -39,35 +39,39 @@ router.get('/getUser', (req, res) =>{
         }
     })
 })
-router.get('/getUserByToken', (req, res) =>{
+router.get('/getUserByToken', async (req, res) =>{
     const token = req.query.token;
 
-    jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) =>{
-        if (Number(String(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30) {
-            // Delete the token
-            res.send({TokenExpired: true});
-        }
-        else{
-            AccountsCollection.findOne({phoneNumber: {$in: [String(decoded.phoneNumber)]}}).then(result =>{
-                if (result){
-                    res.send({
-                        Username: result.Username,
-                        phoneNumber: result.phoneNumber,
-                        personalPicture: result.personalPicture,
-                        ParentalphoneNumber: result.ParentalphoneNumber,
-                        Gender: result.Gender,
-                        Gorvernate: result.Gorvernate,
-                        LanguageSection: result.LanguageSection,
-                        Grade: result.Grade,
-                        StudyingSection: result.StudyingSection,
-                        WalletBalance: result.WalletBalance
-                    })
-                }else{
-                    res.send({DeleteToken: true})
-                }
-            })
-        }
-    })
+    try {
+        jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) =>{
+            if (Number(String(formatDistanceToNowStrict(new Date(decoded.CreationDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30) {
+                // Delete the token
+                res.send({TokenExpired: true});
+            }
+            else{
+                AccountsCollection.findOne({phoneNumber: {$in: [String(decoded.phoneNumber)]}}).then(result =>{
+                    if (result){
+                        res.send({
+                            Username: result.Username,
+                            phoneNumber: result.phoneNumber,
+                            personalPicture: result.personalPicture,
+                            ParentalphoneNumber: result.ParentalphoneNumber,
+                            Gender: result.Gender,
+                            Gorvernate: result.Gorvernate,
+                            LanguageSection: result.LanguageSection,
+                            Grade: result.Grade,
+                            StudyingSection: result.StudyingSection,
+                            WalletBalance: result.WalletBalance
+                        })
+                    }else{
+                        res.send({DeleteToken: true})
+                    }
+                })
+            }
+        })    
+    } catch(error){
+        res.send({error}).status(500);
+    }
 })
 router.post('/generateUserToken', (req, res) =>{
     const phoneNumber = req.body.phoneNumber;

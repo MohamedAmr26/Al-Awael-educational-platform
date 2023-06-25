@@ -20,9 +20,9 @@ var tokenCookie = getCookie('token');
 if (tokenCookie !== ""){
     GotToken = true;
     // Fetch User data
-    fetch(`${location.origin}/login/getUserByToken?token=${tokenCookie}`, {method:"GET"}).then(response => response.json()).then(response =>{
+    fetch(`${location.origin}/login/getUserByToken?token=${tokenCookie}`, {method:"GET"}).then(res => res.json()).then(response =>{
       if (response.TokenExpired){
-        console.log('Token expired', err)
+        console.log('Token expired');
         removeTokenFromDatabase(tokenCookie);
       }else if(response.DeleteToken){
         removeTokenFromDatabase(tokenCookie);
@@ -30,7 +30,7 @@ if (tokenCookie !== ""){
       else if(response.Username){
         FetchUserData = response;
       }
-    }).catch(err => {
-        location.href = "/";
+    }).catch((err) => {
+        location.href = "/login_ERROR";
     });
 }
