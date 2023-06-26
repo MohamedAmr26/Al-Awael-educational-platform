@@ -13,7 +13,7 @@
 </head>
 <body>
     <div id="Locker" class="hidden w-[100vw] h-[100vh] fixed z-50 bg-red-200 top-0 right-0 bg-opacity-25"><span style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size: 2em; font-weight: bold; color:red;">Loading</span></div>
-    <div class="flex flex-wrap justify-center items-center gap-4 mt-10">
+    <div class="flex flex-row-reverse flex-wrap justify-center items-center gap-4 mt-10">
         {{#each response}}
         <div class="card px-4 py-2 rounded-md w-fit bg-[--PrimaryColor] font-bold font-family-Cairo text-right text-[1.5em]">
             <h1>أسم الطالب: <span id="Username">{{this.Username}}</span></h1><br>

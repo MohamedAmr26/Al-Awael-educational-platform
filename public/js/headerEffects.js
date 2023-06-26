@@ -51,19 +51,21 @@ function CheckIfAccountWithoutTokenCollection(tokenName){
 }
 
 function ChangeHeaderButton(UserData){
-    const LoginButtonPC = document.querySelector('#LoginButtonPC');
-    const UserButtonPC = document.querySelector('#UserButtonPC');
-    const LoginButtonMobile = document.querySelector('#LoginButtonMobile');
-    const UserButtonMobile = document.querySelector('#UserButtonMobile');
-
-    LoginButtonPC.style.display = "none";
-    LoginButtonMobile.style.display = "none";
-    UserButtonPC.style.display = "block";
-    UserButtonMobile.style.display = "block";
-
-    var name = String(UserData.Username.split(" ")[0] + " " + UserData.Username.split(" ")[1]);
-    UserButtonPC.textContent = "أهلاً"+ " " + name;
-    UserButtonMobile.textContent = "أهلاً" + " " + name;
+    if (document.querySelector('#LoginButtonPC')){
+        const LoginButtonPC = document.querySelector('#LoginButtonPC');
+        const UserButtonPC = document.querySelector('#UserButtonPC');
+        const LoginButtonMobile = document.querySelector('#LoginButtonMobile');
+        const UserButtonMobile = document.querySelector('#UserButtonMobile');
+    
+        LoginButtonPC.style.display = "none";
+        LoginButtonMobile.style.display = "none";
+        UserButtonPC.style.display = "block";
+        UserButtonMobile.style.display = "block";
+    
+        var name = String(UserData.Username.split(" ")[0] + " " + UserData.Username.split(" ")[1]);
+        UserButtonPC.textContent = "أهلاً"+ " " + name;
+        UserButtonMobile.textContent = "أهلاً" + " " + name;    
+    }
 }
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.querySelector('#mobile_menu');

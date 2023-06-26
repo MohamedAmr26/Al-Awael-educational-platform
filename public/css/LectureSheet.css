@@ -51,7 +51,7 @@ hr{
     transform: translateX(-20%);
 }
 .Selected{
-    background-color: #78848e;
+    background-color: rgba(0, 0, 0, 0.45);
 }
 .Selected h1{
     color: whitesmoke;
@@ -59,8 +59,14 @@ hr{
 
 .ContentObject{transition: .15s; cursor: pointer;}
 .ContentObject:hover{
-    background-color: #78848e;
+    background-color: rgba(0, 0, 0, 0.35);
 }
 .ContentObject:hover h1{
     color: whitesmoke;
+}
+.LectureContent{
+    transition: .4s ease-in-out;
+}
+.opened{
+    transform: translateX(-100%);
 }
