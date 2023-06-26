@@ -57,6 +57,7 @@ function getCountdown(){
         setTimeout(() => {
             location.href = location.href+ '&HomeworkTRUE';
         }, 2000);
+        console.log('time finished');
     }else{
 	    // find the amount of "seconds" between now and target
 	    var current_date = new Date().getTime();
@@ -96,19 +97,6 @@ function SaveRemainingTime(val){
     })
 }
 
-// Track user activity
-var isActive = true;
-
-document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState === 'visible') {
-    isActive = true;
-  } else {
-    isActive = false;
-  }
-});
-
 setInterval(function () {
-  if (isActive) {
     SaveRemainingTime(Countdown.textContent);
-  }
 }, 5000);
