@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 
@@ -74,6 +75,13 @@ router.get('/walletRequests', (req, res) => {
         res.render('WalletRequests.hbs', {response});
     }).catch(err => res.send(err));
 })
+
+router.get('/walletRequestsARR', (req, res) => {
+    WalletRequestsCollection.find({}).toArray().then(response => {
+        res.send({response});
+    }).catch(err => res.send(err));
+})
+
 router.post('/uploadLecture', async (req, res) => {
     const token = req.body.token;
     const Lecture = req.body.NewLecture;
@@ -90,6 +98,9 @@ router.post('/uploadLecture', async (req, res) => {
     }catch(err){
         res.send({error: `${err} ,error in stringing the token!`}).status(500);
     }
+})
+router.post('/formatDate', (req, res) => {
+    res.send({text: format(req.body.CreationDate, 'MM/dd/yyyy')});
 })
 router.post('/walletRequests', (req, res) => {
     WalletRequestsCollection.insertOne({

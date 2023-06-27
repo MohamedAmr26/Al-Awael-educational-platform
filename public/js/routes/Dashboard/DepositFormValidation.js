@@ -102,8 +102,8 @@ if (location.href === `${location.origin}/dashboard/wallet`) {
             fetch(`${location.origin}/admin/walletRequests`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
                 var maxAgeSegment = "; max-age=" + 30;
                 document.cookie = encodeURI('Disabled') + "=" + encodeURI(true) + maxAgeSegment;
-                location.reload();    
-            }).catch(err => console.log(err))    
+                location.reload();
+            }).catch(err => console.log(err))
         }
     })
 }
