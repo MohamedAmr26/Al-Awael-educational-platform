@@ -5,7 +5,191 @@
   "Name": "طارق سليمان",
   "JobDescription": "معلم مادة الفيزياء",
   "Subjects": {
-    "1SPhysics1TAR": "1SPhysics1TAR",
-    "2SPhysics1TAR": "2SPhysics1TAR"
+    "1SPhysics1TAR": true,
+    "2SPhysics1TAR": true,
+    "3SPhysics1TAR": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724ba90572dcfa580b220f"
+  },
+  "Name": "أحمد اسامة",
+  "JobDescription": "معلم مادتي التاريخ والجغرافيا",
+  "Subjects": {
+    "1SGeography1T": true,
+    "2SGeography1T": true,
+    "3SGeography1T": true,
+    "1SHistory1T": true,
+    "2SHistory1T": true,
+    "3SHistory1T": true,
+    "3SEconomy1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724c0b0572dcfa580b2210"
+  },
+  "Name": "اسماعيل ابراهيم",
+  "JobDescription": "معلم مادة اللغة العربية",
+  "Subjects": {
+    "1SArabic1T": true,
+    "2SArabic1T": true,
+    "3SArabic1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724c2d0572dcfa580b2212"
+  },
+  "Name": "اسماعيل بكر",
+  "JobDescription": "معلم مادة الأحياء",
+  "Subjects": {
+    "1SBiology1TAR": true,
+    "2SBiology1TAR": true,
+    "3SBiology1TAR": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724c510572dcfa580b2213"
+  },
+  "Name": "عبد الله رشدي",
+  "JobDescription": "معلم مادة اللغة الألمانية",
+  "Subjects": {
+    "1SGerman1T": true,
+    "2SGerman1T": true,
+    "3SGerman1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724c6f0572dcfa580b2215"
+  },
+  "Name": "محمد ذكي",
+  "JobDescription": "معلم مادة اللغة الفرنسية",
+  "Subjects": {
+    "1SFrench1T": true,
+    "2SFrench1T": true,
+    "3SFrench1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724c920572dcfa580b2217"
+  },
+  "Name": "محمد عبد الوهاب",
+  "JobDescription": "معلم مادة الكيمياء",
+  "Subjects": {
+    "1SChemistry1TAR": true,
+    "2SChemistry1TAR": true,
+    "3SChemistry1TAR": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724cdc0572dcfa580b2219"
+  },
+  "Name": "محمد معاطي",
+  "JobDescription": "معلم مادة الرياضيات",
+  "Subjects": {
+    "1SMathmatics1TAR": true,
+    "2SPureMathmatics1TAR": true,
+    "2SAppliedMathmatics1TAR": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64724d360572dcfa580b221b"
+  },
+  "Name": "هبة محمد",
+  "JobDescription": "معلمة مادة الفلسفة",
+  "Subjects": {
+    "1SPhilosophy1T": true,
+    "2SPhilosophy1T": true,
+    "3SPhilosophy1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "64959110e997ea0355192bfd"
+  },
+  "Name": "معلم انجليزي",
+  "JobDescription": "معلم مادة اللغة الانجليزية",
+  "Subjects": {
+    "1SEnglish1T": true,
+    "2SEnglish1T": true,
+    "3SEnglish1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "649b42c02614000833daf83a"
+  },
+  "Name": "سيد فوزي",
+  "JobDescription": "معلم مادة علم النفس والاجتماع",
+  "Subjects": {
+    "3SSociology1T": true,
+    "2SSociology1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "649b43b42614000833daf83d"
+  },
+  "Name": "أحمد يونس",
+  "JobDescription": "موجه اللغة العربية",
+  "Subjects": {
+    "1PArabic1T": true,
+    "2PArabic1T": true,
+    "3PArabic1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "649b441c2614000833daf83e"
+  },
+  "Name": "محمود فتحي",
+  "JobDescription": "كبير معلمي الانجليزي بمدرسة خديجة",
+  "Subjects": {
+    "1PEnglish1T": true,
+    "2PEnglish1T": true,
+    "3PEnglish1T": true
+  }
+},
+{
+  "_id": {
+    "$oid": "649b446f2614000833daf83f"
+  },
+  "Name": "وليد العفريت",
+  "JobDescription": "معلم مادة الرياضيات",
+  "Subjects": {
+    "1PMathmatics1TAR": true,
+    "2PMathmatics1TAR": true,
+    "3PMathmatics1TAR": true
+  }
+},
+{
+  "_id": {
+    "$oid": "649b44a12614000833daf840"
+  },
+  "Name": "اكرام كمال",
+  "JobDescription": "معلمة مادة العلوم",
+  "Subjects": {
+    "1PScience1TAR": true,
+    "2PScience1TAR": true,
+    "3PScience1TAR": true
+  }
+},
+{
+  "_id": {
+    "$oid": "649b458d2614000833daf841"
+  },
+  "Name": "أحمد قصب",
+  "JobDescription": "معلم مادة الدراسات الاجتماعية",
+  "Subjects": {
+    "1PSocialStudies1T": true,
+    "2PSocialStudies1T": true,
+    "3PSocialStudies1T": true
   }
 }]

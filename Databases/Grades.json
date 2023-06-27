@@ -205,4 +205,118 @@
     "2SGeography1T": "الجغرافيا",
     "2SPureMathmatics1TAR": "Pure Mathmatics"
   }
+},
+{
+  "_id": {
+    "$oid": "649b359f2614000833daf813"
+  },
+  "Grade": "3S",
+  "LanguageSection": "Arabic",
+  "StudyingSection": "Scientific_Mathmatics",
+  "Subjects": {
+    "3SArabic1T": "اللغة العربية",
+    "3SEnglish1T": "اللغة الانجليزية",
+    "3SFrench1T": "اللغة الفرنسية",
+    "3SGerman1T": "اللغة الألمانية",
+    "3SEconomy1T": "الاقتصاد",
+    "3SPhysics1TAR": "الفيزياء",
+    "3SChemistry1TAR": "الكيمياء",
+    "3SPureMathmatics1TAR": "الرياضيات البحتة",
+    "3SAppliedMathmatics1TAR": "الرياضيات التطبيقية"
+  }
+},
+{
+  "_id": {
+    "$oid": "649b36292614000833daf814"
+  },
+  "Grade": "3S",
+  "LanguageSection": "English",
+  "StudyingSection": "Scientific_Mathmatics",
+  "Subjects": {
+    "3SArabic1T": "اللغة العربية",
+    "3SEnglish1T": "اللغة الانجليزية",
+    "3SFrench1T": "اللغة الفرنسية",
+    "3SGerman1T": "اللغة الألمانية",
+    "3SEconomy1T": "الاقتصاد",
+    "3SPureMathmaticsCalculus1TEN": "Pure Mathmatics",
+    "3SAppliedMathmaticsDynamics1TEN": "Applied Mathmatics",
+    "3SPhysics1TEN": "Physics",
+    "3SChemistry1TEN": "Chemistry"
+  }
+},
+{
+  "_id": {
+    "$oid": "649b38d12614000833daf815"
+  },
+  "Grade": "3S",
+  "LanguageSection": "Arabic",
+  "StudyingSection": "Scientific_Science",
+  "Subjects": {
+    "3SArabic1T": "اللغة العربية",
+    "3SEnglish1T": "اللغة الانجليزية",
+    "3SFrench1T": "اللغة الفرنسية",
+    "3SGerman1T": "اللغة الألمانية",
+    "3SEconomy1T": "الاقتصاد",
+    "3SGeology1TAR": "الجيولوجيا",
+    "3SPhysics1TAR": "الفيزياء",
+    "3SChemistry1TAR": "الكيمياء",
+    "3SBiology1TAR": "الاحياء"
+  }
+},
+{
+  "_id": {
+    "$oid": "649b393e2614000833daf816"
+  },
+  "Grade": "3S",
+  "LanguageSection": "English",
+  "StudyingSection": "Scientific_Science",
+  "Subjects": {
+    "3SArabic1T": "اللغة العربية",
+    "3SEnglish1T": "اللغة الانجليزية",
+    "3SFrench1T": "اللغة الفرنسية",
+    "3SGerman1T": "اللغة الألمانية",
+    "3SEconomy1T": "الاقتصاد",
+    "3SGeology1TEN": "الجيولوجيا",
+    "3SPhysics1TEN": "Physics",
+    "3SChemistry1TEN": "Chemistry",
+    "3SBiology1TEN": "Biology"
+  }
+},
+{
+  "_id": {
+    "$oid": "649b3a202614000833daf817"
+  },
+  "Grade": "3S",
+  "LanguageSection": "Arabic",
+  "StudyingSection": "Cultural",
+  "Subjects": {
+    "3SArabic1T": "اللغة العربية",
+    "3SEnglish1T": "اللغة الانجليزية",
+    "3SFrench1T": "اللغة الفرنسية",
+    "3SGerman1T": "اللغة الألمانية",
+    "3SEconomy1T": "الاقتصاد",
+    "3SSociology1T": "علم النفس والاجتماع",
+    "3SPhilosophy1T": "الفلسفة",
+    "3SGeography1T": "الجغرافيا",
+    "3SHistory1T": "التاريخ"
+  }
+},
+{
+  "_id": {
+    "$oid": "649b3a282614000833daf818"
+  },
+  "Grade": "3S",
+  "LanguageSection": "English",
+  "StudyingSection": "Cultural",
+  "Subjects": {
+    "3SArabic1T": "اللغة العربية",
+    "3SEnglish1T": "اللغة الانجليزية",
+    "3SFrench1T": "اللغة الفرنسية",
+    "3SGerman1T": "اللغة الألمانية",
+    "3SEconomy1T": "الاقتصاد",
+    "3SSociology1T": "علم النفس والاجتماع",
+    "3SPhilosophy1T": "الفلسفة",
+    "3SGeography1T": "الجغرافيا",
+    "3SHistory1T": "التاريخ"
+  }
 }]
