@@ -100,7 +100,8 @@ router.post('/uploadLecture', async (req, res) => {
     }
 })
 router.post('/formatDate', (req, res) => {
-    res.send({text: format(req.body.CreationDate, 'MM/dd/yyyy')});
+    var date = new Date(req.body.CreationDate);
+    res.send({text: format(date, 'MM/dd/yyyy')});
 })
 router.post('/walletRequests', (req, res) => {
     WalletRequestsCollection.insertOne({

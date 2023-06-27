@@ -6,9 +6,12 @@ function createCard(Username, SendingNumber, SenderNumber, Amount, phoneNumber, 
             search = true;
         }
     }
-    setTimeout(() => {
+    //setTimeout(() => {
         if (search == false){
-            const tempCard = document.querySelector('.card').cloneNode(true);
+            const tempCard = document.querySelector('.tempCard').cloneNode(true);
+            tempCard.classList.remove('tempCard');
+            tempCard.classList.remove('hidden');
+            tempCard.classList.add('card');
             tempCard.querySelector('#Username').textContent = Username;
             tempCard.querySelector('#SendingNumber').textContent = SendingNumber;
             tempCard.querySelector('#SenderNumber').textContent = SenderNumber;
@@ -26,7 +29,7 @@ function createCard(Username, SendingNumber, SenderNumber, Amount, phoneNumber, 
                 console.log(err);
             })        
         }
-    }, 500);
+    //}, 500);
 }
 function checkCards(){
     fetch(`${location.origin}/admin/walletRequestsARR`, {method:'GET', headers:{"Content-type": "application/json"}}).then(response => response.json()).then(response => {
