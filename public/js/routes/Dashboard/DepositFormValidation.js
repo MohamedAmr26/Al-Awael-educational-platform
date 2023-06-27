@@ -52,10 +52,11 @@ if (location.href === `${location.origin}/dashboard/wallet`) {
             }, 1000*30);
         }
     }
-    Button.addEventListener('click', (event) =>{
-        CheckDisabledCookies();
-    })
     
+    setInterval(() => {
+        CheckDisabledCookies();
+    }, 3000);
+
     function getRealCookie(cname) {
         let name = cname + "=";
         let decodedCookie = decodeURIComponent(document.cookie);
