@@ -3,6 +3,7 @@ const router = express.Router();
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
 
 router.get('/', (req, res) => {
     res.render('AdminLogin.hbs');
@@ -54,14 +55,32 @@ router.get('/getDataFromToken', async (req, res) => {
     }
 })
 
+/*router.get('/generateCrypt/:pass', async (req, res) => {
+    bcrypt.genSalt(10, (err, salt) => {
+        bcrypt.hash(req.params.pass, salt, (error, hash) =>{
+            if (!error){
+                res.send(hash);
+            }else{
+                res.send({error: "Cannot hash the password!"});
+            }
+        })    
+    })
+})*/
+
 router.post('/login', async (req, res) => {
     const id = Number(req.body.id);
     const password = String(req.body.password);
 
     try{
-        const accountResult = await AdminsAccountsCollection.findOne({id: {$eq: id}, password: {$eq: password}}, {_id: 0});
+        const accountResult = await AdminsAccountsCollection.findOne({id: {$eq: id}}, {_id: 0});
         if (accountResult){
-            res.send({success: true, token: jwt.sign({id: accountResult.id, rank: accountResult.rank}, process.env.JWT_SECRET_KEY)});
+            bcrypt.compare(password, accountResult.password, (error, result) =>{
+                if (result){ 
+                    res.send({success: true, token: jwt.sign({id: accountResult.id, rank: accountResult.rank}, process.env.JWT_SECRET_KEY)});
+                }else{
+                    res.send({error: "cannot find account with the same input!"});
+                }
+            })        
         }else{
             res.send({error: 'cannot find account with the same input!'}).status(404);
         }
