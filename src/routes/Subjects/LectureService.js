@@ -203,5 +203,17 @@ router.get('/checkCurrentLecture', async (req, res) => {
         res.status(401).send(err+ ' , problem in searching for user bought lecture!');
     }
 })
+router.get('/toHomework', async (req, res) => {
+    const phoneNumber = req.query.phoneNumber;
+    const LectureName = req.query.LectureName;
+
+    const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
+    if (billingLec){
+        BoughtLecturesCollection.updateOne(billingLec, {$set:{LectureRemainingTime: "00:00:01"}});
+        res.send({success: true});
+    }else{
+        res.send({error: true});
+    }
+})
 
 module.exports = router;

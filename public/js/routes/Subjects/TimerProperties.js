@@ -15,7 +15,6 @@ new Promise((resolve, reject) =>{
 }).then(UserData => {
     fetch(`${location.origin}/mySubjects/lecture/loadRemainingTime?${UserData.phoneNumber}&${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
         if (response.RemainingTime){
-            console.log(response.RemainingTime)
             Countdown.textContent = response.RemainingTime;
             modalParagraph.textContent = 
             `في نظام الساعات المتوقعة, لكل حصة مدة متوقعة لأنهائها

@@ -2,6 +2,7 @@ const subjectID = String(location.search).slice(1,-1).split('&')[0];
 const EncodedLectureName = String(location.search).slice(1,-1).split('&')[1];
 const LectureName = decodeURI(location.search).split('&')[1];
 var ProcessDone = false;
+let phoneNumber = 0;
 
 new Promise((resolve, reject) =>{
     if (GotToken == false) {reject("There's no token, cannot load account data!")};
@@ -11,6 +12,7 @@ new Promise((resolve, reject) =>{
         }
     }, 100);
 }).then(UserData => {
+    phoneNumber = UserData.phoneNumber;
     fetch(`${location.origin}/mySubjects/lecture/redirector?LectureName=${LectureName}&subjectID=${subjectID}&phoneNumber=${UserData.phoneNumber}`, {method:"GET"}).then(response => response.json()).then(response =>{
         if (response.success){
             console.log('User validated!')
@@ -37,3 +39,17 @@ new Promise((resolve, reject) =>{
         }
     })
 })
+
+function finishLecture(){
+    const data = {
+        LectureName,
+        phoneNumber
+    }
+   fetch(`${location.origin}/mySubjects/lecture/toHomework?LectureName=${data.LectureName}&phoneNumber=${data.phoneNumber}`, {method:"GET"}).then(response => response.json()).then(result =>{
+        if (result.success){
+            location.href = location.href + "&HomeworkTRUE";
+        }else{
+            console.log('error');
+        }
+    });
+} 

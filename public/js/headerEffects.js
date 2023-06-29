@@ -67,14 +67,16 @@ function ChangeHeaderButton(UserData){
         UserButtonMobile.textContent = "أهلاً" + " " + name;    
     }
 }
-const mobileMenuButton = document.getElementById('mobile-menu-button');
-const mobileMenu = document.querySelector('#mobile_menu');
-
-mobileMenuButton.addEventListener('click', ()=>{
-    if(mobileMenu.classList.contains('hidden') == false){
-        mobileMenu.classList.add('hidden')
-    }
-    else{
-        mobileMenu.classList.remove('hidden');
-    }
-});
+if (document.getElementById('mobile-menu-button')){
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.querySelector('#mobile_menu');
+    
+    mobileMenuButton.addEventListener('click', ()=>{
+        if(mobileMenu.classList.contains('hidden') == false){
+            mobileMenu.classList.add('hidden')
+        }
+        else{
+            mobileMenu.classList.remove('hidden');
+        }
+    });
+}
