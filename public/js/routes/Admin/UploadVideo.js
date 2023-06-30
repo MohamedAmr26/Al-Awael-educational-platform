@@ -20,28 +20,10 @@ fetch(`${location.origin}/admin/getAPIInformation?token=${getCheckCookie('adminT
 
 const form = document.querySelector('form');
 const videoInput = document.querySelector('input[type="file"]');
-//const progressBar = document.querySelector('.progressBar');
 const progressBar = document.querySelector('#progressBar');
 const titleInput = document.querySelector('#titleInput');
 const ID = document.querySelector('#ID');
 const VideoTitle = document.querySelector('#VideoTitle');
-
-/*function UploadVideo(file, json, AccessKey, collectionId, libraryID){
-    const url = `https://video.bunnycdn.com/library/${libraryID}/videos/${json.guid}`;
-    const options = {
-        method: 'PUT',
-        headers: {
-            accept: 'application/json',
-            AccessKey
-        },
-        body: file
-    };
-
-    fetch(url, options)
-    .then(res => res.json())
-    .then(jsons => {console.log(jsons); progressBar.textContent = 'Video Uploaded with'; ID.textContent = `ID: ${json.guid}`; VideoTitle.textContent = `Video Title: ${json.title}`;})
-    .catch(err => console.error('error:' + err));
-}*/
 
 form.onsubmit = async function(e)
 {
@@ -55,7 +37,8 @@ form.onsubmit = async function(e)
         headers: {
         accept: 'application/json',
         'content-type': 'application/*+json',
-        AccessKey
+        AccessKey,
+        'Access-Control-Allow-Origin': true
         },
         body: JSON.stringify({
         title: titleInput.value,
@@ -66,23 +49,23 @@ form.onsubmit = async function(e)
     fetch(url, options)
     .then(res => res.json())
     .then(json => {
-        //progressBar.textContent = 'Uploading...';
-        //UploadVideo(video, json, AccessKey, collectionId, libraryID);
         UploadVideo2(video, json, AccessKey, collectionId, libraryID);
     })
     .catch(err => console.error('error:' + err))
 }
 
 function UploadVideo2(video, json, AccessKey, collectionId, libraryID){
-const Signature = libraryID + AccessKey + '1234567890' + json.guid;
-console.log(sha256(Signature))
+    const expirationTime = Math.floor(Date.now() / 1000) + 3600;
+    const data = libraryID + AccessKey + expirationTime + json.guid;
+    const authorizationSignature = CryptoJS.SHA256(data).toString();
+
 // Create a new tus upload
 var upload = new tus.Upload(video, {
     endpoint: "https://video.bunnycdn.com/tusupload",
     retryDelays: [0, 3000, 5000, 10000, 20000, 60000, 60000],
     headers: {
-        AuthorizationSignature: sha256(Signature), // SHA256 signature (library_id + api_key + expiration_time + video_id)
-        AuthorizationExpire: 1234567890, // Expiration time as in the signature,
+        AuthorizationSignature: authorizationSignature, // SHA256 signature (library_id + api_key + expiration_time + video_id)
+        AuthorizationExpire: expirationTime, // Expiration time as in the signature,
         VideoId: json.guid, // The guid of a previously created video object through the Create Video API call
         LibraryId: libraryID,
     },
@@ -92,8 +75,16 @@ var upload = new tus.Upload(video, {
         collection: collectionId
     },
     onError: function (error) { },
-    onProgress: function (bytesUploaded, bytesTotal) { },
-    onSuccess: function () { console.log('uploaded!')}
+    onProgress: function (bytesUploaded, bytesTotal) {
+        const percentage = (bytesUploaded*100)/bytesTotal;
+        progressBar.style.width = `${percentage}%`;
+        progressBar.textContent = `${Math.floor(percentage)}%`;
+    },
+    onSuccess: function () { 
+        console.log('uploaded!');
+        ID.textContent = "Video Id: "+json.guid;
+        VideoTitle.textContent = "Video Title: "+titleInput.value;
+    }
 })
 
 // Check if there are any previous uploads to continue.
