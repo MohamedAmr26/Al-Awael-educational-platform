@@ -20,12 +20,13 @@ fetch(`${location.origin}/admin/getAPIInformation?token=${getCheckCookie('adminT
 
 const form = document.querySelector('form');
 const videoInput = document.querySelector('input[type="file"]');
-const progressBar = document.querySelector('.progressBar');
+//const progressBar = document.querySelector('.progressBar');
+const progressBar = document.querySelector('#progressBar');
 const titleInput = document.querySelector('#titleInput');
 const ID = document.querySelector('#ID');
 const VideoTitle = document.querySelector('#VideoTitle');
 
-function UploadVideo(file, json, AccessKey, collectionId, libraryID){
+/*function UploadVideo(file, json, AccessKey, collectionId, libraryID){
     const url = `https://video.bunnycdn.com/library/${libraryID}/videos/${json.guid}`;
     const options = {
         method: 'PUT',
@@ -40,7 +41,7 @@ function UploadVideo(file, json, AccessKey, collectionId, libraryID){
     .then(res => res.json())
     .then(jsons => {console.log(jsons); progressBar.textContent = 'Video Uploaded with'; ID.textContent = `ID: ${json.guid}`; VideoTitle.textContent = `Video Title: ${json.title}`;})
     .catch(err => console.error('error:' + err));
-}
+}*/
 
 form.onsubmit = async function(e)
 {
@@ -65,8 +66,44 @@ form.onsubmit = async function(e)
     fetch(url, options)
     .then(res => res.json())
     .then(json => {
-        progressBar.textContent = 'Uploading...';
-        UploadVideo(video, json, AccessKey, collectionId, libraryID);
+        //progressBar.textContent = 'Uploading...';
+        //UploadVideo(video, json, AccessKey, collectionId, libraryID);
+        UploadVideo2(video, json, AccessKey, collectionId, libraryID);
     })
     .catch(err => console.error('error:' + err))
+}
+
+function UploadVideo2(video, json, AccessKey, collectionId, libraryID){
+const Signature = libraryID + AccessKey + '1234567890' + json.guid;
+console.log(sha256(Signature))
+// Create a new tus upload
+var upload = new tus.Upload(video, {
+    endpoint: "https://video.bunnycdn.com/tusupload",
+    retryDelays: [0, 3000, 5000, 10000, 20000, 60000, 60000],
+    headers: {
+        AuthorizationSignature: sha256(Signature), // SHA256 signature (library_id + api_key + expiration_time + video_id)
+        AuthorizationExpire: 1234567890, // Expiration time as in the signature,
+        VideoId: json.guid, // The guid of a previously created video object through the Create Video API call
+        LibraryId: libraryID,
+    },
+    metadata: {
+        filetype: video.type,
+        title: 'video test',
+        collection: collectionId
+    },
+    onError: function (error) { },
+    onProgress: function (bytesUploaded, bytesTotal) { },
+    onSuccess: function () { console.log('uploaded!')}
+})
+
+// Check if there are any previous uploads to continue.
+upload.findPreviousUploads().then(function (previousUploads) {
+    // Found previous uploads so we select the first one. 
+    if (previousUploads.length) {
+        upload.resumeFromPreviousUpload(previousUploads[0])
+    }
+
+    // Start the upload
+    upload.start()
+})
 }
