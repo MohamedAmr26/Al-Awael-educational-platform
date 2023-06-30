@@ -1,3 +1,5 @@
+let AnswersSort = {};
+
 // fetch call to the server to get homework data response
 fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&subjectID=${subjectID}&LectureName=${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
     if (response){
@@ -8,6 +10,9 @@ fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&s
                     clearInterval(inter);
                 }
             }, 200);
+            Object.keys(response.Homework).forEach((current, index) => {
+                return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
+            });
         }
     }
 }).catch(err => {
@@ -20,6 +25,7 @@ const QuestionTitle = document.querySelector('.QuestionTitle');
 const QuestionImage = document.querySelector('#QuestionImage');
 const Answers = document.querySelector('.Answers');
 const Answer = document.querySelector('.Answer');
+
 var ResponseGlobal = {};
 let AnswersCorrection = {
 };
@@ -64,6 +70,7 @@ function AddObjectsIntoLocalstorage(){
 function SetQuestion(Question, response, index){
     Checked = false;
     ResponseGlobal = response;
+    
     QuestionsHolder.childNodes.forEach((current) => {
         if (current.classList && current.classList.contains('QuestionChecked')){
             current.classList.remove('QuestionChecked');
@@ -89,7 +96,7 @@ function SetQuestion(Question, response, index){
     //Set answers
     const AnswersARR = Object.values(Object.values(response.Homework)[index]);
     const Checkingbutton = document.querySelector('.Checkingbutton');
-    for (let x = 0; x < AnswersARR.length; x++){
+    AnswersARR.map((element, x) => {
         const newAnswer = Answer.cloneNode(true);
         newAnswer.setAttribute('index', x);
         newAnswer.childNodes.item(1).id = "Answer"+x;
@@ -160,7 +167,17 @@ function SetQuestion(Question, response, index){
             newAnswer.classList.add('selected');
             AddObjectsIntoLocalstorage()
         })
-    }
+    })
+
+    // RandomSortAnswers
+
+    const AnswersSelection = document.querySelectorAll(".Answer:not(.hidden)");
+    const arraySelectionAnswers = Array.from(AnswersSelection);
+    arraySelectionAnswers.sort(() => AnswersSort[Answers.getAttribute('Qindex')]);
+    
+    arraySelectionAnswers.map((ele) => {
+        Answers.appendChild(ele);
+    })
 }
 
 function LoadOnPage(response){
