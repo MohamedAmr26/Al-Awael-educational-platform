@@ -64,6 +64,14 @@ form.onsubmit = async function(e){
         // Send the Lecture to the database
         fetch(`${location.origin}/admin/uploadLecture`, {method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
             if (response.success){
+                // Iterate over localStorage keys
+                for (var key in localStorage) {
+                    // Check if the key starts with "tus"
+                    if (key.startsWith("tus")) {
+                    // Remove the item from localStorage
+                        localStorage.removeItem(key);
+                    }
+                }
                 alert('تم رفع الحصة بنجاح!');
                 document.querySelector('.Loading').classList.add('hidden');
                 location.href = "/admin/panel";    
