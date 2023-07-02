@@ -5,6 +5,7 @@ const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDay
 const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
+const panel = './admin/panel'
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){
@@ -28,7 +29,7 @@ function checkTokenRank(req, res, next){
 
 router.get('/', (req, res) => {
     if (req.cookies.adminToken){
-        res.redirect('./panel');
+        res.redirect(panel);
     }else{
         res.render('AdminLogin.hbs');
     }
@@ -40,21 +41,21 @@ router.get('/createLecture', checkTokenRank, (req, res) => {
     if (req.rank === 1){
         res.render('CreateLecture.hbs');
     }else{
-        res.redirect('./panel');
+        res.redirect(panel);
     }
 })
 router.get('/upload', checkTokenRank, (req, res) => {
     if (req.rank === 1){
         res.render('UploadVideos.hbs');
     }else{
-        res.redirect('./panel');
+        res.redirect(panel);
     }
 })
 router.get('/deleteLecture', checkTokenRank, (req, res) => {
     if (req.rank === 1){
         res.render('DeleteLecture.hbs');
     }else{
-        res.redirect('./panel');
+        res.redirect(panel);
     }
 })
 
@@ -152,7 +153,7 @@ router.get('/walletRequests', checkTokenRank, (req, res) => {
             res.render('WalletRequests.hbs', {response});
         }).catch(err => res.send(err));            
     }else{
-        res.redirect('./panel');
+        res.redirect(panel);
     }
 })
 
