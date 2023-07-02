@@ -205,3 +205,54 @@ setInterval(() => {
     }
 }, 500);
 
+//// testing on excel sheet
+const openExcelSheet = document.querySelector('#openExcelSheet');
+openExcelSheet.oninput = function(){
+    const file = openExcelSheet.files[0];
+
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        var data = new Uint8Array(e.target.result);
+        var workbook = XLSX.read(data, { type: 'array' });
+
+        var firstSheetName = workbook.SheetNames[0];
+        var firstSheet = workbook.Sheets[firstSheetName];
+        var excelData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+
+        console.log(excelData);
+        turnExcelDataIntoQuestion(excelData);
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function turnExcelDataIntoQuestion(excelData){    
+    excelData.map((row) => {
+        // 0 Title
+        // 1 Choice1
+        // 2 Choice2
+        // 3 Choice3
+        // 4 Choice4
+        // 5 CorrectChoice
+
+        let i = QuestionsHolder.children.length+1;
+        if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){i-=1}
+        console.log(i)
+        const clonedQues = ContentQuestion.cloneNode(true);
+        clonedQues.querySelector('#Question').value = row[0];
+        let index = 0;
+        for (let answer of clonedQues.querySelector('.Answers').children){
+            answer.querySelector('#AnswerO').setAttribute('name', "radio-group-"+i);
+            answer.querySelector('.AnswerTitle').value = row[index+1];
+            index++;
+            if (answer.querySelector('.AnswerTitle').value === row[5]){
+                answer.querySelector('#AnswerO').setAttribute('checked', 'true');
+            }
+        }
+        QuestionsHolder.appendChild(clonedQues);
+
+        // delete previous question if empty
+        if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){
+            QuestionsHolder.children[0].remove();
+        }
+    })
+}
