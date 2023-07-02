@@ -74,26 +74,26 @@
                 <input disabled type="checkbox" id="HomeworkCheck" name="HomeworkCheck" class="my-5" checked>
                 <label for="HomeworkCheck" class="text-md text-gray-900">يوجد واجب للحصة</label>
                 <div class="relative QuestionsHolder flex items-center gap-5 flex-col">
-                    <div class="relative Question mt-2 flex flex-col gap-2 border-2 p-5 border-black items-center min-w-full" qindex="0">
+                    <div class="hidden relative Question mt-2 flex flex-col gap-2 border-2 p-5 border-black items-center min-w-full" qindex="0">
                         <img src="" class="QuestionImage w-[70%] h-auto rounded-xl">
                         <input disabled placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="QuestionInput w-full lg:w-1/2 xl:w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
                         <h1 id="SimiliarMessage" class="hidden text-lg text-red-500">يجب ان نص السؤال مميز عن باقي الاسئلة</h1>
                         <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
                             <div class="Answer border-2 border-black flex gap-3 px-3 py-1 relative self-end" index="1">
-                                <input disabled type="radio" id="AnswerO" name="radio-group" checked>
-                                <input disabled for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input disabled type="radio" id="AnswerO" name="radio-group">
+                                <input disabled id="answerInput" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                             <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="2">
                                 <input disabled type="radio" id="AnswerO" name="radio-group">
-                                <input disabled for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input disabled id="answerInput" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                             <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="3">
                                 <input disabled type="radio" id="AnswerO" name="radio-group">
-                                <input disabled for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input disabled id="answerInput" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                             <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="4">
                                 <input disabled type="radio" id="AnswerO" name="radio-group">
-                                <input disabled for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                                <input disabled id="answerInput" for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
                             </div>
                         </div>
                     </div>

@@ -8,6 +8,8 @@ const LecturePrice = document.querySelector('#LecturePrice');
 const EstimatedTime = document.querySelector('#EstimatedTime');
 const ContentVideo = document.querySelector('#ContentVideo');
 const ContentHolder = document.querySelector('.ContentHolder');
+const Question = document.querySelector('.Question');
+const QuestionsHolder = document.querySelector('.QuestionsHolder');
 
 function CreateOption(select, Option_Text , Option_Value){
     let newOption = new Option(Option_Text,Option_Value);
@@ -18,10 +20,7 @@ function UpdateOptions(){
     LectureName.value = '';
     LecturePrice.value = '';
     EstimatedTime.value = '';
-    for (let ele of ContentHolder.querySelectorAll('#ContentVideo:not(.hidden)')){
-        ele.remove();
-    }
-
+    clearInputs()
     const Grade = gradeSelect.value;
     while (subjectsSelect.options.length > 0) {
         subjectsSelect.remove(0);
@@ -42,14 +41,12 @@ function UpdateOptions(){
         UpdateLectures();
     }).catch(error =>{
         // failed
-        alert('please try again, error in fetching!')
+        alert('please try again, error in fetching!' + error)
         location.href = '/admin/panel';
     })
 }
 function UpdateLectures(){
-    for (let ele of ContentHolder.querySelectorAll('#ContentVideo:not(.hidden)')){
-        ele.remove();
-    }
+    clearInputs()
 
     fetch(`${location.origin}/admin/lecturesFromSubject?subject=${subjectsSelect.value}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
         if (!result.EmptyInput && !result.cannotFindCollection && !result.ServerError){
@@ -66,25 +63,59 @@ function UpdateLectures(){
         }
     }).catch(error =>{
         // failed
-        console.log(error)
-        //alert('please try again, error in fetching!')
-        //location.href = '/admin/panel';
+        alert('please try again, error in fetching!' + error)
+        location.href = '/admin/panel';
     })
 }
 UpdateOptions();
 
+function clearInputs(){
+    for (let ele of ContentHolder.querySelectorAll('#ContentVideo:not(.hidden)')){
+        ele.remove();
+    }
+    for (let ele of QuestionsHolder.querySelectorAll('.Question:not(.hidden)')){
+        ele.remove();
+    }
+}
+
 function ShowDetails(obj){
-    if (lecturesSelect.value !== obj._id){return}    
+    if (lecturesSelect.value !== obj._id){return}
+    clearInputs();
     LectureName.value = obj.LectureName;
     LecturePrice.value = obj.LecturePrice;
     EstimatedTime.value = obj.EstimatedTime;
+
+    for (let index = 0; index < Object.keys(obj.LectureHomework).length; index++){
+        const cloneQuestion = Question.cloneNode(true);
+        cloneQuestion.classList.remove("hidden");
+        cloneQuestion.querySelector('#Question').value = Object.keys(obj.LectureHomework)[index];
+        
+        if((obj.LectureHomeworkImageURLs)[index] !== "None"){
+            cloneQuestion.querySelector('.QuestionImage').setAttribute('src', (obj.LectureHomeworkImageURLs)[index]);
+        }
+
+        let x = 0;
+        for (let answerKey in obj.LectureHomework[Object.keys(obj.LectureHomework)[index]]){
+            cloneQuestion.querySelector('.Answers').children[x].querySelector('#answerInput').value = answerKey;
+            x++;
+        }
+        for (let answerI = 0; answerI < Object.values(Object.values(obj.LectureHomework)[index]).length; answerI++){
+            cloneQuestion.querySelector('.Answers').children[answerI].querySelector('#AnswerO').setAttribute('name', 'radio-group'+index);
+            if (Object.values(Object.values(obj.LectureHomework)[index])[answerI] === true){
+                cloneQuestion.querySelector('.Answers').children[answerI].querySelector('#AnswerO').disabled = false;
+                cloneQuestion.querySelector('.Answers').children[answerI].querySelector('#AnswerO').setAttribute('checked', '');
+            }
+        }
+        
+        QuestionsHolder.append(cloneQuestion);
+    }
 
     for (let index = 0; index < Object.keys(obj.LectureContent).length; index++){
         const cloneContentVideo = ContentVideo.cloneNode(true);
         cloneContentVideo.classList.remove("hidden");
         cloneContentVideo.querySelector('#VideoName').value = Object.keys(obj.LectureContent)[index];
         cloneContentVideo.querySelector('#VideoID').value = Object.values(obj.LectureContent)[index];
-        ContentHolder.prepend(cloneContentVideo);
+        ContentHolder.append(cloneContentVideo);
     }
 }
 
@@ -93,5 +124,26 @@ function ChangeLecture(){
         if (ele._id === lecturesSelect.value){
             ShowDetails(ele);
         }
+    })
+}
+
+// Delete proccess
+document.forms[0].onsubmit = function(e){
+    e.preventDefault();
+    const data = {
+        _id: lecturesSelect.value,
+        subject: subjectsSelect.value
+    }
+    fetch(`${location.origin}/admin/deleteLecture`,{method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+        if (result.Success){
+            location.reload();
+            alert('تم الغاء الحصة بنجاح');
+        }else{
+            console.log(result);
+        }
+    }).catch(error =>{
+        // failed
+        alert('please try again, error in fetching!' + error);
+        location.href = '/admin/panel';
     })
 }

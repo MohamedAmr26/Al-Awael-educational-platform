@@ -187,5 +187,21 @@ router.delete('/walletRequests', (req, res) =>{
         }
     }).catch(err => res.send({CardDelete: true}));
 })
+router.delete('/deleteLecture', async (req, res) =>{
+    const ObjectIDClass = new ID(req.body._id);
+    const subject = req.body.subject;
+
+    try{
+        const coll = Subjects_Database.collection(subject);
+        try{
+            const deletedDoc = await coll.findOneAndDelete({_id: {$eq: ObjectIDClass}});
+            res.send({Success: true})
+        }catch{
+            res.send({ServerError: true});
+        }
+    }catch{
+        res.send({cannotFindCollection: true});
+    }
+})
 
 module.exports = router;
