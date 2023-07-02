@@ -17,6 +17,9 @@ router.get('/createLecture', (req, res) => {
 router.get('/upload', (req, res) => {
     res.render('UploadVideos.hbs');
 })
+router.get('/deleteLecture', (req, res) => {
+    res.render('DeleteLecture.hbs');
+})
 
 router.get('/getAPIInformation', async (req, res) => {
     const token = req.query.token;
@@ -35,6 +38,23 @@ router.get('/getAPIInformation', async (req, res) => {
         res.send({success: true, BunnyAPIData});
     }catch(err){
         res.send({error: `${err} ,error in stringing the token!`}).status(500);
+    }
+})
+
+router.get('/lecturesFromSubject', async (req, res) => {
+    const subject = req.query.subject;
+    if (subject === "") {return res.send({EmptyInput: true});}
+
+    try{
+        const coll = Subjects_Database.collection(subject);
+        try{
+            const lectures = await coll.find().toArray();
+            res.send(lectures);    
+        }catch{
+            res.send({ServerError: true});
+        }
+    }catch{
+        res.send({cannotFindCollection: true});
     }
 })
 
