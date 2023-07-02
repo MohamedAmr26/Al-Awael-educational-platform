@@ -11,8 +11,10 @@ function checkTokenRank(req, res, next){
         const token = req.cookies.adminToken;
         try{
             const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-            let rank = stringifiedToken.rank;
-            req.rank = rank;
+
+            req.rank = stringifiedToken.rank;
+            req.profilePicture = stringifiedToken.profilePicture;
+            req.username = stringifiedToken.username;
             next();
         }catch(err){
             res.send({error: `${err} ,error in stringing the token!`}).status(500);
@@ -32,7 +34,7 @@ router.get('/', (req, res) => {
     }
 })
 router.get('/panel', checkTokenRank, async (req, res) => {
-    res.render('AdminPanel.hbs', {rank: req.rank});
+    res.render('AdminPanel.hbs', {rank: req.rank, username: req.username, profilePicture: req.profilePicture});
 })
 router.get('/createLecture', checkTokenRank, (req, res) => {
     if (req.rank === 1){
@@ -131,7 +133,7 @@ router.post('/login', async (req, res) => {
         if (accountResult){
             bcrypt.compare(password, accountResult.password, (error, result) =>{
                 if (result){ 
-                    res.send({success: true, token: jwt.sign({id: accountResult.id, rank: accountResult.rank}, process.env.JWT_SECRET_KEY)});
+                    res.send({success: true, token: jwt.sign({id: accountResult.id, rank: accountResult.rank, username: accountResult.username, profilePicture: accountResult.profilePicture}, process.env.JWT_SECRET_KEY)});
                 }else{
                     res.send({error: "cannot find account with the same input!"});
                 }

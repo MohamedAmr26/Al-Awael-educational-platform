@@ -680,6 +680,10 @@ video {
   top: -10px;
 }
 
+.top-\[10px\] {
+  top: 10px;
+}
+
 .top-\[20px\] {
   top: 20px;
 }
@@ -778,6 +782,11 @@ video {
 .my-1 {
   margin-top: 0.25rem;
   margin-bottom: 0.25rem;
+}
+
+.my-10 {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .my-16 {
@@ -1093,6 +1102,10 @@ video {
   height: 100vh;
 }
 
+.h-\[120px\] {
+  height: 120px;
+}
+
 .h-\[160px\] {
   height: 160px;
 }
@@ -1254,6 +1267,10 @@ video {
   width: 100vw;
 }
 
+.w-\[120px\] {
+  width: 120px;
+}
+
 .w-\[18rem\] {
   width: 18rem;
 }
@@ -1329,6 +1346,10 @@ video {
 
 .min-w-\[30vw\] {
   min-width: 30vw;
+}
+
+.min-w-\[400px\] {
+  min-width: 400px;
 }
 
 .min-w-\[800px\] {
@@ -2664,6 +2685,11 @@ video {
   background-color: rgb(220 38 38 / var(--tw-bg-opacity));
 }
 
+.bg-slate-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(203 213 225 / var(--tw-bg-opacity));
+}
+
 .bg-slate-400 {
   --tw-bg-opacity: 1;
   background-color: rgb(148 163 184 / var(--tw-bg-opacity));
@@ -2672,6 +2698,10 @@ video {
 .bg-slate-600 {
   --tw-bg-opacity: 1;
   background-color: rgb(71 85 105 / var(--tw-bg-opacity));
+}
+
+.bg-transparent {
+  background-color: transparent;
 }
 
 .bg-white {
@@ -2747,6 +2777,10 @@ video {
           box-decoration-break: clone;
 }
 
+.bg-cover {
+  background-size: cover;
+}
+
 .bg-fixed {
   background-attachment: fixed;
 }
@@ -2774,6 +2808,10 @@ video {
 .bg-clip-text {
   -webkit-background-clip: text;
           background-clip: text;
+}
+
+.bg-center {
+  background-position: center;
 }
 
 .bg-repeat {
@@ -3195,6 +3233,10 @@ video {
 
 .text-\[1\.5rem\] {
   font-size: 1.5rem;
+}
+
+.text-\[1\.75em\] {
+  font-size: 1.75em;
 }
 
 .text-\[1\.7em\] {

@@ -12,8 +12,16 @@
     <link rel="stylesheet" href="css/DefaultFramework.css">
 </head>
 <body>
-    <h1 class="font-family-Cairo text-5xl font-bold text-center my-5">لوحة الأدمن</h1>
-    <div class="flex flex-wrap font-family-Cairo justify-center mt-10 items-center content-around gap-5">
+    <div class="absolute top-[10px] ml-5 user bg-slate-300 shadow-md rounded-xl p-2 min-w-[400px] max-w-fit flex justify-around items-center">
+        <div class="bg-center bg-transparent bg-cover rounded-full w-[120px] h-[120px]" style="background-image: url('{{profilePicture}}');"></div>
+        <div>
+            <h1 class="username text-[1.75em] text-gray-500 font-bold font-family-Cairo">{{username}}</h1>
+            <h1 class="accRank text-[1.25em] text-red-400 font-bold font-family-Cairo">Account Rank: {{rank}}</h1>
+        </div>
+    </div>
+    <div class="mt-24">
+        <h1 class="font-family-Cairo text-5xl font-bold text-center my-10">لوحة الأدمن</h1>
+        <div class="flex flex-wrap font-family-Cairo justify-center items-center content-around gap-5">
         {{#if_eq rank 1}}
             <a rank="2" class="flex StudentSearch hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
                 <i class="fa-solid fa-users-line text-[8em]"></i>
@@ -50,6 +58,7 @@
                 طلبات المحفظة
             </a>
         {{/if_eq}}
+        </div>
     </div>
 </body>
 </html>
