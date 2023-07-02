@@ -1,24 +1,59 @@
 const express = require('express');
 const router = express.Router();
+const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
+function checkTokenRank(req, res, next){
+    if (req.cookies.adminToken){
+        const token = req.cookies.adminToken;
+        try{
+            const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+            let rank = stringifiedToken.rank;
+            req.rank = rank;
+            next();
+        }catch(err){
+            res.send({error: `${err} ,error in stringing the token!`}).status(500);
+            next();
+        }
+    }else{
+        res.redirect('./');
+        next();
+    }
+}
+
 router.get('/', (req, res) => {
-    res.render('AdminLogin.hbs');
+    if (req.cookies.adminToken){
+        res.redirect('./panel');
+    }else{
+        res.render('AdminLogin.hbs');
+    }
 })
-router.get('/panel', (req, res) => {
-    res.render('AdminPanel.hbs');
+router.get('/panel', checkTokenRank, async (req, res) => {
+    res.render('AdminPanel.hbs', {rank: req.rank});
 })
-router.get('/createLecture', (req, res) => {
-    res.render('CreateLecture.hbs');
+router.get('/createLecture', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('CreateLecture.hbs');
+    }else{
+        res.redirect('./panel');
+    }
 })
-router.get('/upload', (req, res) => {
-    res.render('UploadVideos.hbs');
+router.get('/upload', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('UploadVideos.hbs');
+    }else{
+        res.redirect('./panel');
+    }
 })
-router.get('/deleteLecture', (req, res) => {
-    res.render('DeleteLecture.hbs');
+router.get('/deleteLecture', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('DeleteLecture.hbs');
+    }else{
+        res.redirect('./panel');
+    }
 })
 
 router.get('/getAPIInformation', async (req, res) => {
@@ -109,10 +144,14 @@ router.post('/login', async (req, res) => {
     }
 })
 
-router.get('/walletRequests', (req, res) => {
-    WalletRequestsCollection.find({}).toArray().then(response => {
-        res.render('WalletRequests.hbs', {response});
-    }).catch(err => res.send(err));
+router.get('/walletRequests', checkTokenRank, (req, res) => {
+    if (req.rank === 1 || req.rank === 2){
+        WalletRequestsCollection.find({}).toArray().then(response => {
+            res.render('WalletRequests.hbs', {response});
+        }).catch(err => res.send(err));            
+    }else{
+        res.redirect('./panel');
+    }
 })
 
 router.get('/walletRequestsARR', (req, res) => {

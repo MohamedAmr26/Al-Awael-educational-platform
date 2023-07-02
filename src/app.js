@@ -7,6 +7,7 @@ const publicDirectory = path.join(__dirname, '../public');
 const viewsDirectory = path.join(__dirname, '../templates/views');
 const partialsDirectory = path.join(__dirname, '../templates/partials');
 const client = require('./mongoDB');
+const cookieParser = require('cookie-parser');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
 const dashboardRoute = require('./routes/Dashboard/DashboardService');
@@ -18,6 +19,7 @@ const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDay
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
 app.use(express.static(publicDirectory));
+app.use(cookieParser());
 hbs.registerPartials(partialsDirectory);
 
 // Middleware to access req.body because its not allowed
@@ -40,6 +42,13 @@ hbs.registerHelper('getObjectKey', function(obj){
 hbs.registerHelper('count', function(obj){
     return Object.keys(obj).length;
 })
+hbs.registerHelper('if_eq', function (a, b, opts) {
+    if (a === b) {
+        return opts.fn(this);
+    } else {
+        return opts.inverse(this);
+    }
+});
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);

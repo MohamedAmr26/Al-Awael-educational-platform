@@ -14,32 +14,42 @@
 <body>
     <h1 class="font-family-Cairo text-5xl font-bold text-center my-5">لوحة الأدمن</h1>
     <div class="flex flex-wrap font-family-Cairo justify-center mt-10 items-center content-around gap-5">
-        <a rank="2" class="StudentSearch hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 hidden flex-col items-center justify-center gap-5">
-            <i class="fa-solid fa-users-line text-[8em]"></i>
-            بحث عن حساب طالب
-        </a>
-        <a rank="2" href="/admin/walletRequests" class="WalletRequests hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 hidden flex-col items-center justify-center gap-5">
-            <i class="fa-solid fa-wallet text-[8em]"></i>
-            طلبات المحفظة
-        </a>
-        <a rank="1" href="/admin/upload" class="UploadVideos hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 hidden flex-col items-center justify-center gap-5">
-            <i class="fa-solid fa-upload text-[8em]"></i>
-            رفع فيديوهات
-        </a>
-        <a rank="1" href="/admin/createLecture" class="CreateLecture hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 hidden flex-col items-center justify-center gap-5">
-            <i class="fa-solid fa-folder-plus text-[8em]"></i>
-            انشاء حصة
-        </a>
-        <a rank="1" href="/admin/deleteLecture" class="RemoveLecture hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 hidden flex-col items-center justify-center gap-5">
-            <i class="fa-solid fa-trash text-[8em]"></i>
-            الغاء حصة
-        </a>
-        <a rank="1" class="UpdateLecture hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 hidden flex-col items-center justify-center gap-5">
-            <i class="fa-solid fa-pen-to-square text-[8em]"></i>
-            تحديث حصة حالية
-        </a>
+        {{#if_eq rank 1}}
+            <a rank="2" class="flex StudentSearch hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-users-line text-[8em]"></i>
+                بحث عن حساب طالب
+            </a>
+            <a rank="2" href="/admin/walletRequests" class="flex WalletRequests hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-wallet text-[8em]"></i>
+                طلبات المحفظة
+            </a>
+            <a rank="1" href="/admin/upload" class="flex UploadVideos hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-upload text-[8em]"></i>
+                رفع فيديوهات
+            </a>
+            <a rank="1" href="/admin/createLecture" class="flex CreateLecture hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-folder-plus text-[8em]"></i>
+                انشاء حصة
+            </a>
+            <a rank="1" href="/admin/deleteLecture" class="flex RemoveLecture hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-trash text-[8em]"></i>
+                الغاء حصة
+            </a>
+            <a rank="1" class="flex UpdateLecture hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-pen-to-square text-[8em]"></i>
+                تحديث حصة حالية
+            </a>
+        {{/if_eq}}
+        {{#if_eq rank 2}}
+            <a rank="2" class="flex StudentSearch hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-users-line text-[8em]"></i>
+                بحث عن حساب طالب
+            </a>
+            <a rank="2" href="/admin/walletRequests" class="flex WalletRequests hover:bg-slate-400 hover:scale-110 transition-all cursor-pointer text-xl font-bold w-[250px] min-h-[250px] shadow-md rounded-lg p-4 flex-col items-center justify-center gap-5">
+                <i class="fa-solid fa-wallet text-[8em]"></i>
+                طلبات المحفظة
+            </a>
+        {{/if_eq}}
     </div>
-    <script src="js/routes/Admin/adminRedirecting.js"></script>
-    <script src="js/routes/Admin/showOnRank.js"></script>
 </body>
 </html>
