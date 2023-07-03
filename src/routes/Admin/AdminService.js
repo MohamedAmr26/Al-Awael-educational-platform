@@ -12,7 +12,7 @@ function checkTokenRank(req, res, next){
         const token = req.cookies.adminToken;
         try{
             const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-
+            
             req.rank = stringifiedToken.rank;
             req.profilePicture = stringifiedToken.profilePicture;
             req.username = stringifiedToken.username;
@@ -102,7 +102,7 @@ router.get('/subjectsFromGrade', async (req, res) => {
     res.send(gradeSubjects);
 })
 
-router.get('/getDataFromToken', async (req, res) => {
+/*router.get('/getDataFromToken', async (req, res) => {
     const token = req.query.token;
 
     try{
@@ -111,7 +111,7 @@ router.get('/getDataFromToken', async (req, res) => {
     }catch(err){
         res.send({error: `${err} ,error in stringing the token!`}).status(500);
     }
-})
+})*/
 
 /*router.get('/generateCrypt/:pass', async (req, res) => {
     bcrypt.genSalt(10, (err, salt) => {

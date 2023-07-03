@@ -2,7 +2,23 @@ var AccessKey = '';
 var libraryID = '';
 var collectionId = '';
 
-fetch(`${location.origin}/admin/getAPIInformation?token=${localStorage.getItem('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+        }
+    }
+    return "";
+}  
+
+fetch(`${location.origin}/admin/getAPIInformation?token=${getCookie('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
     if (result.success){
         AccessKey = result.BunnyAPIData.ACCESS_KEY;
         libraryID = result.BunnyAPIData.LIBRARY_ID;
@@ -84,6 +100,14 @@ var upload = new tus.Upload(video, {
         console.log('uploaded!');
         ID.textContent = "Video Id: "+json.guid;
         VideoTitle.textContent = "Video Title: "+titleInput.value;
+        // Iterate over localStorage keys
+        for (var key in localStorage) {
+            // Check if the key starts with "tus"
+            if (key.startsWith("tus")) {
+            // Remove the item from localStorage
+                localStorage.removeItem(key);
+            }
+        }        
     }
 })
 

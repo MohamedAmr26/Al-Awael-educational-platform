@@ -6,6 +6,21 @@ const LecturePrice = lecturePrice;
 const EstimatedTime = estimatedTimeInput;
 const form = document.querySelector('form');
 //ContentHolder, QuestionsHolder
+function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+        }
+    }
+    return "";
+}  
 
 form.addEventListener('keypress', function(e) {
     if (e.keyCode === 13) {
@@ -58,7 +73,7 @@ form.onsubmit = async function(e){
         const data = {
             NewLecture,
             Subject: Subject.value,
-            token: localStorage.getItem('adminToken')
+            token: getCookie('adminToken')
         }
         
         // Send the Lecture to the database
@@ -93,7 +108,7 @@ var storageZoneName = '';
 var ReadOnlyAccessKey = "";
 var folderName = "QuestionsImages";
 
-fetch(`${location.origin}/admin/getAPIInformation?token=${localStorage.getItem('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+fetch(`${location.origin}/admin/getAPIInformation?token=${getCookie('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
     if (result.success){
         AccessKey = result.BunnyAPIData.STORAGE_PASSWORD;
         libraryID = result.BunnyAPIData.LIBRARY_ID;
