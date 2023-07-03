@@ -2,7 +2,7 @@ var AccessKey = '';
 var libraryID = '';
 var collectionId = '';
 
-fetch(`${location.origin}/admin/getAPIInformation?token=${getCheckCookie('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+fetch(`${location.origin}/admin/getAPIInformation?token=${localStorage.getItem('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
     if (result.success){
         AccessKey = result.BunnyAPIData.ACCESS_KEY;
         libraryID = result.BunnyAPIData.LIBRARY_ID;

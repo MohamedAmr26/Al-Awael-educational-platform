@@ -5,7 +5,7 @@ const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDay
 const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const panel = './admin/panel'
+const panel = '/admin/panel'
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){

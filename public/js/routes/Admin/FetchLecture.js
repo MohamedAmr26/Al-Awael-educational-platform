@@ -58,7 +58,7 @@ form.onsubmit = async function(e){
         const data = {
             NewLecture,
             Subject: Subject.value,
-            token: getCheckCookie('adminToken')
+            token: localStorage.getItem('adminToken')
         }
         
         // Send the Lecture to the database
@@ -93,7 +93,7 @@ var storageZoneName = '';
 var ReadOnlyAccessKey = "";
 var folderName = "QuestionsImages";
 
-fetch(`${location.origin}/admin/getAPIInformation?token=${getCheckCookie('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+fetch(`${location.origin}/admin/getAPIInformation?token=${localStorage.getItem('adminToken')}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
     if (result.success){
         AccessKey = result.BunnyAPIData.STORAGE_PASSWORD;
         libraryID = result.BunnyAPIData.LIBRARY_ID;
