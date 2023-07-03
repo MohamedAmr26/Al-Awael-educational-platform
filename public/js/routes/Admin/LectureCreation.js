@@ -105,8 +105,6 @@ const DeleteQuestion = document.querySelector('.DeleteQuestion');
 const AddQuestion = document.querySelector('.AddQuestion');
 const CloneQuestion = document.querySelector('.CloneQuestion');
 const QuestionsHolder = document.querySelector('.QuestionsHolder');
-const QuestionImage = document.querySelector('.QuestionImage');
-const DeleteImage = document.querySelector('.DeleteImage');
 var questionsTitles = {
 
 }
@@ -117,6 +115,9 @@ DeleteQuestion.addEventListener('click', () => {
         QuestionsHolder.removeChild(QuestionsHolder.lastElementChild);
     }
 })
+function DeleteImage(button){
+    button.parentElement.querySelector('.QuestionImage').setAttribute('src', '');
+}
 
 function AddQuestionu(cloned, append){
     cloned.childNodes.item(1).setAttribute('src', '');
@@ -238,6 +239,7 @@ function turnExcelDataIntoQuestion(excelData){
         if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){i-=1}
         console.log(i)
         const clonedQues = ContentQuestion.cloneNode(true);
+        clonedQues.querySelector('.QuestionImage').setAttribute('src', '');
         clonedQues.querySelector('#Question').value = row[0];
         let index = 0;
         for (let answer of clonedQues.querySelector('.Answers').children){
