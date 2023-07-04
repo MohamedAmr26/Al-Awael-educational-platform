@@ -287,6 +287,21 @@ function previousQuestion(button){
         SetQuestion(getQuestionFromIndex(Number(Answers.getAttribute('Qindex'))-1), ResponseGlobal, Number(Answers.getAttribute('Qindex'))-1);
     }
 }
+function getCookie(cname) {
+    let name = cname + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let ca = decodedCookie.split(';');
+    for(let i = 0; i <ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+        }
+    }
+    return "";
+}  
 
 let submitDebounce = false;
 function Submit(){
@@ -298,7 +313,7 @@ function Submit(){
         if (answersNumber === answersAnswered){
             // Send request to the server to finish the lecture
             const data = {
-                token: localStorage.getItem('token'),
+                token: getCookie('token'),
                 LectureName,
                 HomeworkScore: String(answersNumber) + '/' + String(GetCorrectAnswers())
             }

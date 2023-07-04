@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 const datefns = require('date-fns');
 const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
+require('dotenv').config();
 
 function TranslateGrade(Grade){
     switch(Grade){

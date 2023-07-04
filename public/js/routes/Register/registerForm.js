@@ -1,6 +1,15 @@
 window.onload = function(){
     if (getCookie('token') != ""){return location.href = "/";} // Redirect
     
+    function addNewCookie(expiresAfter, cookieName, cookieValue){
+        // Set the expiration time for the cookie
+        var expirationDate = new Date();
+        expirationDate.setDate(expirationDate.getDate() + expiresAfter);
+
+        // Create the cookie
+        document.cookie = `${cookieName}=${cookieValue}; expires=` + expirationDate.toUTCString() + "; path=/"
+    }
+
     const form = document.querySelector('form');
 
     const Username = document.querySelector('#Username');
@@ -51,13 +60,21 @@ window.onload = function(){
         }
     }
     function getCookie(cname) {
-        if (localStorage.getItem(cname)){
-            return localStorage.getItem(cname);
-        }else{
-            return "";
-        }        
-    }
-    function CreateErrorMessage(input, message){
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for(let i = 0; i <ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }  
+        function CreateErrorMessage(input, message){
         if (document.getElementById(`${input.id}message`)){return}
         const label = document.createElement('label');
         input.parentElement.appendChild(label);
@@ -180,7 +197,7 @@ SubmitButton.addEventListener('click', () =>{
                 fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
                     // Save the token to the cookies
                     console.log('yes token' + response.token);
-                    localStorage.setItem('token', response.token);
+                    addNewCookie(30, 'token', response.token)
                     location.href = "/";
                 }).catch(err => {
                     location.href = "/login";

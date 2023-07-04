@@ -4,6 +4,7 @@ const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = re
 const bcrypt = require('bcryptjs');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const jwt = require('jsonwebtoken');
+require('dotenv').config();
 
 router.get('', (req, res) =>{
     res.render('Login.hbs');

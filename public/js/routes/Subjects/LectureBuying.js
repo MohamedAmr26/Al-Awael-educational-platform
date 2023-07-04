@@ -29,7 +29,7 @@ async function BuyLecture(){
     // Validate that the balance equals or bigger than the lecture price
     if (Number(WalletBalance) >= Number(LecturePrice)){
         // Validate that the user don't have any current lecture
-        await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}&token=${localStorage.getItem('token')}`, {method:"GET"}).then(response => response.json()).then(response =>{
+        await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}&token=${getCookie('token')}`, {method:"GET"}).then(response => response.json()).then(response =>{
             if (response.success){
                 SuccessCurrent = true;
             }else if (response.fail){

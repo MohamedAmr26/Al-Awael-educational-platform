@@ -6,6 +6,7 @@ const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, Wal
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
+require('dotenv').config();
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){
@@ -243,6 +244,31 @@ router.delete('/deleteLecture', async (req, res) =>{
         }
     }catch{
         res.send({cannotFindCollection: true});
+    }
+})
+
+///////////////////////////////////////////
+const accountSid = process.env.TWILIO_ACCOUNT_SID;
+const authToken = process.env.TWILIO_AUTH_TOKEN;
+const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER;
+const twilioClient = require('twilio')(accountSid, authToken);
+
+router.get('/sms', (req, res) =>{
+    res.render('sms.hbs');
+})
+router.post('/sms', async (req, res) =>{
+    try{
+        const formattedPhoneNumber = await twilioClient.lookups.v2.phoneNumbers(req.body.phoneInput).fetch();
+        twilioClient.messages
+        .create({
+            body: 'wow new message',
+            from: twilioPhoneNumber,
+            to: formattedPhoneNumber.phoneNumber
+        })
+        .then(message => console.log(message.sid))
+        .done();
+    }catch{
+        res.status(500);
     }
 })
 

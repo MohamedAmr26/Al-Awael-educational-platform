@@ -147,5 +147,11 @@
 
       {{>footer}}
       <script src="js/Loading.js"></script>
+      <!-- temp-->
+      <script> 
+        if (localStorage.getItem('token')){
+          localStorage.removeItem('token');
+        }
+      </script>
 </body>
 </html>

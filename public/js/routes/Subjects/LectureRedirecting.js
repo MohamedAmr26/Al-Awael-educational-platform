@@ -48,6 +48,7 @@ function finishLecture(){
    fetch(`${location.origin}/mySubjects/lecture/toHomework?LectureName=${data.LectureName}&phoneNumber=${data.phoneNumber}`, {method:"GET"}).then(response => response.json()).then(result =>{
         if (result.success){
             location.href = location.href + "&HomeworkTRUE";
+            location.reload();
         }else{
             console.log('error');
         }
