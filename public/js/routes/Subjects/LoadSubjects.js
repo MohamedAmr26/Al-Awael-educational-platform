@@ -83,7 +83,7 @@ function CreateCards(subjects){
 
         Card.addEventListener('click', () => {
             const subjectID = Object.keys(subjects)[i];
-            location.href = `/mySubjects/${subjectID}&${getCookie('token')}`;
+            location.href = `/mySubjects/${subjectID}`;
         })
     }
     StopLoading();

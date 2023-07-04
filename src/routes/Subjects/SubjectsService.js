@@ -3,6 +3,8 @@ const router = express.Router();
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const datefns = require('date-fns');
+const cookieParser = require('cookie-parser');
+
 const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
@@ -59,15 +61,15 @@ router.get('/getButtonSort', async (req, res) => {
 
     res.send({ButtonSort});
 })
-router.get('/:subjectID&:token', async (req, res) => {
+router.get('/:subjectID', async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
-    const token = req.params.token;
+    const token = req.cookies.token;
     const subjectID = req.params.subjectID;
-
     try{
-        const stringifiedToken = await jwt.verify(token, process.env.JWT_SECRET_KEY);
+        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
         try{
             const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: stringifiedToken.phoneNumber}});
+            
             if (UserData){
                 const LanguageSection = UserData.LanguageSection;
                 const StudyingSection = UserData.StudyingSection;
@@ -81,7 +83,7 @@ router.get('/:subjectID&:token', async (req, res) => {
 
                         const Lectures = await SubjectCollection.find({}).toArray();
                         const WalletBalance = UserData.WalletBalance;
-
+                        
                         res.render('SubjectPage.hbs', {
                                 SubjectName: Object.values(RequiredSubjects.Subjects)[i],
                                 TeacherName: TeacherObject[0].Name,
@@ -106,6 +108,7 @@ router.get('/:subjectID&:token', async (req, res) => {
         // token is invalid
         res.sendFile(path.join(publicDirectory, '404Page.html'));
     }
+
 })
 
 router.post('/', (req, res) =>{
