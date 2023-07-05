@@ -1,5 +1,15 @@
 new Promise((resolve, reject) =>{
     if (GotToken == false) {
+        const LoginButtonPC = document.querySelector('#LoginButtonPC');
+        const UserButtonPC = document.querySelector('#UserButtonPC');
+        const LoginButtonMobile = document.querySelector('#LoginButtonMobile');
+        const UserButtonMobile = document.querySelector('#UserButtonMobile');
+    
+        LoginButtonPC.style.display = "block";
+        LoginButtonMobile.style.display = "block";
+        UserButtonPC.style.display = "none";
+        UserButtonMobile.style.display = "none";
+
         reject("There's no token, will not automatic login");
     };
     setInterval(() => {
