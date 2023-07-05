@@ -1,9 +1,22 @@
 const express = require('express');
 const router = express.Router();
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcryptjs'); 
+const cookieParser = require('cookie-parser');
+require('dotenv').config();
+const jwt = require('jsonwebtoken');
 
-router.get('', (req, res) =>{
+function checkToken(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        res.redirect('/');
+        next();
+    }catch(err){
+        next();
+    }
+}
+
+router.get('/', checkToken, (req, res) =>{
     res.render('Register.hbs');
 })
 router.post('/createUser', (req, res) =>{

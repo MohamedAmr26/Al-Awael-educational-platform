@@ -1,6 +1,4 @@
 window.onload = function(){
-    if (getCookie('token') != ""){return location.href = "/";} // Redirect
-
     const form = document.querySelector('#form');
 
     const phoneNumber= document.querySelector('#phoneNumber'); 

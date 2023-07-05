@@ -10,7 +10,6 @@ new Promise((resolve, reject) =>{
 }).then(UserData => {
     console.log('Welcome ' + UserData.Username + "!");
     ChangeHeaderButton(UserData);
-    CheckIfAccountWithoutTokenCollection('token');
     StopLoading();
 }).catch(err => StopLoading())
 
@@ -30,25 +29,6 @@ function StopLoading(){
 }
 
 var db = false;
-function CheckIfAccountWithoutTokenCollection(tokenName){
-    if (getCookie(tokenName) == "") {return};
-    if (db == false){
-        db = true;
-        setTimeout(() => {
-            const token = getCookie(tokenName);
-            fetch(`${location.origin}/login/checkToken`, {method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({token})}).then(response => response.json()).then(response =>{
-                if (response.error){
-                    removeTokenFromDatabase(token);
-                    location.href = '/';
-                }
-                db = false;
-            }).catch(err => {
-                console.log(err);
-                db = false;
-            })
-        }, 500);    
-    }
-}
 
 function ChangeHeaderButton(UserData){
     if (document.querySelector('#LoginButtonPC')){

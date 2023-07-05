@@ -1,11 +1,22 @@
 const express = require('express');
 const router = express.Router();
-const path = require('path');
 const jwt = require('jsonwebtoken');
 const datefns = require('date-fns');
+const path = require('path');
 const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
+const cookieParser = require('cookie-parser');
+
+function checkToken(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        req.decoded = stringifiedToken;
+        next();
+    }catch{
+        res.redirect('/mySubjects');
+    }
+}
 
 async function getUserDataFromToken(token){
     try{
@@ -53,14 +64,32 @@ router.get('/redirector', async (req, res) => {
     }
 })
 
-router.get('/', async (req, res) => {
-    const subjectID = Object.keys(req.query)[0];
-    const LectureName = Object.keys(req.query)[1];
-    const SubjectCollection = Subjects_Database.collection(subjectID);
+async function checkLecture(req, res, next){
+    try{
+        const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: req.params.LectureName}, phoneNumber: {$eq: req.decoded.phoneNumber}, HomeworkFinished: {$eq: false}});
+        if (billingLec === null){
+            req.result = "noLecture";
+        }else{
+            if (billingLec.LectureRemainingTime === process.env.REMAINING_TIME_FINISHED){
+                req.result = "homeworkMode";
+            }else{
+                req.result = "watchingMode";
+            }
+        }
+        next();
+    }catch(err){
+        res.sendFile(path.join(publicDirectory, '404Page.html'));
+        next();
+    }
+}
 
-    if (Object.keys(req.query)[2] && Object.keys(req.query)[2] === "HomeworkTRUE"){
+router.get('/:subjectID/:LectureName', checkToken, checkLecture, async (req, res) => {
+    const subjectID = req.params.subjectID;
+    const LectureName = req.params.LectureName;
+    const SubjectCollection = Subjects_Database.collection(subjectID);
+    if (req.result === "homeworkMode"){
         res.render('HomeworkPage.hbs', {LectureName})
-    }else{
+    }else if(req.result === "watchingMode"){
         // Get lecture content from the database
         const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
         if (LectureDocument){
@@ -71,6 +100,8 @@ router.get('/', async (req, res) => {
         }else{
             res.status(500).send({err: 'cannot find the lecture!'});
         }
+    }else{
+        res.redirect('/');
     }
 })
 
@@ -164,17 +195,14 @@ router.get('/loadHomework', async (req, res) => {
     }
 })
 
-router.put('/loadHomework', async (req, res) => {
+router.put('/loadHomework', checkToken, async (req, res) => {
     const homeworkScore = req.body.HomeworkScore;
     const lectureName = req.body.LectureName;
-    const token = req.body.token;
+    const phoneNumber = req.decoded.phoneNumber;
 
-    const stringifiedToken = await getUserDataFromToken(token);
-    if (stringifiedToken.error) {return res.status(401).send(' ,refresh and try again!');}
-    const phoneNumber = String(stringifiedToken.phoneNumber);
     try{
         const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: lectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$eq: process.env.REMAINING_TIME_FINISHED}, HomeworkFinished: {$eq: false}});
-        
+
         if (billingLec){
             BoughtLecturesCollection.updateOne(billingLec, {$set:{HomeworkFinished: true, HomeworkScore: homeworkScore}});
             res.send({success: true});
@@ -210,7 +238,7 @@ router.get('/toHomework', async (req, res) => {
 
     const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
     if (billingLec){
-        BoughtLecturesCollection.updateOne(billingLec, {$set:{LectureRemainingTime: "00:00:01"}});
+        BoughtLecturesCollection.updateOne(billingLec, {$set:{LectureRemainingTime: process.env.REMAINING_TIME_FINISHED}});
         res.send({success: true});
     }else{
         res.send({error: true});

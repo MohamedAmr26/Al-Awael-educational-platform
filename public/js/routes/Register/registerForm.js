@@ -1,6 +1,4 @@
-window.onload = function(){
-    if (getCookie('token') != ""){return location.href = "/";} // Redirect
-    
+window.onload = function(){    
     function addNewCookie(expiresAfter, cookieName, cookieValue){
         // Set the expiration time for the cookie
         var expirationDate = new Date();

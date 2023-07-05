@@ -4,6 +4,8 @@ const Hours = dateString.split(':')[0];
 const Minutes = dateString.split(':')[1];
 const Seconds = dateString.split(':')[2];
 const modalParagraph = document.querySelector('.para');
+const LectureName = decodeURIComponent(location.href.split('/')[6])
+let phoneNumber;
 
 new Promise((resolve, reject) =>{
     if (GotToken == false) {reject("There's no token, cannot load account data!")};
@@ -13,6 +15,7 @@ new Promise((resolve, reject) =>{
         }
     }, 100);
 }).then(UserData => {
+    phoneNumber = UserData.phoneNumber;
     fetch(`${location.origin}/mySubjects/lecture/loadRemainingTime?${UserData.phoneNumber}&${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
         if (response.RemainingTime){
             Countdown.textContent = response.RemainingTime;
@@ -54,7 +57,7 @@ function getCountdown(){
     if (hours === "00" && minutes === "00" && seconds === "01"){
         SaveRemainingTime(Countdown.textContent);
         setTimeout(() => {
-            location.href = location.href+ '&HomeworkTRUE';
+            location.reload();
         }, 2000);
         console.log('time finished');
     }else{
@@ -77,7 +80,7 @@ function pad(n) {
 	return (n < 10 ? '0' : '') + n;
 }
 
-// Save remaining time when user leaves the page
+// Save remaining time every 5 seconds
 function SaveRemainingTime(val){
     new Promise((resolve, reject) =>{
         if (!GotToken) {reject("There's no token, cannot load account data!")};
@@ -99,3 +102,19 @@ function SaveRemainingTime(val){
 setInterval(function () {
     SaveRemainingTime(Countdown.textContent);
 }, 5000);
+
+function finishLecture(){
+    const data = {
+        LectureName,
+        phoneNumber
+    }
+    fetch(`${location.origin}/mySubjects/lecture/toHomework?LectureName=${data.LectureName}&phoneNumber=${data.phoneNumber}`, {method:"GET"}).then(response => response.json()).then(result =>{
+        if (result.success){
+            const url = location.href.replace('/Watch', '/Homework');
+            location.href = url;
+            console.log('success')
+        }else{
+            console.log('error');
+        }
+    });
+} 

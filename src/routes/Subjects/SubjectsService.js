@@ -4,7 +4,6 @@ const path = require('path');
 const jwt = require('jsonwebtoken');
 const datefns = require('date-fns');
 const cookieParser = require('cookie-parser');
-
 const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
@@ -32,25 +31,32 @@ function TranslateGrade(Grade){
     }
 }
 
-router.get('/', (req, res) =>{
+function checkToken(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        req.decoded = stringifiedToken;
+        next();
+    }catch{
+        res.redirect('/');
+    }
+}
+
+router.get('/', checkToken, (req, res) =>{
     res.render('MySubjects.hbs');
 })
-router.get('/videoTest', (req, res) => {
-    res.sendFile(path.join(publicDirectory, 'test.html'));
-})
-
-router.get('/getButtonSort', async (req, res) => {
+router.get('/getButtonSort', checkToken, async (req, res) => {
     var ButtonSort = [];
     const SubjectCollection = Subjects_Database.collection(req.query.subjectID);
     const Lectures = await SubjectCollection.find({}).toArray();
-    const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.query.phoneNumber}});
+    const phoneNumber = req.decoded.phoneNumber;
 
     for (let x = 0; x < Lectures.length; x++){
-        const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: UserData.phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
+        const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
+
         if (boughtOrNot){
             ButtonSort.push("Bought");
         }else{
-            const HomeworkCheck = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: UserData.phoneNumber}, LectureRemainingTime: {$eq: process.env.REMAINING_TIME_FINISHED}, HomeworkFinished: {$eq: false}});
+            const HomeworkCheck = await BoughtLecturesCollection.findOne({LectureName: {$eq: Lectures[x].LectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$eq: process.env.REMAINING_TIME_FINISHED}, HomeworkFinished: {$eq: false}});
             if (HomeworkCheck){
                 ButtonSort.push("Homework");
             }else{
@@ -61,7 +67,7 @@ router.get('/getButtonSort', async (req, res) => {
 
     res.send({ButtonSort});
 })
-router.get('/:subjectID', async (req, res) => {
+router.get('/:subjectID', checkToken, async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
     const token = req.cookies.token;
     const subjectID = req.params.subjectID;
@@ -120,7 +126,7 @@ router.post('/', (req, res) =>{
 
     GradesCollection.findOne({Grade: {$eq: GradeVal}, LanguageSection: {$eq: LanguageSection}, StudyingSection: {$eq: StudyingSection}}).then(response => {
         res.send(response);
-    }).catch(err => console.log(err));
+    }).catch(err => res.send(err).status(500));
 })
 
 module.exports = router;

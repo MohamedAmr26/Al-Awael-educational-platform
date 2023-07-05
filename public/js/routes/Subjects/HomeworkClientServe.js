@@ -1,24 +1,19 @@
 let AnswersSort = {};
-
+const subjectID = location.href.split('/')[5];
+const LectureName = decodeURIComponent(location.href.split('/')[6]);
 // fetch call to the server to get homework data response
 fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&subjectID=${subjectID}&LectureName=${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
     if (response){
-        if (ProcessDone == false){
-            const inter = setInterval(() => {
-                if (ProcessDone == true){
-                    LoadOnPage(response);
-                    clearInterval(inter);
-                }
-            }, 200);
-            Object.keys(response.Homework).forEach((current, index) => {
-                return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
-            });
-        }
+        LoadOnPage(response);
+        Object.keys(response.Homework).forEach((current, index) => {
+            return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
+        });
     }
 }).catch(err => {
     alert(err + ", refresh the page and try again!");
 });
 
+let Checked = false;
 const QuestionsHolder = document.querySelector('.QuestionsHolder');
 const Question = document.querySelector('.Question');
 const QuestionTitle = document.querySelector('.QuestionTitle');
@@ -26,7 +21,7 @@ const QuestionImage = document.querySelector('#QuestionImage');
 const Answers = document.querySelector('.Answers');
 const Answer = document.querySelector('.Answer');
 
-var ResponseGlobal = {};
+let ResponseGlobal = {};
 let AnswersCorrection = {
 };
 let UnmarkedAnswers = {
@@ -46,9 +41,8 @@ function LoadObjectsFromLocalStorage(){
 }
 LoadObjectsFromLocalStorage();
 function GetCorrectAnswers(){
-    var counting = 0;
+    let counting = 0;
     Object.values(AnswersCorrection).forEach((current) => {
-        console.log(current.Correct, current)
         if (current.Correct === true){
             counting++;
         }
@@ -119,6 +113,8 @@ function SetQuestion(Question, response, index){
             if (current === Answers.getAttribute('Qindex')){
                 if (newAnswer.childNodes.item(3).textContent === Object.keys(UnmarkedAnswers)[index]){
                     newAnswer.childNodes.item(1).checked = true;
+                    newAnswer.classList.add('selected');
+                    Checked = true;
                 }
             }
         });
@@ -207,11 +203,10 @@ function AddListeners(response){
     })
 }
 
-var Debounce = false;
-var Checked = false;
+let Debounce = false;
 function MarkQuestion(){
     const cIndex = Answers.getAttribute('cIndex');
-    var Marked = false;
+    let Marked = false;
     // Required: check that the question is not already marked before from the AnswersCorrection obj
     Object.values(AnswersCorrection).forEach((current) => {if (current.Qindex === Answers.getAttribute('Qindex')){Marked = true; console.log('already marked')}});
     if (Marked == false){
@@ -260,7 +255,7 @@ function checkAnswer(button){
     }
 }
 function getQuestionFromIndex(val){
-    var result;
+    let result;
     QuestionsHolder.childNodes.forEach((current) => {
         if (current.classList && Number(current.textContent) === val+1){
             result = current;
@@ -269,7 +264,7 @@ function getQuestionFromIndex(val){
     return result;
 }
 function CheckThatQuestionExists(index){
-    var result = false;
+    let result = false;
     QuestionsHolder.childNodes.forEach((curr) => {
         if (index === Number(curr.textContent)-1){
             result = true;
@@ -313,12 +308,11 @@ function Submit(){
         if (answersNumber === answersAnswered){
             // Send request to the server to finish the lecture
             const data = {
-                token: getCookie('token'),
                 LectureName,
                 HomeworkScore: String(answersNumber) + '/' + String(GetCorrectAnswers())
             }
-            fetch(`${location.
-                origin}/mySubjects/lecture/loadHomework`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+            
+            fetch(`${location.origin}/mySubjects/lecture/loadHomework`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
                 if (response){
                     // Empty AnswersCorrection and UnmarkedAnswers objects
                     AnswersCorrection = {};
@@ -344,7 +338,6 @@ function Submit(){
                 document.querySelector('#ErrorMessage').classList.add("hidden");
             }, 4000);
         }
-
         setTimeout(() => {
             submitDebounce = false;
         }, 5000);

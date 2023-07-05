@@ -1,17 +1,30 @@
 const express = require('express');
 const router = express.Router();
 const {client, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
+const jwt = require('jsonwebtoken');
+const cookieParser = require('cookie-parser');
+require('dotenv').config();
 
-router.get('/', (req, res) =>{
+function checkToken(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        req.decoded = stringifiedToken;
+        next();
+    }catch{
+        res.redirect('/');
+    }
+}
+
+router.get('/', checkToken, (req, res) =>{
     res.redirect('/dashboard/accountData');
 })
-router.get('/accountData', (req, res) => {
+router.get('/accountData', checkToken, (req, res) => {
     res.render('dashboard.hbs', {accountData: true});
 })
-router.get('/latestActivity', (req, res) => {
+router.get('/latestActivity', checkToken, (req, res) => {
     res.render('dashboard.hbs', {latestActivity: true});
 })
-router.get('/wallet', (req, res) => {
+router.get('/wallet', checkToken, (req, res) => {
     res.render('dashboard.hbs', {wallet: true});
 })
 

@@ -67,7 +67,7 @@ async function BuyLecture(){
                 }).then(response => {
                     if (response.data && response.data.success){
                         console.log('successful transaction!');
-                        location.href = `${location.origin}/mySubjects/lecture?${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}&${LectureNameInput}`;
+                        location.href = `${location.origin}/mySubjects/lecture/${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}/${LectureNameInput}`;
                     }
                 }).catch(err => {
                     modal.classList.add('hidden');
@@ -92,7 +92,7 @@ async function BuyLecture(){
             }
         }, 100);
     }).then(UserData => {
-        fetch(`${location.origin}/mySubjects/getButtonSort?phoneNumber=${UserData.phoneNumber}&subjectID=${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}`, {method:"GET"}).then(response => response.json()).then(response =>{
+        fetch(`${location.origin}/mySubjects/getButtonSort?subjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
             if (response.ButtonSort){
                 const BoughtButtons = document.getElementsByClassName('BoughtButton');
                 const HMButtons = document.getElementsByClassName('HomeworkButton');

@@ -5,11 +5,22 @@ const bcrypt = require('bcryptjs');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
+const cookieParser = require('cookie-parser');
 
-router.get('', (req, res) =>{
+function checkToken(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        res.redirect('/');
+        next();
+    }catch{
+        next();
+    }
+}
+
+router.get('/', checkToken, (req, res) =>{
     res.render('Login.hbs');
 })
-router.get('/getUser', (req, res) =>{
+router.get('/getUser', checkToken, (req, res) =>{
     const phoneNumberInput = req.query.phoneNumber;
     const PasswordInput = req.query.Password;
 
