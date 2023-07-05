@@ -1,5 +1,4 @@
 window.onload = function(){   
-    const gRecaptcha = document.querySelector('.g-recaptcha');
     function addNewCookie(expiresAfter, cookieName, cookieValue){
         // Set the expiration time for the cookie
         var expirationDate = new Date();
@@ -185,6 +184,9 @@ window.onload = function(){
     var Debounce = false;
 
 SubmitButton.addEventListener('click', () =>{
+    if (location.origin !== "http://localhost:3000/"){
+        if (grecaptcha.getResponse().length !== 0) {}else{return}
+    }
     if (Object.values(data).length > 0 && Debounce == false){
         Debounce = true;
         console.log('sf')
