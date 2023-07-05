@@ -180,6 +180,7 @@ window.onload = function(){
 
         document.querySelector('#modal').style.display = 'block';
     }
+    }
 
     var Debounce = false;
 
@@ -187,12 +188,11 @@ SubmitButton.addEventListener('click', () =>{
     if (location.origin !== "http://localhost:3000/"){
         if (grecaptcha.getResponse().length !== 0) {}else{return}
     }
+
+    
+
     if (Object.values(data).length > 0 && Debounce == false){
         Debounce = true;
-        console.log('sf')
-        setTimeout(() => {
-            Debounce = false;
-        }, 2000);
         // Send it to the server
         fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
             if (result.message){
@@ -206,15 +206,15 @@ SubmitButton.addEventListener('click', () =>{
                     location.href = "/login";
                     console.log(err);
                 })
-                }else{
-                    document.querySelector('#modal').style.display = 'none';
-                    ErrorMessage1.style.display = "block";
-                    ErrorMessage1.textContent = 'رقم الهاتف المكتوب مسجل من قبل!'
-                    setTimeout(() =>{
-                        ErrorMessage1.style.display = "none";
-                    }, 4000)
-                }
-            }).catch(error =>{ console.log(error)})
+            }else{
+                document.querySelector('#modal').style.display = 'none';
+                ErrorMessage1.style.display = "block";
+                ErrorMessage1.textContent = 'رقم الهاتف المكتوب مسجل من قبل!'
+                setTimeout(() =>{
+                    ErrorMessage1.style.display = "none";
+                }, 4000)
+            }
+        }).catch(error =>{ console.log(error)})
         }else if(Object.values(data).length <= 0){
             document.querySelector('#modal').style.display = 'none';
             ErrorMessage1.style.display = "block";
@@ -223,5 +223,8 @@ SubmitButton.addEventListener('click', () =>{
                 ErrorMessage1.style.display = "none";
             }, 4000)
         }
-    })
-}
+
+    setTimeout(() => {
+        Debounce = false;
+    }, 2000);
+})
