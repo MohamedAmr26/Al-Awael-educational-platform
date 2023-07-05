@@ -6,7 +6,7 @@ const path = require('path');
 const publicDirectory = path.join(__dirname, '../public');
 const viewsDirectory = path.join(__dirname, '../templates/views');
 const partialsDirectory = path.join(__dirname, '../templates/partials');
-const client = require('./mongoDB');
+const {TeachersCollection} = require('./mongoDB');
 const cookieParser = require('cookie-parser');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
@@ -29,8 +29,9 @@ app.use(express.json());
 // Access .env
 require('dotenv').config();
 
-app.get('', (req, res) =>{
-    res.render('HomePage.hbs');
+app.get('', async(req, res) =>{
+    let Teachers = await TeachersCollection.find().toArray();
+    res.render('HomePage.hbs', {Teachers});
 })
 
 hbs.registerHelper('formatDate', function(date) {

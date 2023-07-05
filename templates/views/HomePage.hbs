@@ -91,38 +91,20 @@
           <h1 class="font-bold text-white font-family-Cairo my-4 xl:my-8 lg:my-8 text-3xl xl:text-5xl lg:text-5xl">فريقنا</h1>
           <h1 class="SectionTitle font-normal text-white font-family-Cairo text-lg xl:text-3xl lg:text-3xl text-center">مع نخبة من كبار المعلمين والمشرفين علي المنصة</h1>
 
-          <div class="CardsHolder flex flex-row-reverse gap-x-10 mt-8 flex-wrap justify-center">
-            <div class="card w-[300px] bg-white my-8 pb-8 shadow-2xl">
-              <div class="relative CardImageHolder bg-cyan-500 w-full h-[210px] rounded-b-full" style="background-image: url(Assets/Teachers/Ahmed.jpg);"></div>
-              <h3 class="font-semibold text-center pt-4 text-2xl">أ/ أحمد أسامة</h3>
-              <p class="pb-8 pt-1 text-center font-light text-gray-950 text-xl">
-                مُعلم الجغرافيا والتاريخ
-              </p>
-              <a href="#" class="relative left-[25%] rounded-full px-6 py-1 text-lg font-bold text-black border-[3px] border-black bg-white RoundedBlackButtonHover">أعرف المزيد</a>
-            </div>
-            <div class="card w-[300px] bg-white my-8 pb-8 shadow-2xl">
-              <div class="relative CardImageHolder bg-cyan-500 w-full h-[210px] rounded-b-full" style="background-image: url(Assets/Teachers/Mohamed.jpg);"></div>
-              <h3 class="font-semibold text-center pt-4 text-2xl">أ/ محمد معاطي</h3>
-              <p class="pb-8 pt-1 text-center font-light text-gray-950 text-xl">
-                مُعلم الرياضيات
-              </p>
-              <a href="#" class="relative left-[25%] rounded-full px-6 py-1 text-lg font-bold text-black border-[3px] border-black bg-white RoundedBlackButtonHover">أعرف المزيد</a>
-            </div>
-            <div class="card w-[300px] bg-white my-8 pb-8 shadow-2xl">
-              <div class="relative CardImageHolder bg-cyan-500 w-full h-[210px] rounded-b-full" style="background-image: url(Assets/Teachers/Tarek.jpg);"></div>
-              <h3 class="font-semibold text-center pt-4 text-2xl">أ/ طارق سليمان</h3>
-              <p class="pb-8 pt-1 text-center font-light text-gray-950 text-xl">
-                مُعلم الفيزياء
-              </p>
-              <a href="#" class="relative left-[25%] rounded-full px-6 py-1 text-lg font-bold text-black border-[3px] border-black bg-white RoundedBlackButtonHover">أعرف المزيد</a>
-            </div>
+          <div class="CardsHolder paginationCardHolder flex flex-row gap-x-10 mt-8 flex-wrap justify-center">
+            {{#each Teachers}}
+              <div class="card paginationCard w-[300px] bg-white my-8 pb-8 shadow-2xl">
+                <div class="relative CardImageHolder bg-cyan-500 w-full h-[210px] rounded-b-full" style="background-image: url('Assets/TeachersPhotos/{{this.Name}}.jpg');"></div>
+                <h3 class="font-semibold text-center pt-4 text-2xl">أ/ {{this.Name}}</h3>
+                <p class="pb-8 pt-1 text-center font-light text-gray-950 text-xl">
+                  {{this.JobDescription}}
+                </p>
+                <a href="#" class="relative left-[25%] rounded-full px-6 py-1 text-lg font-bold text-black border-[3px] border-black bg-white RoundedBlackButtonHover">أعرف المزيد</a>
+              </div>
+            {{/each}}
           </div>
 
-          <nav class="Pagination isolate inline-flex -space-x-px gap-x-5 mb-2 rounded-md shadow-sm" aria-label="Pagination">            
-            <a class="relative inline-flex items-center my-4 w-4 h-4 bg-white rounded-full"></a>
-            <a class="relative inline-flex items-center my-4 w-4 h-4 bg-white rounded-full"></a>
-            <a class="relative inline-flex items-center checked my-4 w-4 h-4 bg-white rounded-full"></a>
-            <a class="relative inline-flex items-center my-4 w-4 h-4 bg-white rounded-full"></a>
+          <nav class="Pagination justify-center flex-wrap isolate inline-flex -space-x-px gap-x-5 mb-2 rounded-md shadow-sm" aria-label="Pagination">            
           </nav>
         </div>
       </section>
@@ -147,6 +129,7 @@
 
       {{>footer}}
       <script src="js/Loading.js"></script>
+      <script src="js/Pagination.js"></script>
       <!-- temp-->
       <script> 
         if (localStorage.getItem('token')){

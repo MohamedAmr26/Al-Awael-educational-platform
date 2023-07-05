@@ -77,7 +77,7 @@
 .CardTextHolder{
   background-color: var(--PrimaryColorHalfTransparent);
 }
-
+.paginationCard{transition: .6s;}
 .card,.Pagination a, .SocialHolder a i{transition: .2s;}
 .card:hover{
   transform: translateY(-20px);
@@ -161,4 +161,22 @@
 .content h3 {
   font-style: italic;
   color: #96a2a7;
+}
+
+@keyframes panigation{
+  0%{opacity: 0; transform: translateX(100px);}
+  100%{opacity: 1; transform: translateX(0px);}
+}
+
+.panAnimation{
+  animation: .4s panigation ease-in-out;
+}
+
+@keyframes panRemove{
+  0%{opacity: 1; transform: translateX(100px);}
+  100%{opacity: 0; transform: translateX(0px);}
+}
+
+.panAnimationRemove{
+  animation: .4s panRemove ease-in-out;
 }
