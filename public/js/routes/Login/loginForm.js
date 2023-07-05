@@ -80,9 +80,6 @@ window.onload = function(){
         if (Debounce == false){
             Debounce = true;
             console.log('sf')
-            setTimeout(() => {
-                Debounce = false;
-            }, 2000);
 
             if (document.getElementById(`phoneNumbermessage`)){return}
     
@@ -114,6 +111,10 @@ window.onload = function(){
                     }, 4000)
                 }
             }).catch(err => console.log(err))    
+
+            setTimeout(() => {
+                Debounce = false;
+            }, 2000);
         }
     }
 }

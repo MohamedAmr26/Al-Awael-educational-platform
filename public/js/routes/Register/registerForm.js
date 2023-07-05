@@ -215,6 +215,9 @@ SubmitButton.addEventListener('click', () =>{
                 }, 4000)
             }
         }).catch(error =>{ console.log(error)})
+        setTimeout(() => {
+            Debounce = false;
+        }, 2000);    
         }else if(Object.values(data).length <= 0){
             document.querySelector('#modal').style.display = 'none';
             ErrorMessage1.style.display = "block";
@@ -223,8 +226,4 @@ SubmitButton.addEventListener('click', () =>{
                 ErrorMessage1.style.display = "none";
             }, 4000)
         }
-
-    setTimeout(() => {
-        Debounce = false;
-    }, 2000);
 })
