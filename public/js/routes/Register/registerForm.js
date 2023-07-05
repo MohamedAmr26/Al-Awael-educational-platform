@@ -138,7 +138,7 @@ window.onload = function(){
     })
     var data = {};
 
-    form.onsubmit = function(event){
+form.onsubmit = function(event){
         event.preventDefault();
         
         // Validate data
@@ -160,7 +160,8 @@ window.onload = function(){
         }
         if (validateName(Username.value) == true){
         }else{return}
-        if (location.origin !== "http://localhost:3000/"){
+        console.log(location.origin !== 'http://localhost:3000', location.origin, 'http://localhost:3000')
+        if (location.origin !== 'http://localhost:3000'){
             if (grecaptcha.getResponse().length !== 0) {}else{return}
         }
 
@@ -180,50 +181,48 @@ window.onload = function(){
 
         document.querySelector('#modal').style.display = 'block';
     }
-    }
 
-    var Debounce = false;
+    let Debounce = false;
 
-SubmitButton.addEventListener('click', () =>{
-    if (location.origin !== "http://localhost:3000/"){
-        if (grecaptcha.getResponse().length !== 0) {}else{return}
-    }
-
+    SubmitButton.addEventListener('click', () =>{
+        if (location.origin !== 'http://localhost:3000'){
+            if (grecaptcha.getResponse().length !== 0) {}else{return}
+        }
     
-
-    if (Object.values(data).length > 0 && Debounce == false){
-        Debounce = true;
-        // Send it to the server
-        fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
-            if (result.message){
-                // Automatic login
-                fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
-                    // Save the token to the cookies
-                    console.log('yes token' + response.token);
-                    addNewCookie(30, 'token', response.token)
-                    location.href = "/";
-                }).catch(err => {
-                    location.href = "/login";
-                    console.log(err);
-                })
-            }else{
+        if (Object.values(data).length > 0 && Debounce == false){
+            Debounce = true;
+            // Send it to the server
+            fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+                if (result.message){
+                    // Automatic login
+                    fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+                        // Save the token to the cookies
+                        console.log('yes token' + response.token);
+                        addNewCookie(30, 'token', response.token)
+                        location.href = "/";
+                    }).catch(err => {
+                        location.href = "/login";
+                        console.log(err);
+                    })
+                }else{
+                    document.querySelector('#modal').style.display = 'none';
+                    ErrorMessage1.style.display = "block";
+                    ErrorMessage1.textContent = 'رقم الهاتف المكتوب مسجل من قبل!'
+                    setTimeout(() =>{
+                        ErrorMessage1.style.display = "none";
+                    }, 4000)
+                }
+            }).catch(error =>{ console.log(error)})
+            setTimeout(() => {
+                Debounce = false;
+            }, 2000);    
+            }else if(Object.values(data).length <= 0){
                 document.querySelector('#modal').style.display = 'none';
                 ErrorMessage1.style.display = "block";
-                ErrorMessage1.textContent = 'رقم الهاتف المكتوب مسجل من قبل!'
+                ErrorMessage1.textContent = 'حدث خطأ ما, حاول لاحقاً'
                 setTimeout(() =>{
                     ErrorMessage1.style.display = "none";
                 }, 4000)
             }
-        }).catch(error =>{ console.log(error)})
-        setTimeout(() => {
-            Debounce = false;
-        }, 2000);    
-        }else if(Object.values(data).length <= 0){
-            document.querySelector('#modal').style.display = 'none';
-            ErrorMessage1.style.display = "block";
-            ErrorMessage1.textContent = 'حدث خطأ ما, حاول لاحقاً'
-            setTimeout(() =>{
-                ErrorMessage1.style.display = "none";
-            }, 4000)
-        }
-})
+    })
+}
