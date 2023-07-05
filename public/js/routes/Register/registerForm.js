@@ -162,7 +162,7 @@ window.onload = function(){
         if (validateName(Username.value) == true){
         }else{return}
         if (location.origin !== "http://localhost:3000/"){
-            if (gRecaptcha.getResponse().length !== 0) {}else{return}
+            if (grecaptcha.getResponse().length !== 0) {}else{return}
         }
 
         // Collect validated input data
