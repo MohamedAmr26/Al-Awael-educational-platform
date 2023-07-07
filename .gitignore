@@ -1,3 +1,5 @@
 /node_modules
 /__tests__
 /public/tailwindDev.js
+/templates/views/sms.hbs
+/public/css/watercss.css

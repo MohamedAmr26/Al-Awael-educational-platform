@@ -10,11 +10,12 @@
     <script src="js/eventListeners.js"></script>
     <title>منصة الأوائل التعليمية</title>
     <link rel="stylesheet" href="css/LoadingCSS.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
-<body>
+<body class="PrimaryColor">
     <a id="BackToTopButton"></a>
     {{> headerV1 BGcolor='white' TextColor='black'}}
-      <section id="First-Section" class="pt-24">
+      <section id="First-Section" data-aos="fade-up" class="pt-24">
         <div class="relative font-family-Cairo flex-row-reverse isolate overflow-hidden px-6 pt-16 shadow-2xl sm:px-16 md:pt-24 lg:flex lg:gap-x-20 lg:px-24 lg:pt-0">
           <div class="mx-auto text-white max-w-md text-center lg:mx-0 lg:flex-auto lg:py-32 lg:text-right">
             <h2 class="text-3xl font-bold md:text-5xl lg:text-5xl whitespace-nowrap">منصة الأوائل التعليمية</h2><br><br>
@@ -45,7 +46,7 @@
         </div>
       </section>
 
-      <section id="Third-Section">
+      <section id="Third-Section" data-aos="fade-up">
         <div class="w-full overflow-hidden flex flex-col items-center font-family-Cairo">
           <h1 class="SectionTitle text-white font-family-Cairo my-8 text-3xl xl:text-5xl lg:text-5xl">الصفوف الدراسية المتاحة</h1>
           <div class="CardsHolder flex flex-row-reverse gap-x-10 my-8 flex-wrap justify-center">
@@ -86,7 +87,7 @@
         </div>
       </section>
 
-      <section id="Fourth-Section">
+      <section id="Fourth-Section" data-aos="fade-up">
         <div class="w-full overflow-hidden flex flex-col items-center font-family-Cairo">
           <h1 class="font-bold text-white font-family-Cairo my-4 xl:my-8 lg:my-8 text-3xl xl:text-5xl lg:text-5xl">فريقنا</h1>
           <h1 class="SectionTitle font-normal text-white font-family-Cairo text-lg xl:text-3xl lg:text-3xl text-center">مع نخبة من كبار المعلمين والمشرفين علي المنصة</h1>
@@ -109,7 +110,7 @@
         </div>
       </section>
 
-      <section id="Fifth-Section">
+      <section id="Fifth-Section" data-aos="fade-up">
         <div class="w-full overflow-hidden flex flex-col items-center font-family-Cairo py-16">
           <h1 class="font-bold text-white font-family-Cairo my-4 xl:my-8 lg:my-8 text-3xl xl:text-5xl lg:text-5xl">تواصل معنا</h1>
           <h1 class="SectionTitle font-normal text-white font-family-Cairo text-[1em] xl:text-3xl lg:text-3xl text-center">القسم الخاص بمواقع التواصل الاجتماعي والدعم الفني</h1>
@@ -138,3 +139,7 @@
       </script>
 </body>
 </html>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>

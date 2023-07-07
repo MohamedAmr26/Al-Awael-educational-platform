@@ -15,6 +15,7 @@
     --BronzePlanColor: #A9732A;
     --DailyPlanColor: #AACDCD;
 }
+.PrimaryColor{background-color: var(--PrimaryColor)}
 
 .font-family-Cairo{
     font-family: 'Cairo', sans-serif;
