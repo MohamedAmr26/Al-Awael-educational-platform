@@ -113,8 +113,8 @@
     font-size: 2em;
 }
 .LockEffect{
-    background-color: red;
-    color: black;
+    background-color: red !important;
+    color: black !important;
     position: relative;
 }
 .LockEffect:hover{

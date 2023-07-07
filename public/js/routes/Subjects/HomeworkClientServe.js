@@ -1,6 +1,7 @@
 let AnswersSort = {};
 const subjectID = location.href.split('/')[5];
 const LectureName = decodeURIComponent(location.href.split('/')[6]);
+
 // fetch call to the server to get homework data response
 fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&subjectID=${subjectID}&LectureName=${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
     if (response){
@@ -12,6 +13,7 @@ fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&s
 }).catch(err => {
     alert(err + ", refresh the page and try again!");
 });
+
 
 let Checked = false;
 const QuestionsHolder = document.querySelector('.QuestionsHolder');
@@ -36,7 +38,7 @@ function LoadObjectsFromLocalStorage(){
     }
     if (localStorage.getItem('UnmarkedAnswers')){
         UnmarkedAnswers = JSON.parse(localStorage.getItem('UnmarkedAnswers'));
-    }
+    }    
     LoadText();
 }
 LoadObjectsFromLocalStorage();
@@ -57,7 +59,7 @@ function LoadText(){
 }
 function AddObjectsIntoLocalstorage(){
     localStorage.setItem('AnswersCorrection', JSON.stringify(AnswersCorrection));
-    localStorage.setItem('UnmarkedAnswers', JSON.stringify(UnmarkedAnswers));
+    localStorage.setItem('UnmarkedAnswers', JSON.stringify(UnmarkedAnswers));    
     LoadText();
 }
 
@@ -314,19 +316,35 @@ function Submit(){
             
             fetch(`${location.origin}/mySubjects/lecture/loadHomework`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
                 if (response){
+                    let HMAnswersCorrection = JSON.stringify(AnswersCorrection);
+                    let HMUnmarkedAnswers = JSON.stringify(UnmarkedAnswers);
+
                     // Empty AnswersCorrection and UnmarkedAnswers objects
                     AnswersCorrection = {};
                     UnmarkedAnswers = {};
                     localStorage.setItem('AnswersCorrection', '{}');
                     localStorage.setItem('UnmarkedAnswers', '{}');
                     
-                    // Show lecture finished page
-                    document.querySelector('.Main').classList.add('hidden');
-                    document.querySelector('.footer').classList.add('hidden');
-                    document.querySelector('.LectureFinished').classList.add('flex');
-                    document.querySelector('.LectureFinished').classList.remove('hidden');
+                    Swal.fire({
+                        title: '<strong>!لقد أنهيت الحصة بنجاح</strong>',
+                        icon: 'success',
+                        html: `تقييم الواجب: <b>%${(parseInt(data.HomeworkScore.split('/')[1]) * 100)/parseInt(data.HomeworkScore.split('/')[0])}</b>`,
+                        showCloseButton: false,
+                        showCancelButton: true,
+                        focusConfirm: true,
+                        confirmButtonText:
+                            '<i class="fa fa-building-columns"></i> العودة لصفحة المادة',
+                        cancelButtonText: '<i class="fa fa-file-circle-check"></i> التقرير',
+                        allowOutsideClick: false                    
+                    }).then((result) => {
+                        if (result.isConfirmed === true){
+                            location.href = location.href.replace(location.href.split('/')[6], '').replace('/lecture', '');
+                        }else if(result.isConfirmed === false){
+                            window.open(`${location.origin}/mySubjects/lecture/homeWorkReport?AnswersCorrection=${HMAnswersCorrection}&UnmarkedAnswers=${HMUnmarkedAnswers}&ResponseGlobal=${JSON.stringify(ResponseGlobal)}`);
+                            location.href = location.href.replace(location.href.split('/')[6], '').replace('/lecture', '');
+                        }
+                    })
                     document.querySelector('.CongratsSound').play();
-                    document.querySelector('.Score').textContent = `درجة الواجب: ${data.HomeworkScore}`
                 }
             }).catch(err => {
                 alert(err);

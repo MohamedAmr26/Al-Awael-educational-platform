@@ -103,7 +103,16 @@ if (location.href === `${location.origin}/dashboard/wallet`) {
             fetch(`${location.origin}/admin/walletRequests`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
                 var maxAgeSegment = "; max-age=" + 30;
                 document.cookie = encodeURI('Disabled') + "=" + encodeURI(true) + maxAgeSegment;
-                location.reload();
+                Swal.fire({
+                    title: '!تم ارسال طلبك بنجاح',
+                    text: 'سيتم مراجعة طلبك خلال 48 ساعة',
+                    icon: 'success'
+                }).then((result) => {
+                    if (result.isConfirmed === true){
+                        SenderPhoneNumber.value = '';
+                        AmountInput.value = '';
+                    }
+                })
             }).catch(err => console.log(err))
         }
     })

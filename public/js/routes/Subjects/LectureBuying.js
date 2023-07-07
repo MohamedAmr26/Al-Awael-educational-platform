@@ -16,7 +16,12 @@ function OpenBuyModal(Name, Price, EstimatedTime){
     }
 }
 
+let Debounce = false;
 async function BuyLecture(){
+    if (Debounce == true){
+        return
+    }
+    Debounce = true;
     const WalletBalance = document.querySelector('#WalletBalance').textContent;
     const LecturePrice = document.querySelector('.LecturePriceModal').textContent.split(' ')[0];
     const modal = document.querySelector('#modal');
@@ -63,11 +68,11 @@ async function BuyLecture(){
                     LectureName: LectureNameInput,
                     LecturePrice: LecturePriceInput.split(' ')[0],
                     LectureEstimatedTime: EstimatedTimeInput,
-                    LectureCollection: String(location.pathname).split('/mySubjects/')[1].split("&")[0]
+                    LectureCollection: String(location.pathname).split('/mySubjects/')[1].split("&")[0].replace('/', '')
                 }).then(response => {
                     if (response.data && response.data.success){
                         console.log('successful transaction!');
-                        location.href = `${location.origin}/mySubjects/lecture/${String(location.pathname).split('/mySubjects/')[1].split("&")[0]}/${LectureNameInput}`;
+                        location.href = `${location.origin}/mySubjects/lecture/${String(location.pathname).split('/mySubjects/')[1].split("&")[0].replace('/', '')}/${LectureNameInput}`;
                     }
                 }).catch(err => {
                     modal.classList.add('hidden');
@@ -81,6 +86,10 @@ async function BuyLecture(){
             ErrorMessage.classList.add('hidden');
         }, 1500);
     }
+
+    setTimeout(() => {
+        Debounce = false;
+    }, 4000);
 }
 
 //window.onload = function(){

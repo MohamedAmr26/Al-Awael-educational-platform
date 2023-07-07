@@ -27,43 +27,6 @@ async function getUserDataFromToken(token){
     }
 }
 
-router.get('/redirector', async (req, res) => {
-    // Check that subjectID is valid
-    const AllSubjects = await Subjects_Database.listCollections().toArray();
-    for (let i =0; i < AllSubjects.length; i++){
-        if (req.query.subjectID === AllSubjects[i].name){
-            // subjectID Validated
-            
-            const result = await Subjects_Database.collection(AllSubjects[i].name).findOne({LectureName: {$eq: req.query.LectureName}});
-            if (result) {
-                // Lecture Name Validated
-                const billingList = await BoughtLecturesCollection.find({LectureName: {$eq: req.query.LectureName}, phoneNumber: {$eq: req.query.phoneNumber}}).toArray();
-                for (let x = 0; x < billingList.length; x++){
-                    if (billingList[x].LectureRemainingTime !== process.env.REMAINING_TIME_FINISHED){
-                        // Bought
-                        res.send({success: true});
-                        break;
-                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && billingList[x].HomeworkFinished === false){
-                        // Homework
-                        res.send({Homework: true});
-                        break;
-                    }else if(billingList[x].LectureRemainingTime === process.env.REMAINING_TIME_FINISHED && billingList[x].HomeworkFinished === true && x+1 === billingList.length){
-                        // Buy
-                        res.send({failed: true});
-                    }
-                }
-            }else{
-                // Lecture Name is not valid
-                res.send({failed: true});
-            }
-            break;
-        } else if(req.query.subjectID !== AllSubjects[i].name && i+1 === AllSubjects.length){
-            // subjectID is not valid
-            res.send({failed: true});
-        }
-    }
-})
-
 async function checkLecture(req, res, next){
     try{
         const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: req.params.LectureName}, phoneNumber: {$eq: req.decoded.phoneNumber}, HomeworkFinished: {$eq: false}});
@@ -82,6 +45,13 @@ async function checkLecture(req, res, next){
         next();
     }
 }
+
+router.get('/homeWorkReport', (req, res) => {
+    const AnswersCorrection = req.query.AnswersCorrection;
+    const UnmarkedAnswers = req.query.UnmarkedAnswers;
+    
+    res.render('HomeworkPageReport.hbs');
+})
 
 router.get('/:subjectID/:LectureName', checkToken, checkLecture, async (req, res) => {
     const subjectID = req.params.subjectID;

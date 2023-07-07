@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <title>{{LectureName}} - منصة الأوائل التعليمية</title>
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+    <link rel="stylesheet" href="css/Homework.css">
+</head>
+<body>
+    <div class="customHeader relative max-w-full overflow-hidden">
+        <svg class="min-w-[800px] lg:w-full xl:w-full mr-auto ml-auto" viewBox="0 0 1920 158" fill="" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 104.182C1134.19 192.801 1195 156.861 1920 104.182V-14H0V104.182Z" fill="#1B203D"/>
+        </svg>
+        <h1 class="text-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-4xl lg:text-5xl xl:text-5xl text-white font-bold font-family-Cairo">مراجعة الأجابات</h1>
+    </div>
+
+    <div class="Main overflow-visible FlexHolder flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around">
+
+        <div class="VideoPlayerHolder flex p-6">
+            <div class="PlayerHolder self-center flex flex-col px-2 lg:px-10 xl:px-10 py-0 pt-5 w-fit lg:min-w-[60vw] xl:min-w-[60vw] font-family-Cairo rounded-xl h-fit">
+                <div class="QuestionBox h-fit px-0 lg:px-10 xl:px-10 py-1 rounded-2xl border-2 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col min-w-full lg:min-w-[105%] xl:min-w-[105%] self-center">
+                    <img id="QuestionImage" class="hidden rounded-lg self-center max-w-[95%] md:max-w-[80%] lg:max-w-[80%] xl:max-w-[80%] max-h-[400px]">
+                    <h1 class="QuestionTitle font-bold text-xl text-center py-2"></h1>
+                    <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[40px] gap-y-[15px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
+                        <div class="Answer relative hidden self-end" index="">
+                            <input type="radio" id="AnswerO" name="radio-group">
+                            <label for="AnswerO" class="AnswerTitle z-10 min-w-max text-[.85em]"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex mt-5 lg:mt-10 xl:mt-10 flex-col md:flex-row lg:flex-row xl:flex-row justify-around text-lg">
+                    <button class="bg-[#FF7F11] min-w-[270px] self-center mb-5 lg:mb-8 xl:mb-8 hover:bg-[#D6711B] rounded-md px-14 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="nextQuestion(this)"><i class="fa-solid fa-angle-left translate-y-[2px]"></i> السؤال التالي</button>
+                    <button class="bg-[#FF7F11] min-w-[270px] self-center mb-5 lg:mb-8 xl:mb-8 hover:bg-[#D6711B] rounded-md px-12 py-1.5 font-bold text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onclick="previousQuestion(this)">السؤال السابق <i class="fa-solid fa-angle-right translate-y-[2px]"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="ContentHolder justify-around border-2 border-black rounded-2xl relative h-fit flex flex-col items-end mt-5 self-center font-family-Cairo w-fit max-w-[95%] lg:max-w-[30%] xl:max-w-[30%] min-h-[50vh] ml-0 p-3 lg:ml-7 xl:ml-7 mb-4 lg:mb-0 xl:mb-0 font-family-Cairo">
+            <div class="flex min-w-[90%] QuestionsHolder mt-5 flex-wrap self-center w-[100%] flex-row gap-4 justify-center">
+                <div class="Question hidden rounded-full border-4 border-solid border-black p-4 w-12 h-12 items-center justify-center font-bold text-3xl">1</div>
+            </div>
+            <div class="PercentageHolder bg-[#557B90] p-4 rounded-2xl self-center mt-10 min-w-full">
+                <h1 class="w-full text-4xl font-bold text-white TextShadow text-center">التقييم</h1>
+                <h1 class="w-full text-4xl mt-5 font-bold text-white TextShadow text-center"><span class="Precent text-green-500">70%</span></h1>
+            </div>
+            <div class="ScoreHolder bg-[#557B90] p-4 rounded-2xl self-center mt-10 min-w-full">
+                <h1 class="w-full text-4xl font-bold text-white TextShadow text-center">عدد الأخطاء</h1>
+                <h1 class="w-full text-4xl mt-5 font-bold text-white TextShadow text-center" dir="rtl"><span class="Correct text-red-500">1</span> من اصل <span class="Total">20</span></h1>
+            </div>
+        </div>
+    </div>
+    <button onclick="window.close()" class="shadow-lg absolute top-[80%] left-1/2 -translate-x-1/2 translate-y-[50px] bg-red-500 rounded-[40px] text-2xl font-bold py-2 text-black hover:bg-red-700 hover:text-white transition w-fit px-16 self-center my-2 lg:my-0 xl:my-0">الخروج</button>
+
+    <audio class="CongratsSound"><source src="Assets/Audio/CongratulationsSoundEffect.mp3"></audio>
+    <audio class="CorrectSound"><source src="Assets/Audio/CorrectChoice.mp3"></audio>
+    <script src="js/sweetAlert.js"></script>
+    <script src="js/routes/Subjects/HomeworkClientServeReport.js"></script>
+</body>
