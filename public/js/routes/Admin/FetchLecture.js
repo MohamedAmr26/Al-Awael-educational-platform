@@ -87,9 +87,17 @@ form.onsubmit = async function(e){
                         localStorage.removeItem(key);
                     }
                 }
-                alert('تم رفع الحصة بنجاح!');
                 document.querySelector('.Loading').classList.add('hidden');
-                location.href = "/admin/panel";    
+                Swal.fire({
+                    title: '!تم انشاء الحصة بنجاح',
+                    text: 'تم رفع الحصة التي قمت بأختيارها لقاعدة البيانات',
+                    icon: 'success',
+                    allowOutsideClick: false
+                }).then((result) => {
+                    if (result.isConfirmed === true){
+                        location.href = "/admin/panel";
+                    }
+                })    
             }else if(response.error){
                 alert(response.error);
             }

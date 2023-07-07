@@ -246,6 +246,28 @@ router.delete('/deleteLecture', async (req, res) =>{
         res.send({cannotFindCollection: true});
     }
 })
+router.put('/updateLecture', checkTokenRank, async (req, res) =>{
+    const UpdatedLecture = req.body.Lecture;
+    const LectureID = new ID(req.body.LectureID);
+    const SubjectID = req.body.SubjectID;
+
+    try{
+        const CurrentLecture = await Subjects_Database.collection(SubjectID).findOne({_id: {$eq: LectureID}});
+        UpdatedLecture["LectureHomeworkImageURLs"] = CurrentLecture.LectureHomeworkImageURLs;
+        await Subjects_Database.collection(SubjectID).findOneAndReplace({_id: {$eq: LectureID}}, UpdatedLecture, { projection: { LectureHomeworkImageURLs: 0 }});
+        res.send({success: true});
+    }catch(err){
+        res.send({error: JSON.stringify(err)}).status(500);
+    }
+})
+
+router.get('/updateLecture', checkTokenRank, async (req, res) =>{
+    if (req.rank === 1 || req.rank === 2){
+        res.render('UpdateLecture.hbs');
+    }else{
+        res.redirect(panel);
+    }
+})
 
 ///////////////////////////////////////////
 const accountSid = process.env.TWILIO_ACCOUNT_SID;

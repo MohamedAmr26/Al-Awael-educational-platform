@@ -206,7 +206,7 @@ setInterval(() => {
     }
 }, 500);
 
-//// testing on excel sheet
+//// importing excel sheet
 const openExcelSheet = document.querySelector('#openExcelSheet');
 openExcelSheet.oninput = function(){
     const file = openExcelSheet.files[0];

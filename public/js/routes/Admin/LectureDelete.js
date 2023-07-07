@@ -130,14 +130,23 @@ function ChangeLecture(){
 // Delete proccess
 document.forms[0].onsubmit = function(e){
     e.preventDefault();
+    if (document.getElementById('UpdateButton')){return}
     const data = {
         _id: lecturesSelect.value,
         subject: subjectsSelect.value
     }
     fetch(`${location.origin}/admin/deleteLecture`,{method:"DELETE", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
-        if (result.Success){
-            location.reload();
-            alert('تم الغاء الحصة بنجاح');
+        if (result.Success){            
+            Swal.fire({
+                title: '!تم الغاء الحصة بنجاح',
+                text: 'تم الغاء الحصة التي قمت بأختيارها',
+                icon: 'success',
+                allowOutsideClick: false
+            }).then((result) => {
+                if (result.isConfirmed === true){
+                    location.reload();
+                }
+            })
         }else{
             console.log(result);
         }
