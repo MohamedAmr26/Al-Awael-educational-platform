@@ -835,6 +835,10 @@ video {
   margin-top: -1.25rem;
 }
 
+.-mt-\[1\.5rem\] {
+  margin-top: -1.5rem;
+}
+
 .mb-1 {
   margin-bottom: 0.25rem;
 }
@@ -955,16 +959,16 @@ video {
   margin-top: 2rem;
 }
 
-.mt-\[6\.5em\] {
-  margin-top: 6.5em;
+.mt-\[1em\] {
+  margin-top: 1em;
+}
+
+.mt-\[5rem\] {
+  margin-top: 5rem;
 }
 
 .mt-\[6rem\] {
   margin-top: 6rem;
-}
-
-.mt-\[7em\] {
-  margin-top: 7em;
 }
 
 .box-border {
@@ -1193,10 +1197,6 @@ video {
 
 .min-h-\[80\%\] {
   min-height: 80%;
-}
-
-.min-h-\[90\%\] {
-  min-height: 90%;
 }
 
 .min-h-\[95vh\] {
@@ -1464,6 +1464,16 @@ video {
 
 .-translate-y-20 {
   --tw-translate-y: -5rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-x-\[0\%\] {
+  --tw-translate-x: 0%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-x-\[100\%\] {
+  --tw-translate-x: 100%;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -2630,6 +2640,11 @@ video {
   background-color: rgb(229 231 235 / var(--tw-bg-opacity));
 }
 
+.bg-gray-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(209 213 219 / var(--tw-bg-opacity));
+}
+
 .bg-gray-50 {
   --tw-bg-opacity: 1;
   background-color: rgb(249 250 251 / var(--tw-bg-opacity));
@@ -3239,6 +3254,10 @@ video {
   font-size: 1.75em;
 }
 
+.text-\[1\.75rem\] {
+  font-size: 1.75rem;
+}
+
 .text-\[1\.7em\] {
   font-size: 1.7em;
 }
@@ -3253,6 +3272,10 @@ video {
 
 .text-\[2\.5em\] {
   font-size: 2.5em;
+}
+
+.text-\[2\.5rem\] {
+  font-size: 2.5rem;
 }
 
 .text-\[2em\] {
@@ -4368,6 +4391,10 @@ video {
     min-width: 105%;
   }
 
+  .lg\:min-w-\[40\%\] {
+    min-width: 40%;
+  }
+
   .lg\:min-w-\[60vw\] {
     min-width: 60vw;
   }
@@ -4544,6 +4571,10 @@ video {
     display: block;
   }
 
+  .xl\:flex {
+    display: flex;
+  }
+
   .xl\:hidden {
     display: none;
   }
@@ -4591,6 +4622,10 @@ video {
 
   .xl\:min-w-\[105\%\] {
     min-width: 105%;
+  }
+
+  .xl\:min-w-\[40\%\] {
+    min-width: 40%;
   }
 
   .xl\:min-w-\[60vw\] {
