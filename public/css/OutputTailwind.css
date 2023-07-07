@@ -700,6 +700,10 @@ video {
   top: 70%;
 }
 
+.top-\[80\%\] {
+  top: 80%;
+}
+
 .isolate {
   isolation: isolate;
 }
@@ -1197,10 +1201,6 @@ video {
 
 .min-h-\[80\%\] {
   min-height: 80%;
-}
-
-.min-h-\[95vh\] {
-  min-height: 95vh;
 }
 
 .min-h-full {
@@ -3069,20 +3069,12 @@ video {
   padding-bottom: 3rem;
 }
 
-.pb-20 {
-  padding-bottom: 5rem;
-}
-
 .pb-3 {
   padding-bottom: 0.75rem;
 }
 
 .pb-4 {
   padding-bottom: 1rem;
-}
-
-.pb-5 {
-  padding-bottom: 1.25rem;
 }
 
 .pb-8 {
@@ -3123,10 +3115,6 @@ video {
 
 .pt-24 {
   padding-top: 6rem;
-}
-
-.pt-28 {
-  padding-top: 7rem;
 }
 
 .pt-32 {
@@ -3424,11 +3412,6 @@ video {
 
 .tracking-tight {
   letter-spacing: -0.025em;
-}
-
-.text-\[\#363636\] {
-  --tw-text-opacity: 1;
-  color: rgb(54 54 54 / var(--tw-text-opacity));
 }
 
 .text-\[\#445CAF\] {
