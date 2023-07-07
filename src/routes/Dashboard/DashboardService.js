@@ -19,13 +19,13 @@ router.get('/', checkToken, (req, res) =>{
     res.redirect('/dashboard/accountData');
 })
 router.get('/accountData', checkToken, (req, res) => {
-    res.render('dashboard.hbs', {accountData: true});
+    res.render('dashboard.hbs', {accountData: true, name: "بيانات الحساب"});
 })
 router.get('/latestActivity', checkToken, (req, res) => {
-    res.render('dashboard.hbs', {latestActivity: true});
+    res.render('dashboard.hbs', {latestActivity: true, name: "النشاط مؤخراً"});
 })
 router.get('/wallet', checkToken, (req, res) => {
-    res.render('dashboard.hbs', {wallet: true});
+    res.render('dashboard.hbs', {wallet: true, name: "المحفظة"});
 })
 
 module.exports = router;

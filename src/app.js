@@ -50,6 +50,18 @@ hbs.registerHelper('if_eq', function (a, b, opts) {
         return opts.inverse(this);
     }
 });
+hbs.registerHelper('colorSelected', function (obj) {
+    const pageName = obj.data.root.name;
+    const anchorTags = obj.fn().match(/<a.*?>(.*?)<\/a>/g);
+    const newAnchorTags = anchorTags.map((ele) => {
+        let result = ele;
+        if (ele.includes(pageName)){
+            result = String(ele).replace('notselected', 'selected');
+        }
+        return result;
+    })    
+    return newAnchorTags.join(" ").split(",");
+});
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);

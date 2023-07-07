@@ -8,22 +8,37 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
     <title>حسابي - منصة الأوائل التعليمية</title>
-    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
     <link rel="stylesheet" href="css/dashboardSheet.css">
 </head>
 <body class="overflow-x-hidden">
-    {{>headerV1 BGcolor='#45a1a0' TextColor='white'}}
+    <div class="menu fixed top-0 left-0 z-50 h-fit flex-row-reverse items-center justify-around font-family-Cairo w-full text-sm hidden lg:flex xl:flex">
+        {{#colorSelected}}
+            <a href="/" class="notselected"><i class="fa-solid fa-house text-[2.5rem]"></i></a>
+            <a href="/dashboard/accountData" class="notselected">بيانات الحساب</a>
+            <a href="/dashboard/latestActivity" class="notselected">النشاط مؤخراً</a>
+            <a class="locked" class="notselected">الجدول</a>
+            <a href="/dashboard/wallet" class="notselected">المحفظة</a>
+            <a href="#" class="notselected">الباقات</a>
+            <a href="#" class="notselected">المواد الدراسية</a>
+        {{/colorSelected}}
+    </div>
+    <div class="mobileMenu fixed top-0 left-0 z-50 h-fit bg-white w-full flex flex-row-reverse items-start lg:hidden xl:hidden text-4xl p-2 shadow-md rounded-lg">
+        <a id="menuButton" onclick="onMenuClick()"><i class="fa-solid fa-bars"></i></a>
+        <h1 class="name absolute -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 w-fit text-center text-[1.75rem] font-family-Cairo">{{name}}</h1>
+    </div>
+    <div class="menuMobileSection gap-5 -mt-[1.5rem] transition-all fixed translate-x-[100%] right-0 min-w-[30vw] max-w-fit bg-gray-300 z-40 h-[100vh] flex flex-col text-right text-2xl font-family-Cairo">
+        <a href="/" class="my-2">الصفحة الرئيسية</a><hr>
+        <a href="/dashboard/accountData" class="my-2">بيانات الحساب</a><hr>
+        <a href="/dashboard/latestActivity" class="my-2">النشاط مؤخراً</a><hr>
+        <a class="locked" class="my-2">الجدول</a><hr>
+        <a href="/dashboard/wallet" class="my-2">المحفظة</a><hr>
+        <a href="#" class="my-2">الباقات</a><hr>
+        <a href="#" class="my-2">المواد الدراسية</a>
+    </div>
     <div class="fixed background"></div>
-    <div class="main flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around">
-        <div class="menu flex items-center self-center font-family-Cairo mt-[6.5em]">
-            <a href="/dashboard/accountData">بيانات الحساب <hr></a>
-            <a href="/dashboard/latestActivity">النشاط مؤخراً <hr></a>
-            <a class="locked">الجدول <hr></a>
-            <a href="/dashboard/wallet">المحفظة <hr></a>
-            <a href="#">الباقات <hr></a>
-            <a href="#">المواد الدراسية <hr></a>
-        </div>
-    <div class="display min-h-[90%] mt-[7em]">
+    <div class="main flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around mt-[5rem]">
+    <div class="display min-w-[90%] mt-[1em] mb-4">
         {{#if wallet}}
             <div class="planCard noOutline relative w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] mt-10 ml-10 from-10% to-[#948D75] to-100%">
                 <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance"></span></h1>
@@ -77,25 +92,25 @@
                     <a href="#" class="absolute text-[#445CAF] hover:text-[#1F2539]"><i class="fa-solid fa-caret-left"></i> للتغيير</a>
                 </div>
                 <div class="cardsHolder flex flex-row-reverse flex-wrap mt-4 w-[94%] ml-[3%] justify-between md:justify-center xl:justify-between lg:justify-between gap-4">
-                <div class="card bg-[#D3534B] bg-opacity-70	px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الاسم الرباعي: </span> <span id="Name"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الصف الدراسي: </span> <span id="Grade"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">رقم التليفون: </span> <span id="phoneNumber"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">رقم ولي الامر: </span> <span id="ParentalPhoneNumber"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الشعبة: </span> <span id="Section"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">قسم اللغة: </span> <span id="LanguageSection"></span></h1>
                 </div>
-                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 w-fit font-family-Cairo rounded-lg">
+                <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold ml-5">النوع: </span>
                         <input type="radio" disabled id="Male"> 
                         <label for="html">ذكر</label>&nbsp;&nbsp;
@@ -126,3 +141,14 @@
 <script src="js/routes/Dashboard/AccountData.js"></script>
 <script src="js/routes/Dashboard/Logout.js"></script>
 <script src="js/routes/Dashboard/DepositFormValidation.js"></script>
+<script>
+    function onMenuClick(){
+     if (document.querySelector('.menuMobileSection').classList.contains('translate-x-[100%]')){
+        document.querySelector('.menuMobileSection').classList.remove('translate-x-[100%]');
+        document.querySelector('.menuMobileSection').classList.remove('translate-x-[0%]');
+     }else{
+        document.querySelector('.menuMobileSection').classList.add('translate-x-[100%]');
+        document.querySelector('.menuMobileSection').classList.remove('translate-x-[0%]');
+     } 
+    }
+</script>
