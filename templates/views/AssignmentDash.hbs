@@ -14,9 +14,9 @@
 <body>
     <div class="Main relative min-h-screen flex justify-center">
         <div class="logo bg-[url('/Assets/LogoImages/Logo.png')] bg-center bg-no-repeat bg-contain h-[110px] w-[110px] fixed left-2 top-2 z-20"></div>
-        <div class="board z-10 justify-center flex self-center w-[85%] min-h-[78vh] max-h-[95vh] bg-white rounded-[20px] relative" style="box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);">
+        <div class="board z-10 justify-center flex self-center min-w-[85%] max-w-[95vw] min-h-[78vh] max-h-fit bg-white rounded-[20px] relative" style="box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);">
             <section class="assignmentBoard flex-wrap font-family-Cairo w-[95%] h-full self-center flex justify-around items-center p-2">
-                <div class="w-[35em] h-[10em] md:h-[20em] lg:h-[20em] xl:h-[20em] bg-center bg-no-repeat bg-contain bg-[url('Assets/Vectors/background1.png')]"></div>
+                <div class="w-[35em] h-[10em] md:h-[20em] lg:h-[20em] xl:h-[20em] bg-center bg-no-repeat bg-contain" style="background-image: url('Assets/Vectors/background1.png');"></div>
                 <div class="assignmentData text-right space-y-3 flex flex-col" dir="rtl">
                     <h1 class="font-bold text-[2em] lg:text-[4em] xl:text-[4em] mb-10">عنوان الامتحان</h1>
                     <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">1:30:00</span></h2>
@@ -30,6 +30,44 @@
                     </div>
                     <br><br>
                 </div>
+                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
+            </section>
+            <section class="hidden ExamFinishedBoard font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
+                <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
+                <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
+                    <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-green-500">75%</span></h2>
+                    <h2 class="font-normal text-[1.75em]">وقت دخول الامتحان: <span class="text-red-500">04:00:00</span></h2>
+                    <h2 class="font-normal text-[1.75em]">وقت الخروج من الامتحان: <span class="text-red-500">4:50:00</span></h2>
+                    <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">1:00:00</span></h2>
+                    <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500">22</span></h2>
+                    <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">33</span></h2>
+                    <br><br>
+                </div>
+                <div class="flex flex-col gap-5 items-start justify-center">
+                    <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-green-600 hover:bg-green-800 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">العودة</button>
+                    <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-gray-400 hover:bg-gray-600 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">مراجعة الاسئلة</button>
+                </div>
+                <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="background-image: url('Assets/Vectors/background2.png');"></div>
+                <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background2.png');"></div>
+                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
+            </section>
+            <section class="hidden ExamFinishedBoard2 font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
+                <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
+                <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
+                    <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500">40%</span></h2>
+                    <h2 class="font-normal text-[1.75em]">وقت دخول الامتحان: <span class="text-red-500">04:00:00</span></h2>
+                    <h2 class="font-normal text-[1.75em]">وقت الخروج من الامتحان: <span class="text-red-500">4:50:00</span></h2>
+                    <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">1:00:00</span></h2>
+                    <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500">22</span></h2>
+                    <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">33</span></h2>
+                    <br><br>
+                </div>
+                <div class="flex flex-col gap-5 items-start justify-center">
+                    <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-red-600 hover:bg-red-800 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">اعادة الأمتحان</button>
+                    <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-gray-400 hover:bg-gray-600 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">مراجعة الاسئلة</button>
+                </div>
+                <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="background-image: url('Assets/Vectors/background3.png');"></div>
+                <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background3.png');"></div>
                 <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
             </section>
         </div>
