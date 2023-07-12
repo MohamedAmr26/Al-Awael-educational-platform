@@ -70,8 +70,8 @@
             <button type="submit" id="SubmitButton" class="bg-[--PrimaryColor] hover:bg-[--PrimaryDarkerColor] inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto" onclick="BuyAssignment()">شراء</button>
             <button type="button" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="document.getElementById('AssignmentModal').classList.add('hidden')">الغاء</button>
         </div>
-        <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage2">!قم بأنهاء الحصة السابقة أولا لشراء هذه الحصة</h3>
-        <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage">!رصيدك الحالي في المحفظة لا يسمح لشراء الحصة</h3>
+        <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage3">!قم بأنهاء الأمتحان السابق أولا لشراء هذا الأمتحان</h3>
+        <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage4">!رصيدك الحالي في المحفظة لا يسمح لشراء الأمتحان</h3>
     </div>
     </div>
     </div>
@@ -111,8 +111,8 @@
                                 {{#each (getObjectKey this.LectureContent)}}
                                     <h1 class="my-2 hidden">{{this}}</h1>
                                 {{/each}}
-                                <h1 class="my-2 hidden text-red-600">الواجب: {{count this.LectureHomework}} أسئلة</h1>
-                                <h1 class="my-2 hidden text-red-600">مدة الحصة المتوقعة: {{this.EstimatedTime}}</h1>
+                                <h1 class="my-2 hidden text-gray-600">الواجب: <span class="font-normal text-red-600">{{count this.LectureHomework}} أسئلة</span></h1>
+                                <h1 class="my-2 hidden text-gray-600">مدة الحصة المتوقعة: <span class="font-normal text-red-600">{{this.EstimatedTime}}</span></h1>
                             </div>
                         </div>
                     {{/each}}

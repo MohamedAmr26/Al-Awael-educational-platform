@@ -76,3 +76,7 @@ nav[class="fixed w-full z-50 "]{
     border-radius: inherit;
     border: .5px solid rgba(0, 0, 0, .25);
 }
+
+.LecturesHolder::-webkit-scrollbar, .LecturesHolder::-webkit-scrollbar-thumb, .LecturesHolder::-webkit-scrollbar-track{
+    width: 0;
+}

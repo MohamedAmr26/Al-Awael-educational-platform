@@ -31,11 +31,54 @@ function OpenBuyModalAssignment(Name, Price, EstimatedTime){
     }
 }
 
-function BuyAssignment(){
-    
+let Debounce = false;
+async function BuyAssignment(){
+    if (Debounce == true){
+        return
+    }
+    Debounce = true;
+    const AssignmentNameInput = document.querySelector('.AssignmentNameModal').textContent;
+
+    // Check that user can afford buying the assignment
+    await fetch(`${location.origin}/assignment/checkAfford/${location.href.split('/')[4]}/${AssignmentNameInput}`, {method:"GET"}).then(response => response.json()).then(async response =>{
+        if (response.success){
+            SuccessCurrent = true;
+            console.log('Gratuliere!, Du kannst die Prüfung kaufen!');
+            await fetch(`${location.origin}/assignment/purchaseAssignment`, {method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({AssignmentName: AssignmentNameInput, SubjectID: location.href.split('/')[4]})}).then(response => response.json()).then(response =>{
+                if (response.success){
+                    location.href = `${location.origin}/assignment/${location.href.split('/')[4]}/${AssignmentNameInput}`;
+                }else{
+                    console.log('Computing Error!')
+                }
+            }).catch(err => {
+                console.log(err)
+            })
+        }else if (response.noBalance){
+            SuccessCurrent = false;
+            console.log('you cannot afford buying this assignment!');
+            const ErrorMessage2 = document.querySelector('#ErrorMessage4');
+            ErrorMessage2.classList.remove('hidden');
+            setTimeout(() => {
+                ErrorMessage2.classList.add('hidden');
+            }, 1500);
+        }else if (response.alreadyIn){
+            SuccessCurrent = false;
+            console.log('you are already in a lecture, finish it first!');
+            const ErrorMessage2 = document.querySelector('#ErrorMessage3');
+            ErrorMessage2.classList.remove('hidden');
+            setTimeout(() => {
+                ErrorMessage2.classList.add('hidden');
+            }, 1500);
+        }
+    }).catch(err => {
+        console.log(err)
+    })
+
+    setTimeout(() => {
+        Debounce = false;
+    }, 4000);
 }
 
-let Debounce = false;
 async function BuyLecture(){
     if (Debounce == true){
         return
@@ -47,7 +90,6 @@ async function BuyLecture(){
     const LectureNameInput = document.querySelector('.LectureNameModal').textContent;
     const LecturePriceInput = document.querySelector('.LecturePriceModal').textContent;
     const EstimatedTimeInput = document.querySelector('.LectureEstimatedModal').textContent;
-    const RemainingTimeInput = document.querySelector('.LectureRemainingModal').textContent;
     var SuccessCurrent = false;
 
     // Validate that the balance equals or bigger than the lecture price
