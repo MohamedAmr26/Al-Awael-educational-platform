@@ -15,6 +15,25 @@ function OpenBuyModal(Name, Price, EstimatedTime){
         modal.classList.add('hidden');
     }
 }
+function OpenBuyModalAssignment(Name, Price, EstimatedTime){
+    const modal = document.querySelector('#AssignmentModal');
+    const LectureNameInput = document.querySelector('.AssignmentNameModal');
+    const LecturePriceInput = document.querySelector('.AssignmentPriceModal');
+    const EstimatedTimeInput = document.querySelector('.AssignmentLengthModal');
+
+    if (modal.classList.contains('hidden')){
+        modal.classList.remove('hidden');
+        LectureNameInput.textContent = Name;
+        LecturePriceInput.textContent = Price + ' جنية';
+        EstimatedTimeInput.textContent = EstimatedTime;
+    }else{
+        modal.classList.add('hidden');
+    }
+}
+
+function BuyAssignment(){
+    
+}
 
 let Debounce = false;
 async function BuyLecture(){
