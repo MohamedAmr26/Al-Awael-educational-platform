@@ -41,6 +41,10 @@ hbs.registerHelper('formatDate', function(date) {
 hbs.registerHelper('getObjectKey', function(obj){
     return Object.keys(obj);
 });
+hbs.registerHelper('filter', function(obj){
+    const newObj = obj.filter((ele) => {return typeof ele === 'object'})
+    return newObj;
+});
 hbs.registerHelper('count', function(obj){
     return Object.keys(obj).length;
 })
@@ -63,6 +67,9 @@ hbs.registerHelper('colorSelected', function (obj) {
     })    
     return newAnchorTags.join(" ").split(",");
 });
+hbs.registerHelper('json',function(obj) {
+    return new hbs.SafeString(JSON.stringify(obj))
+}) 
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);

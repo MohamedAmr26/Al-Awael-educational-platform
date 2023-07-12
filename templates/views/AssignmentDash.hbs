@@ -8,16 +8,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
     <title>اختبار - منصة الأوائل التعليمية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
 </head>
 <body>
-    <div class="Main relative min-h-screen flex justify-center">
+    <div class="Main relative min-h-screen flex justify-center overflow-hidden">
         <div class="logo bg-[url('/Assets/LogoImages/Logo.png')] bg-center bg-no-repeat bg-contain h-[110px] w-[110px] fixed left-2 top-2 z-20"></div>
         <div class="board z-10 justify-center flex self-center min-w-[85%] max-w-[95vw] min-h-[78vh] max-h-fit bg-white rounded-[20px] relative" style="box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);">
             <section class="assignmentBoard flex-wrap font-family-Cairo w-[95%] h-full self-center flex justify-around items-center p-2">
-                <div class="w-[35em] h-[10em] md:h-[20em] lg:h-[20em] xl:h-[20em] bg-center bg-no-repeat bg-contain" style="background-image: url('Assets/Vectors/background1.png');"></div>
-                <div class="assignmentData text-right space-y-3 flex flex-col" dir="rtl">
+                <div class="w-[35em] h-[10em] md:h-[20em] lg:h-[20em] xl:h-[20em] bg-center bg-no-repeat bg-contain animate__animated animate__fadeInDown" style="background-image: url('Assets/Vectors/background1.png');"></div>
+                <div class="assignmentData text-right space-y-3 flex flex-col animate__animated animate__fadeInLeft" dir="rtl">
                     <h1 class="font-bold text-[2em] lg:text-[4em] xl:text-[4em] mb-10">عنوان الامتحان</h1>
                     <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">1:30:00</span></h2>
                     <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-gray-500">22 سؤال</span></h2>
@@ -30,7 +31,7 @@
                     </div>
                     <br><br>
                 </div>
-                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
+                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500 animate__animated animate__fadeIn animate__delay-1s" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
             </section>
             <section class="hidden ExamFinishedBoard font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                 <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
@@ -49,7 +50,7 @@
                 </div>
                 <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="background-image: url('Assets/Vectors/background2.png');"></div>
                 <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background2.png');"></div>
-                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
+                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500 animate__animated animate__fadeIn animate__delay-1s" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
             </section>
             <section class="hidden ExamFinishedBoard2 font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                 <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
@@ -68,7 +69,7 @@
                 </div>
                 <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="background-image: url('Assets/Vectors/background3.png');"></div>
                 <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background3.png');"></div>
-                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
+                <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500 animate__animated animate__fadeIn animate__delay-1s" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
             </section>
         </div>
         <svg class="absolute top-0 right-0" width="610" height="573" viewBox="0 0 610 573" fill="none" xmlns="http://www.w3.org/2000/svg">

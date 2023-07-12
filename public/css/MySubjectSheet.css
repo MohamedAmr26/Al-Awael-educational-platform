@@ -37,16 +37,20 @@ nav[class="fixed w-full z-50 "]{
 }
 
 @keyframes slide {
-    0%{height: 0;}
-    100%{height: 100%}
+    0%{transform: scaleY(0) translateX(-50%) translateY(-100%); opacity: 0;}
+    100%{transform: scaleY(1) translateX(-50%) translateY(0); opacity: 1;}
 }
 @keyframes ReturningAnim {
-    0%{height: 100%;}
-    100%{height: 0}
+    0%{transform: scaleY(1) translateX(-50%) translateY(0); opacity: 1;}
+    100%{transform: scaleY(0) translateX(-50%) translateY(-100%); opacity: 0;}
 }
-
+.LectureContent, .AssignmentContent{
+    transition: .2s all;
+    height: fit-content;
+    transform: translate(-50%, -100%);
+}
 .SliderAnimation{
-    animation: .2s ease-out slide both;
+    animation: .2s ease-in-out slide both;
 }
 
 .ReturningAnim{
@@ -59,4 +63,16 @@ nav[class="fixed w-full z-50 "]{
     content: "جنية";
     position: absolute;
     font-size: .5em;
+}
+.Assignment::after, .Lecture::after{
+    position: absolute;
+    z-index: 1;
+    content: '';
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 98%;
+    height: 90%;
+    border-radius: inherit;
+    border: .5px solid rgba(0, 0, 0, .25);
 }

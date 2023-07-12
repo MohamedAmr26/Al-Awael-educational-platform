@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
-    <title>{{locals.SubjectName}} - منصة الأوائل التعليمية</title>
+    <title>{{SubjectName}} - منصة الأوائل التعليمية</title>
     <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
     <link rel="stylesheet" href="css/MySubjectSheet.css">
@@ -19,7 +19,7 @@
         <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance">{{WalletBalance}}</span></h1>
     </div>
 
-<div class="relative z-10 hidden" id="modal" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+<div class="relative z-20 hidden" id="modal" aria-labelledby="modal-title" role="dialog" aria-modal="true">
   <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
 
   <div class="fixed inset-0 z-10 overflow-y-auto font-family-Cairo">
@@ -70,22 +70,40 @@
             </nav>
             <div class="LecturesHolder flex flex-col gap-y-5 overflow-y-scroll p-0 lg:pl-20 xl:pl-20 w-full md:w-fit lg:w-fit xl:w-fit self-center md:self-end">
                 {{#if Lectures}}
-                    {{#each Lectures}}
-                        <div class="Lecture p-0 justify-between rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex flex-col md:flex-row-reverse lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
-                            <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.LectureName}}</h1>
-                            <div class="self-end">
+                    {{#each (filter Lectures)}}
+                        <div class="Lecture relative p-0 justify-between rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex flex-col md:flex-row-reverse lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
+                            <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.LectureName}}&nbsp;&nbsp;<i class="fa-solid fa-chalkboard-user text-xl"></i></h1>
+                            <div class="self-end z-10">
                                 <button id="CaretButton" class="focus:outline-none rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 self-center h-10 w-10" onclick="OpenContent(this, {{@index}})"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
                                 <button class="BuyButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}')">شراء الحصة</button>
                                 <button class="BoughtButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/mySubjects/lecture/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.LectureName}}`">أكمل الدراسة</button>
                                 <button class="HomeworkButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/mySubjects/lecture/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.LectureName}}`">أكمل الواجب</button>
                             </div>
+                            <div class="LectureContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
+                                {{#each (getObjectKey this.LectureContent)}}
+                                    <h1 class="my-2 hidden">{{this}}</h1>
+                                {{/each}}
+                                <h1 class="my-2 hidden text-red-600">الواجب: {{count this.LectureHomework}} أسئلة</h1>
+                                <h1 class="my-2 hidden text-red-600">مدة الحصة المتوقعة: {{this.EstimatedTime}}</h1>
+                            </div>
                         </div>
-                        <div class="LectureContent bg-gray-200 text-right text-lg h-fit -mt-5 p-4 hidden">
-                            {{#each (getObjectKey this.LectureContent)}}
-                                <h1 class="my-2 hidden">{{this}}</h1>
-                            {{/each}}
-                            <h1 class="my-2 hidden text-red-600">الواجب: {{count this.LectureHomework}} أسئلة</h1>
-                            <h1 class="my-2 hidden text-red-600">مدة الحصة المتوقعة: {{this.EstimatedTime}}</h1>
+                    {{/each}}
+                {{/if}}
+                {{#if Assignments}}
+                    {{#each Assignments}}
+                        <div class="Assignment relative p-0 justify-between rounded-lg lg:py-6 xl:py-6 lg:px-4 xl:px-4 bg-[#D8D8D8] flex flex-col md:flex-row-reverse lg:flex-row-reverse xl:flex-row-reverse text-xl font-bold">
+                            <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.AssignmentName}}&nbsp;&nbsp;<i class="fa-solid fa-laptop-file text-xl"></i></h1>
+                            <div class="self-end z-10">
+                                <button id="CaretButton" class="focus:outline-none rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 self-center h-10 w-10" onclick="OpenContent(this, {{@index}}, true)"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
+                                <button class="BuyButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}')">شراء الأمتحان</button>
+                                <button class="BoughtButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/mySubjects/lecture/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.LectureName}}`">أكمل الامتحان</button>
+                            </div>
+                            <div class="AssignmentContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
+                                <h1 class="my-2 hidden font-bold text-gray-600">عدد الاسئلة: <span class="font-normal text-red-600">{{count this.AssignmentContent}} سؤال</span></h1>
+                                <h1 class="my-2 hidden font-bold text-gray-600">مدة الامتحان: <span class="font-normal text-red-600">{{this.AssignmentLength}}</span></h1>
+                                <h1 class="my-2 hidden font-bold text-gray-600">أقل تقييم: <span class="font-normal text-green-500">%50</span></h1>
+                                <h1 class="my-2 hidden font-bold text-gray-600">عدد المحاولات: <span class="font-normal text-green-500">3</span></h1>
+                            </div>
                         </div>
                     {{/each}}
                 {{/if}}
@@ -99,4 +117,27 @@
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="js/GetUserDataFromToken.js"></script>
     <script src="js/routes/Subjects/LectureBuying.js"></script>
+    <script>
+        function Rearrange(){
+            const Lectures = {{json Lectures}};
+            const Assignments = {{json Assignments}};
+            const lecturesContainer = document.querySelector('.LecturesHolder');
+
+            let assignmentsCounter = [];
+
+            Lectures.map((ele, index) => {
+                if (typeof(ele) !== "object"){
+                    assignmentsCounter.push(index);
+                }
+            })
+
+            assignmentsCounter.forEach((ele, i) => {
+                const referenceElement = lecturesContainer.children[ele];
+                let sameInAssign = document.querySelectorAll('.Assignment')[i];
+
+                lecturesContainer.insertBefore(sameInAssign, referenceElement);
+            })
+        }
+        Rearrange()
+    </script>
 </body>

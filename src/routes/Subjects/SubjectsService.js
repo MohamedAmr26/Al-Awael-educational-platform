@@ -86,8 +86,10 @@ router.get('/:subjectID', checkToken, async (req, res) => {
                     if (Object.keys(RequiredSubjects.Subjects)[i] === subjectID){
                         const SubjectCollection = Subjects_Database.collection(subjectID);
                         const TeacherObject = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
-
-                        const Lectures = await SubjectCollection.find({}).toArray();
+                        let counting = -1;
+                        function count(){counting+=1; return counting;}
+                        const Lectures = (await SubjectCollection.find({}).toArray()).map((ele, index) => {return ele.AssignmentName? index : ele });
+                        const Assignments = (await SubjectCollection.find({}).toArray()).filter((ele) => {return !ele.LectureName});
                         const WalletBalance = UserData.WalletBalance;
                         
                         res.render('SubjectPage.hbs', {
@@ -95,6 +97,7 @@ router.get('/:subjectID', checkToken, async (req, res) => {
                                 TeacherName: TeacherObject[0].Name,
                                 TeacherDescription: TeacherObject[0].JobDescription,
                                 Lectures,
+                                Assignments,
                                 WalletBalance
                             });
                         break;
