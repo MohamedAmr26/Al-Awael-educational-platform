@@ -732,10 +732,6 @@ video {
   z-index: 20;
 }
 
-.z-30 {
-  z-index: 30;
-}
-
 .z-40 {
   z-index: 40;
 }
@@ -925,6 +921,10 @@ video {
 
 .mr-\[30px\] {
   margin-right: 30px;
+}
+
+.mr-\[35px\] {
+  margin-right: 35px;
 }
 
 .mr-auto {
@@ -1242,6 +1242,11 @@ video {
 
 .min-h-\[80\%\] {
   min-height: 80%;
+}
+
+.min-h-fit {
+  min-height: -moz-fit-content;
+  min-height: fit-content;
 }
 
 .min-h-full {
@@ -2629,6 +2634,11 @@ video {
   border-style: none;
 }
 
+.border-\[\#1B203D\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(27 32 61 / var(--tw-border-opacity));
+}
+
 .border-black {
   --tw-border-opacity: 1;
   border-color: rgb(0 0 0 / var(--tw-border-opacity));
@@ -2657,6 +2667,10 @@ video {
 .border-white {
   --tw-border-opacity: 1;
   border-color: rgb(255 255 255 / var(--tw-border-opacity));
+}
+
+.border-opacity-50 {
+  --tw-border-opacity: 0.5;
 }
 
 .bg-\[\#1B203D\] {
@@ -2775,11 +2789,6 @@ video {
 .bg-red-200 {
   --tw-bg-opacity: 1;
   background-color: rgb(254 202 202 / var(--tw-bg-opacity));
-}
-
-.bg-red-400 {
-  --tw-bg-opacity: 1;
-  background-color: rgb(248 113 113 / var(--tw-bg-opacity));
 }
 
 .bg-red-50 {
@@ -3027,6 +3036,10 @@ video {
   padding: 1.5rem;
 }
 
+.p-7 {
+  padding: 1.75rem;
+}
+
 .p-\[10px\] {
   padding: 10px;
 }
@@ -3125,6 +3138,11 @@ video {
   padding-bottom: 0.375rem;
 }
 
+.py-10 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
 .py-12 {
   padding-top: 3rem;
   padding-bottom: 3rem;
@@ -3177,6 +3195,10 @@ video {
 
 .pb-12 {
   padding-bottom: 3rem;
+}
+
+.pb-20 {
+  padding-bottom: 5rem;
 }
 
 .pb-3 {
@@ -3320,11 +3342,6 @@ video {
 
 .text-5xl {
   font-size: 3rem;
-  line-height: 1;
-}
-
-.text-6xl {
-  font-size: 3.75rem;
   line-height: 1;
 }
 
@@ -4386,6 +4403,11 @@ video {
     overflow: hidden;
   }
 
+  .md\:px-10 {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
   .md\:px-4 {
     padding-left: 1rem;
     padding-right: 1rem;
@@ -4553,6 +4575,10 @@ video {
     min-width: 60vw;
   }
 
+  .lg\:max-w-\[20\%\] {
+    max-width: 20%;
+  }
+
   .lg\:max-w-\[30\%\] {
     max-width: 30%;
   }
@@ -4674,10 +4700,6 @@ video {
 
   .lg\:text-\[3\.5em\] {
     font-size: 3.5em;
-  }
-
-  .lg\:text-\[4em\] {
-    font-size: 4em;
   }
 
   .lg\:text-\[7em\] {
@@ -4802,6 +4824,10 @@ video {
     min-width: 60vw;
   }
 
+  .xl\:max-w-\[20\%\] {
+    max-width: 20%;
+  }
+
   .xl\:max-w-\[30\%\] {
     max-width: 30%;
   }
@@ -4900,10 +4926,6 @@ video {
 
   .xl\:text-\[3\.5em\] {
     font-size: 3.5em;
-  }
-
-  .xl\:text-\[4em\] {
-    font-size: 4em;
   }
 
   .xl\:text-\[7em\] {

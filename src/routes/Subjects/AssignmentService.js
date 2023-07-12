@@ -43,8 +43,47 @@ function TranslateGrade(Grade){
             break;
     }
 }
-router.get('/assignmentExercise', checkToken, async (req, res) => {
-    res.render('AssignmentExercise.hbs')
+
+async function assignChecking(req, res, next){
+    const {Grade, phoneNumber} = req.userData;
+    const TranslatedGrade = TranslateGrade(Grade);
+    const {SubjectID, AssignmentName} = req.params;
+
+    if (SubjectID.slice(0, 2) === TranslatedGrade){
+        if ((await Subjects_Database.listCollections().toArray()).map(c => c.name).includes(SubjectID)){
+            
+            try{
+                const BoughtAssignments = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}});
+                if (BoughtAssignments){
+                    const assignmentDocument = await Subjects_Database.collection(SubjectID).findOne({AssignmentName: {$eq: AssignmentName}});
+                    req.done = true;
+                    req.assignmentDocument = assignmentDocument;
+                    next();
+                }else{
+                    res.sendFile(path.join(publicDirectory, '404Page.html'));
+                    next();
+                }
+            }catch{
+                res.sendFile(path.join(publicDirectory, '404Page.html'));
+                next();
+            }
+        }else{
+            res.sendFile(path.join(publicDirectory, '404Page.html'));
+            next();
+        }
+    }else{
+        res.sendFile(path.join(publicDirectory, '404Page.html'));
+        next();
+    }
+}
+router.get('/:SubjectID/:AssignmentName/exercise', checkToken, assignChecking, async (req, res) => {
+    const {Grade, phoneNumber} = req.userData;
+    const TranslatedGrade = TranslateGrade(Grade);
+    const {SubjectID, AssignmentName} = req.params;
+
+    if (req.done){
+        res.render('AssignmentExercise.hbs',{AssignmentName});
+    }
 })
 
 router.get('/checkAfford/:SubjectID/:AssignmentName', checkToken, async (req, res) => {
@@ -114,37 +153,28 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
         res.send(err).status(500);
     }
 })
-router.get('/:SubjectID/:AssignmentName', checkToken, async (req, res) => {
+router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req, res) => {
     const {Grade, phoneNumber} = req.userData;
     const TranslatedGrade = TranslateGrade(Grade);
     const {SubjectID, AssignmentName} = req.params;
 
-    if (SubjectID.slice(0, 2) === TranslatedGrade){
-        if ((await Subjects_Database.listCollections().toArray()).map(c => c.name).includes(SubjectID)){
-            
-            try{
-                const BoughtAssignments = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}});
-                if (BoughtAssignments){
-                    const assignmentDocument = await Subjects_Database.collection(SubjectID).findOne({AssignmentName: {$eq: AssignmentName}});
+    if (req.done){
+        res.render('AssignmentDash.hbs', {
+            AssignmentName,
+            AssignmentLength: assignmentDocument.AssignmentLength,
+            QuestionsNumber: Object.keys(assignmentDocument.AssignmentContent).length,
+            TriesNumber: assignmentDocument.TriesNumber,
+            MinimumRate: assignmentDocument.MinimumRate
+        });
+    }
+})
+router.get('/:SubjectID/:AssignmentName/loadAssignment', checkToken, assignChecking, async (req, res) => {
+    const {Grade, phoneNumber} = req.userData;
+    const TranslatedGrade = TranslateGrade(Grade);
+    const {SubjectID, AssignmentName} = req.params;
 
-                    res.render('AssignmentDash.hbs', {
-                        AssignmentName,
-                        AssignmentLength: assignmentDocument.AssignmentLength,
-                        QuestionsNumber: Object.keys(assignmentDocument.AssignmentContent).length,
-                        TriesNumber: assignmentDocument.TriesNumber,
-                        MinimumRate: assignmentDocument.MinimumRate
-                    });
-                }else{
-                    res.sendFile(path.join(publicDirectory, '404Page.html'));
-                }
-            }catch{
-                res.sendFile(path.join(publicDirectory, '404Page.html'));
-            }
-        }else{
-            res.sendFile(path.join(publicDirectory, '404Page.html'));
-        }
-    }else{
-        res.sendFile(path.join(publicDirectory, '404Page.html'));
+    if (req.done){
+        res.send({assignmentDocument: req.assignmentDocument});
     }
 })
 
