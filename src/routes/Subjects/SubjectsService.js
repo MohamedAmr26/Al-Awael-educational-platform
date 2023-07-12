@@ -86,19 +86,18 @@ router.get('/:subjectID', checkToken, async (req, res) => {
                     if (Object.keys(RequiredSubjects.Subjects)[i] === subjectID){
                         const SubjectCollection = Subjects_Database.collection(subjectID);
                         const TeacherObject = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
-                        let counting = -1;
-                        function count(){counting+=1; return counting;}
                         const Lectures = (await SubjectCollection.find({}).toArray()).map((ele, index) => {return ele.AssignmentName? index : ele });
                         const Assignments = (await SubjectCollection.find({}).toArray()).filter((ele) => {return !ele.LectureName});
                         const WalletBalance = UserData.WalletBalance;
-                        
+
                         res.render('SubjectPage.hbs', {
                                 SubjectName: Object.values(RequiredSubjects.Subjects)[i],
                                 TeacherName: TeacherObject[0].Name,
                                 TeacherDescription: TeacherObject[0].JobDescription,
                                 Lectures,
                                 Assignments,
-                                WalletBalance
+                                WalletBalance,
+                                videoID: '73ae9335-d071-491e-91f4-e35f4e7af970'
                             });
                         break;
                     }else if(Object.keys(RequiredSubjects.Subjects)[i] !== subjectID && i+1 === Object.values(RequiredSubjects.Subjects).length){

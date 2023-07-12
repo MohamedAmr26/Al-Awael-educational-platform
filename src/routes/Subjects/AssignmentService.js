@@ -43,6 +43,9 @@ function TranslateGrade(Grade){
             break;
     }
 }
+router.get('/assignmentExercise', checkToken, async (req, res) => {
+    res.render('AssignmentExercise.hbs')
+})
 
 router.get('/checkAfford/:SubjectID/:AssignmentName', checkToken, async (req, res) => {
     const {SubjectID, AssignmentName} = req.params;

@@ -79,7 +79,7 @@
 
     <h1 class="font-family-Cairo text-[1.7em] text-center font-bold text-black textShadow block md:hidden lg:hidden xl:hidden pt-32">{{LectureName}}</h1>
 
-    <div class="LectureContent text-right fixed z-[9] font-family-Cairo min-w-[30vw] max-w-fit left-[100%] mt-24 h-[89.6vh] flex flex-col bg-[#272C48] items-end top-0">
+    <div class="LectureContent overflow-y-scroll text-right fixed z-[9] font-family-Cairo min-w-[30vw] max-w-fit left-[100%] mt-24 h-[89.6vh] flex flex-col bg-[#272C48] items-end top-0">
         {{#each LectureContent}}
             <div class="hidden IDHolders" index="{{@index}}" videoID="{{this}}"></div>
         {{/each}}
