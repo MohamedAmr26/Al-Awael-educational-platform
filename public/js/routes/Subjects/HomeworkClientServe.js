@@ -3,7 +3,7 @@ const subjectID = location.href.split('/')[5];
 const LectureName = decodeURIComponent(location.href.split('/')[6]);
 
 // fetch call to the server to get homework data response
-fetch(`${location.origin}/mySubjects/lecture/loadHomework?token=${tokenCookie}&subjectID=${subjectID}&LectureName=${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
+fetch(`${location.origin}/mySubjects/lecture/loadHomework?subjectID=${subjectID}&LectureName=${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
     if (response){
         LoadOnPage(response);
         Object.keys(response.Homework).forEach((current, index) => {

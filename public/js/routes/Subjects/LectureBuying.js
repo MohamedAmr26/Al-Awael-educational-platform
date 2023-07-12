@@ -93,24 +93,35 @@ async function BuyLecture(){
     var SuccessCurrent = false;
 
     // Validate that the balance equals or bigger than the lecture price
-    if (Number(WalletBalance) >= Number(LecturePrice)){
-        // Validate that the user don't have any current lecture
-        await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}&token=${getCookie('token')}`, {method:"GET"}).then(response => response.json()).then(response =>{
-            if (response.success){
-                SuccessCurrent = true;
-            }else if (response.fail){
-                SuccessCurrent = false;
-                console.log('you are already in a lecture, finish it first!');
-                const ErrorMessage2 = document.querySelector('#ErrorMessage2');
-                ErrorMessage2.classList.remove('hidden');
-                setTimeout(() => {
-                    ErrorMessage2.classList.add('hidden');
-                }, 1500);        
-            }
-        }).catch(err => {
-            console.log(err)
-        })
-
+    await fetch(`${location.origin}/mySubjects/lecture/checkAfford/${location.href.split('/')[4]}/${encodeURIComponent(LectureNameInput)}`, {method:"GET"}).then(response => response.json()).then(async response =>{
+        if (response.success){
+            //Validate that the user don't have any current lecture
+            await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}`, {method:"GET"}).then(response => response.json()).then(response =>{
+                if (response.success){
+                    SuccessCurrent = true;
+                    continueProccessing();
+                }else if (response.fail){
+                    SuccessCurrent = false;
+                    console.log('you are already in a lecture, finish it first!');
+                    const ErrorMessage2 = document.querySelector('#ErrorMessage2');
+                    ErrorMessage2.classList.remove('hidden');
+                    setTimeout(() => {
+                        ErrorMessage2.classList.add('hidden');
+                    }, 1500);
+                }
+            })
+        }else{
+            const ErrorMessage = document.querySelector('#ErrorMessage');
+            ErrorMessage.classList.remove('hidden');
+            setTimeout(() => {
+                ErrorMessage.classList.add('hidden');
+            }, 1500);
+        }
+    }).catch(err => {
+        console.log(err)
+    })
+    
+    async function continueProccessing(){
         if (SuccessCurrent === true){
             modal.classList.add('hidden');
 
@@ -138,14 +149,8 @@ async function BuyLecture(){
                 }).catch(err => {
                     modal.classList.add('hidden');
                 })
-            })    
+            })
         }
-    }else{
-        const ErrorMessage = document.querySelector('#ErrorMessage');
-        ErrorMessage.classList.remove('hidden');
-        setTimeout(() => {
-            ErrorMessage.classList.add('hidden');
-        }, 1500);
     }
 
     setTimeout(() => {

@@ -8,10 +8,13 @@ const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollecti
 require('dotenv').config();
 const cookieParser = require('cookie-parser');
 
-function checkToken(req, res, next){
+async function checkToken(req, res, next){
     try{
         const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
         req.decoded = stringifiedToken;
+        // Optional (Get user data)
+        req.userData = await AccountsCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+
         next();
     }catch{
         res.redirect('/mySubjects');
@@ -46,33 +49,32 @@ async function checkLecture(req, res, next){
     }
 }
 
+router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) => {
+    const {SubjectID, LectureName} = req.params;
+    const {WalletBalance} = req.userData;
+    const subjectCollection = Subjects_Database.collection(SubjectID);
+
+    try{
+        const lecture = await subjectCollection.findOne({LectureName: {$eq: LectureName}});
+        if (lecture){
+            if (lecture.LecturePrice <= WalletBalance){
+                res.send({success: true});
+            }else{
+                res.send({fail: true})
+            }
+        }else{
+            res.status(404);
+        }
+    }catch(err){
+        res.send(err).status(500);
+    }
+})
+
 router.get('/homeWorkReport', (req, res) => {
     const AnswersCorrection = req.query.AnswersCorrection;
     const UnmarkedAnswers = req.query.UnmarkedAnswers;
     
     res.render('HomeworkPageReport.hbs');
-})
-
-router.get('/:subjectID/:LectureName', checkToken, checkLecture, async (req, res) => {
-    const subjectID = req.params.subjectID;
-    const LectureName = req.params.LectureName;
-    const SubjectCollection = Subjects_Database.collection(subjectID);
-    if (req.result === "homeworkMode"){
-        res.render('HomeworkPage.hbs', {LectureName})
-    }else if(req.result === "watchingMode"){
-        // Get lecture content from the database
-        const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
-        if (LectureDocument){
-            res.render('LecturePage.hbs', {
-                LectureContent: LectureDocument.LectureContent,
-                LectureName
-            });
-        }else{
-            res.status(500).send({err: 'cannot find the lecture!'});
-        }
-    }else{
-        res.redirect('/');
-    }
 })
 
 router.get('/loadRemainingTime', async (req, res) => {
@@ -131,7 +133,7 @@ router.post('/', async (req, res) => {
 router.get('/loadHomework', async (req, res) => {
     const subjectID = req.query.subjectID;
     const LectureName = req.query.LectureName;
-    const token = req.query.token;
+    const token = req.cookies.token;
 
     // Decode the token, catch any error to know whether token is right or not
     // List subjects collections and check if the subjectID query is available between the collections
@@ -185,7 +187,7 @@ router.put('/loadHomework', checkToken, async (req, res) => {
 })
 
 router.get('/checkCurrentLecture', async (req, res) => {
-    const token = req.query.token;
+    const token = req.cookies.token;
     const lectureName = req.query.LectureName;
     const stringifiedToken = await getUserDataFromToken(token);
     if (stringifiedToken.error) {return res.status(401).send(' ,refresh and try again!');}
@@ -212,6 +214,28 @@ router.get('/toHomework', async (req, res) => {
         res.send({success: true});
     }else{
         res.send({error: true});
+    }
+})
+
+router.get('/:subjectID/:LectureName', checkToken, checkLecture, async (req, res) => {
+    const subjectID = req.params.subjectID;
+    const LectureName = req.params.LectureName;
+    const SubjectCollection = Subjects_Database.collection(subjectID);
+    if (req.result === "homeworkMode"){
+        res.render('HomeworkPage.hbs', {LectureName})
+    }else if(req.result === "watchingMode"){
+        // Get lecture content from the database
+        const LectureDocument = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
+        if (LectureDocument){
+            res.render('LecturePage.hbs', {
+                LectureContent: LectureDocument.LectureContent,
+                LectureName
+            });
+        }else{
+            res.status(500).send({err: 'cannot find the lecture!'});
+        }
+    }else{
+        res.redirect('/');
     }
 })
 
