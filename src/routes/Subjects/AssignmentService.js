@@ -168,6 +168,26 @@ router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req
         });
     }
 })
+router.get('/getButtonSort', checkToken, async (req, res) => {
+    const {Grade, phoneNumber} = req.userData;
+    const {SubjectID} = req.query;
+    let ButtonSort = [];
+    const SubjectCollection = Subjects_Database.collection(SubjectID);
+    const Assignments = (await SubjectCollection.find({}).toArray()).filter((ele) => {return ele.AssignmentName});
+
+    Assignments.forEach(async (ele, x) => {
+        const boughtOrNot = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: Assignments[x].AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: false}});
+        if (boughtOrNot){
+            ButtonSort.push("Bought");
+        }else{
+            ButtonSort.push("Buy");
+        }
+
+        if (x+1 === Assignments.length){
+            res.send({ButtonSort});
+        }
+    })
+})
 router.get('/:SubjectID/:AssignmentName/loadAssignment', checkToken, assignChecking, async (req, res) => {
     const {Grade, phoneNumber} = req.userData;
     const TranslatedGrade = TranslateGrade(Grade);

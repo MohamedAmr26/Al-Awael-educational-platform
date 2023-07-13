@@ -181,18 +181,44 @@ async function BuyLecture(){
                     }
                 }
                 for (let y = 0; y < response.ButtonSort.length; y++){
-                    if (response.ButtonSort[y] == "Buy"){
+                    if (response.ButtonSort[y] == "Buy" && BuyButtons[y]){
                         BuyButtons[y].classList.remove('hidden');
-                    }else if(response.ButtonSort[y] == "Bought"){
+                    }else if(response.ButtonSort[y] == "Bought" && BoughtButtons[y]){
                         BoughtButtons[y].classList.remove('hidden');
                     }
-                    else if (response.ButtonSort[y] == "Homework"){
+                    else if (response.ButtonSort[y] == "Homework" && HMButtons[y]){
                         HMButtons[y].classList.remove('hidden');
                     }
                 }
                 DeleteAll(BuyButtons);
                 DeleteAll(BoughtButtons);
                 DeleteAll(HMButtons);    
+            }
+        }).catch(err => {
+            console.log(err)
+            //location.href = "/mySubjects";
+        })
+        fetch(`${location.origin}/assignment/getButtonSort?SubjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            if (response.ButtonSort){
+                const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');
+                const BuyButtons = document.getElementsByClassName('BuyAssignmentButton');
+                
+                function DeleteAll(buttons){
+                    for (let z = 0; z < buttons.length; z++){
+                        if (buttons[z].classList.contains('hidden')){
+                            buttons[z].remove();
+                        }
+                    }
+                }
+                for (let y = 0; y < response.ButtonSort.length; y++){
+                    if (response.ButtonSort[y] == "Buy"){
+                        BuyButtons[y].classList.remove('hidden');
+                    }else{
+                        BoughtButtons[y].classList.remove('hidden');
+                    }
+                }
+                DeleteAll(BuyButtons);
+                DeleteAll(BoughtButtons);
             }
         }).catch(err => {
             console.log(err)
