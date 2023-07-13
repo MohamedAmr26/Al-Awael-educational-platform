@@ -161,10 +161,10 @@ router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req
     if (req.done){
         res.render('AssignmentDash.hbs', {
             AssignmentName,
-            AssignmentLength: assignmentDocument.AssignmentLength,
-            QuestionsNumber: Object.keys(assignmentDocument.AssignmentContent).length,
-            TriesNumber: assignmentDocument.TriesNumber,
-            MinimumRate: assignmentDocument.MinimumRate
+            AssignmentLength: req.assignmentDocument.AssignmentLength,
+            QuestionsNumber: Object.keys(req.assignmentDocument.AssignmentContent).length,
+            TriesNumber: req.assignmentDocument.TriesNumber,
+            MinimumRate: req.assignmentDocument.MinimumRate
         });
     }
 })
