@@ -210,7 +210,7 @@ async function BuyLecture(){
                         }
                     }
                 }
-                for (let y = 0; y < response.ButtonSort.length; y++){
+                for (let y = 0; y <= response.ButtonSort.length; y++){
                     if (response.ButtonSort[y] == "Buy"){
                         BuyButtons[y].classList.remove('hidden');
                     }else{
