@@ -6,6 +6,7 @@ const AssignmentName = decodeURIComponent(location.href.split('/')[5]);
 fetch(`${location.origin}/assignment/${subjectID}/${AssignmentName}/loadAssignment`, {method:"GET"}).then(response => response.json()).then(result =>{
     if (result.assignmentDocument){
         const response = result.assignmentDocument;
+
         LoadOnPage(response);
         Object.keys(response.AssignmentContent).forEach((current, index) => {
             return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
@@ -25,36 +26,21 @@ const Answers = document.querySelector('.Answers');
 const Answer = document.querySelector('.Answer');
 
 let ResponseGlobal = {};
-let AnswersCorrection = {
-};
 let UnmarkedAnswers = {
 
 };
 
 function LoadObjectsFromSessionStorage(){
-    if (sessionStorage.getItem('AnswersCorrection')){
-        sessionStorage.removeItem('AnswersCorrection');
-    }
     if (sessionStorage.getItem('UnmarkedAnswers')){
         sessionStorage.removeItem('UnmarkedAnswers');
     }    
     LoadText();
 }
 LoadObjectsFromSessionStorage();
-function GetCorrectAnswers(){
-    let counting = 0;
-    Object.values(AnswersCorrection).forEach((current) => {
-        if (current.Correct === true){
-            counting++;
-        }
-    })
-    return counting;
-}
 function LoadText(){
     if (!ResponseGlobal.AssignmentContent){return}
 }
 function AddObjectsIntoSessionStorage(){
-    sessionStorage.setItem('AnswersCorrection', JSON.stringify(AnswersCorrection));
     sessionStorage.setItem('UnmarkedAnswers', JSON.stringify(UnmarkedAnswers));    
     LoadText();
 }
@@ -106,18 +92,6 @@ function SetQuestion(Question, response, index){
             }
         })
         Answers.appendChild(newAnswer);
-
-        Object.values(AnswersCorrection).forEach((current, index) => {
-            if (current.Qindex === Answers.getAttribute('Qindex')){
-                if (newAnswer.childNodes.item(3).textContent === Object.keys(AnswersCorrection)[index]){
-                    newAnswer.childNodes.item(1).checked = true;
-                }
-                if (newAnswer.getAttribute('index') === Answers.getAttribute('cIndex')){
-                    newAnswer.classList.add('CorrectAnswer');
-                }
-                newAnswer.childNodes.item(1).setAttribute('disabled', '');
-            }
-        });
 
         newAnswer.childNodes.item(1).addEventListener('click', () => {
             Checked = true;
@@ -244,62 +218,62 @@ function getCookie(cname) {
 let Debounce = false;
 let submitDebounce = false;
 function Submit(){
-    if (submitDebounce == false && ResponseGlobal.AssignmentContent && AnswersCorrection){
+    if (submitDebounce == false && ResponseGlobal.AssignmentContent){
         submitDebounce = true;
         // Check that all questions are answered
         const answersNumber = Object.keys(ResponseGlobal.AssignmentContent).length;
-        const answersAnswered = Object.keys(AnswersCorrection).length;
+        const answersAnswered = Object.keys(UnmarkedAnswers).length;
         if (answersNumber === answersAnswered){
-            // Send request to the server to finish the lecture
-            const data = {
-                LectureName,
-                HomeworkScore: String(answersNumber) + '/' + String(GetCorrectAnswers())
-            }
-            
-            fetch(`${location.origin}/mySubjects/lecture/loadHomework`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
-                if (response){
-                    let HMAnswersCorrection = JSON.stringify(AnswersCorrection);
-                    let HMUnmarkedAnswers = JSON.stringify(UnmarkedAnswers);
-
-                    // Empty AnswersCorrection and UnmarkedAnswers objects
-                    AnswersCorrection = {};
-                    UnmarkedAnswers = {};
-                    sessionStorage.setItem('AnswersCorrection', '{}');
-                    sessionStorage.setItem('UnmarkedAnswers', '{}');
-                    
-                    Swal.fire({
-                        title: '<strong>!لقد أنهيت الحصة بنجاح</strong>',
-                        icon: 'success',
-                        html: `تقييم الواجب: <b>%${(parseInt(data.HomeworkScore.split('/')[1]) * 100)/parseInt(data.HomeworkScore.split('/')[0])}</b>`,
-                        showCloseButton: false,
-                        showCancelButton: true,
-                        focusConfirm: true,
-                        confirmButtonText:
-                            '<i class="fa fa-building-columns"></i> العودة لصفحة المادة',
-                        cancelButtonText: '<i class="fa fa-file-circle-check"></i> التقرير',
-                        allowOutsideClick: false                    
-                    }).then((result) => {
-                        if (result.isConfirmed === true){
-                            location.href = location.href.replace(location.href.split('/')[6], '').replace('/lecture', '');
-                        }else if(result.isConfirmed === false){
-                            window.open(`${location.origin}/mySubjects/lecture/homeWorkReport?AnswersCorrection=${HMAnswersCorrection}&UnmarkedAnswers=${HMUnmarkedAnswers}&ResponseGlobal=${JSON.stringify(ResponseGlobal)}`);
-                            location.href = location.href.replace(location.href.split('/')[6], '').replace('/lecture', '');
-                        }
-                    })
-                    document.querySelector('.CongratsSound').play();
-                }
-            }).catch(err => {
-                alert(err);
-            });
-            
+            finishLecture();
         }else{
-            document.querySelector('#ErrorMessage').classList.remove("hidden");
-            setTimeout(() => {
-                document.querySelector('#ErrorMessage').classList.add("hidden");
-            }, 4000);
+            Swal.fire({
+                title: 'لا يمكنك تسليم الأمتحان',
+                text: 'يجب حل جميع الأسئلة لتسليم الأمتحان',
+                icon: 'error',
+                allowOutsideClick: true
+            })        
         }
         setTimeout(() => {
             submitDebounce = false;
         }, 5000);
     }
+}
+
+function finishLecture(){
+    // send the assignment data to the backend
+    /* (backend) - 
+        5- make the link for the report, /assignment/report/jsonObject
+    */
+    let wrongAnswers = 0;
+    let AnswersCorrection = {
+    };
+    Object.keys(ResponseGlobal.AssignmentContent).forEach((ele, i) => {
+        const answers = Object.values(ResponseGlobal.AssignmentContent)[i];
+        Object.keys(answers).forEach((answer, x) => {
+            if (Object.keys(UnmarkedAnswers)[i] === Object.keys(answers)[x]){
+                AnswersCorrection[Object.keys(answers)[x]] = {Correct: Object.values(answers)[x], Qindex: i};
+                if (Object.values(answers)[x] === false){
+                    wrongAnswers+=1;
+                }
+            }
+        })
+    })
+    let newResponse = {Homework: ResponseGlobal.AssignmentContent, HomeworkImageURLs: ResponseGlobal.AssignmentContentImageURLs};
+
+    var expirationDate = new Date();
+    expirationDate.setDate(expirationDate.getDate() + 1);
+    console.log(newResponse)
+    document.cookie = `GlobalResponse=${JSON.stringify(newResponse)}; expires=` + expirationDate.toUTCString() + "; path=/"
+    document.cookie = `AnswersCorrection=${JSON.stringify(AnswersCorrection)}; expires=` + expirationDate.toUTCString() + "; path=/"
+    document.cookie = `UnmarkedAnswers=${JSON.stringify(UnmarkedAnswers)}; expires=` + expirationDate.toUTCString() + "; path=/"
+
+    let ScoreFormat = Object.keys(ResponseGlobal.AssignmentContent).length + '&' + (Object.keys(ResponseGlobal.AssignmentContent).length-wrongAnswers);
+    fetch(`${location.origin}/assignment/${subjectID}/${AssignmentName}/${ScoreFormat}/sendResult`, {method:"GET"}).then(response => response.json()).then(result =>{
+        if (result.success){
+            canAsk = false;
+            location.href = `/assignment/${subjectID}/${encodeURIComponent(AssignmentName)}/${ScoreFormat}/result`;
+        }
+    }).catch(err => {
+        alert(err + ", refresh the page and try again!");
+    });
 }

@@ -226,7 +226,7 @@ function MarkQuestion(){
                 // Wrong answer
                 current.classList.add('WrongAnswer');
                 if (current.classList.contains('selected')){
-                    AnswersCorrection[current.childNodes.item(3).textContent] = {Correct: false, Qindex: Answers.getAttribute('Qindex')};            }
+                    AnswersCorrection[current.childNodes.item(3).textContent] = {Correct: false, Qindex: Answers.getAttribute('Qindex')};}
                 }
             current.childNodes.item(1).setAttribute('disabled', '');
         })
@@ -328,7 +328,7 @@ function Submit(){
                     Swal.fire({
                         title: '<strong>!لقد أنهيت الحصة بنجاح</strong>',
                         icon: 'success',
-                        html: `تقييم الواجب: <b>%${(parseInt(data.HomeworkScore.split('/')[1]) * 100)/parseInt(data.HomeworkScore.split('/')[0])}</b>`,
+                        html: `تقييم الواجب: <b>%${Math.floor((parseInt(data.HomeworkScore.split('/')[1]) * 100)/parseInt(data.HomeworkScore.split('/')[0]))}</b>`,
                         showCloseButton: false,
                         showCancelButton: true,
                         focusConfirm: true,

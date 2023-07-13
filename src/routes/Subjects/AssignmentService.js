@@ -82,7 +82,17 @@ router.get('/:SubjectID/:AssignmentName/exercise', checkToken, assignChecking, a
     const {SubjectID, AssignmentName} = req.params;
 
     if (req.done){
-        res.render('AssignmentExercise.hbs',{AssignmentName});
+        const BoughtAssignments = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$eq: '0/0'}});
+        if (BoughtAssignments){
+            res.render('AssignmentExercise.hbs',{AssignmentName});
+        }else{
+            const BoughtAssignments2 = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$ne: '0/0'}});
+            if (BoughtAssignments2){
+                res.redirect(`/assignment/${SubjectID}/${AssignmentName}/${BoughtAssignments2.AssignmentScore.split('/').join('&')}/result`)
+            }else{
+                res.sendFile(path.join(publicDirectory, '404Page.html'));
+            }
+        }
     }
 })
 
@@ -141,7 +151,9 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
                     AssignmentCollection: SubjectID,
                     AssignmentLength: assignmentDocument.AssignmentLength,
                     AssignmentFinished: false,
-                    AssignmentScore: '0/0'
+                    AssignmentScore: '0/0',
+                    TriesNumber: 0,
+                    MinimumRate: assignmentDocument.MinimumRate
                 })
                 res.send({success: true});
             }catch(err){
@@ -159,13 +171,18 @@ router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req
     const {SubjectID, AssignmentName} = req.params;
 
     if (req.done){
-        res.render('AssignmentDash.hbs', {
-            AssignmentName,
-            AssignmentLength: req.assignmentDocument.AssignmentLength,
-            QuestionsNumber: Object.keys(req.assignmentDocument.AssignmentContent).length,
-            TriesNumber: req.assignmentDocument.TriesNumber,
-            MinimumRate: req.assignmentDocument.MinimumRate
-        });
+        const BoughtAssignments = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$eq: '0/0'}});
+        if (BoughtAssignments){
+            res.render('AssignmentDash.hbs', {
+                AssignmentName,
+                AssignmentLength: req.assignmentDocument.AssignmentLength,
+                QuestionsNumber: Object.keys(req.assignmentDocument.AssignmentContent).length,
+                MinimumRate: req.assignmentDocument.MinimumRate,
+                Board: true
+            });
+        }else{
+            res.sendFile(path.join(publicDirectory, '404Page.html'));
+        }
     }
 })
 router.get('/getButtonSort', checkToken, async (req, res) => {
@@ -195,6 +212,71 @@ router.get('/:SubjectID/:AssignmentName/loadAssignment', checkToken, assignCheck
 
     if (req.done){
         res.send({assignmentDocument: req.assignmentDocument});
+    }
+})
+router.get('/:SubjectID/:AssignmentName/:Score/result', checkToken, assignChecking, async (req, res) => {
+    const {phoneNumber} = req.userData;
+    const {SubjectID, AssignmentName, Score} = req.params;
+    const ScorePercentage = Math.floor((parseInt(Score.split('&')[1]) * 100)/parseInt(Score.split('&')[0]))
+    async function makeItTrue(){
+        try{
+            const document = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$ne: '0/0'}});
+            if (document){
+                await BoughtLecturesCollection.updateOne(document, {$set: {AssignmentFinished: true}});
+            }else{
+                res.status(404).send({err: 'Cannot find the document'});
+            }
+        }catch(err){
+            res.status(500).send(err);
+        }
+    }
+
+    if (req.done){
+        const BoughtAssignments = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$ne: '0/0'}});
+        if (BoughtAssignments){
+            if (ScorePercentage >= req.assignmentDocument.MinimumRate){
+                res.render('AssignmentDash.hbs', {
+                    AssignmentName,
+                    AssignmentLength: req.assignmentDocument.AssignmentLength,
+                    QuestionsNumber: Object.keys(req.assignmentDocument.AssignmentContent).length,
+                    MinimumRate: req.assignmentDocument.MinimumRate,
+                    Passed: true,
+                    ScorePercentage,
+                    CorrectAnswers: Score.split('&')[1]
+                });
+                makeItTrue();
+            }else{
+                res.render('AssignmentDash.hbs', {
+                    AssignmentName,
+                    AssignmentLength: req.assignmentDocument.AssignmentLength,
+                    QuestionsNumber: Object.keys(req.assignmentDocument.AssignmentContent).length,
+                    MinimumRate: req.assignmentDocument.MinimumRate,
+                    Failed: true,
+                    ScorePercentage,
+                    CorrectAnswers: Score.split('&')[1]
+                });
+            }
+        }else{
+            res.sendFile(path.join(publicDirectory, '404Page.html'));
+        }
+    }
+})
+router.get('/:SubjectID/:AssignmentName/:Score/sendResult', checkToken, assignChecking, async (req, res) => {
+    const {phoneNumber} = req.userData;
+    const {SubjectID, AssignmentName, Score} = req.params;
+
+    if (req.done){
+        try{
+            const document = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$eq: '0/0'}});
+            if (document){
+                await BoughtLecturesCollection.updateOne(document, {$set: {AssignmentScore: Score.split('&').join("/")}});
+                res.send({success: true})
+            }else{
+                res.status(404).send({err: 'Cannot find the document'});
+            }
+        }catch(err){
+            res.status(500).send(err);
+        }
     }
 })
 

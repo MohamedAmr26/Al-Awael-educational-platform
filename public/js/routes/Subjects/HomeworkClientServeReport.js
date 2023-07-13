@@ -21,6 +21,7 @@ UnmarkedAnswers = JSON.parse(new URLSearchParams(window.location.search).get("Un
 let ResponseGlobal = JSON.parse(new URLSearchParams(window.location.search).get("ResponseGlobal"));
 
 LoadOnPage(ResponseGlobal);
+
 Object.keys(ResponseGlobal).forEach((current, index) => {
     return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
 });
@@ -40,7 +41,7 @@ function LoadText(){
     TotalText.textContent = Object.keys(ResponseGlobal.Homework).length;
     const counting = GetCorrectAnswers();
     CorrectText.textContent = " "+(TotalText.textContent-counting);
-    document.querySelector('.Precent').textContent = (counting*100)/TotalText.textContent+"%";
+    document.querySelector('.Precent').textContent = parseInt((counting*100)/TotalText.textContent)+"%";
 }
 LoadText();
 
@@ -107,7 +108,7 @@ function SetQuestion(Question, response, index){
         Answers.appendChild(newAnswer);
 
         Object.values(AnswersCorrection).forEach((current, index) => {
-            if (current.Qindex === Answers.getAttribute('Qindex')){
+            if (current.Qindex == Answers.getAttribute('Qindex')){
                 if (newAnswer.childNodes.item(3).textContent === Object.keys(AnswersCorrection)[index]){
                     newAnswer.childNodes.item(1).checked = true;
                 }

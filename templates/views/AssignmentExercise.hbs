@@ -78,6 +78,7 @@
 </body>
 <script src="js/sweetAlert.js"></script>
 <script>
+    let canAsk = true;
     Swal.fire({
         title: 'تحذير',
         text: 'في حالة الخروج من الصفحة بدون تسليم الأمتحان, لن يتم حفظ اي تقدم لك في الامتحان وستقوم بأعادتة مجدداً',
@@ -85,6 +86,7 @@
         allowOutsideClick: true
     })
     window.addEventListener('beforeunload', function (event) {
+        if (canAsk == true){
         // Cancel the event to prevent the browser from closing immediately
         event.preventDefault();
 
@@ -97,13 +99,14 @@
         // Set the message in different browsers
         (event || window.event).returnValue = confirmationMessage;
         return confirmationMessage;
+        }
     });
 </script>
+<script src="js/routes/Subjects/AssignmentClientServe.js"></script>
 <style>
     .selected:not(.Answer){
         background-color: #1B203D;
         color: white;
     }
 </style>
-<script src="js/routes/Subjects/AssignmentClientServe.js"></script>
 </html>
