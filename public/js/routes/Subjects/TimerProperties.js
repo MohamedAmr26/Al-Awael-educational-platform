@@ -26,7 +26,7 @@ new Promise((resolve, reject) =>{
             , اذا أردت ان تشاهد الحصة مرة اخري يمكنك شراء الحصة مرة اخري
             , لذا يرجي الحذر وعدم ترك صفحة الحصة مفتوحة لمدة طويلة وعدم المذاكرة`
             target_date = GetTargetDate(Countdown.textContent);
-            setInterval(function () { getCountdown(); }, 1000);    
+            setInterval(function () { getCountdown(); }, 1000);
         }
     }).catch(err => {
         location.href = "/mySubjects?err=CannotGetTheRemainingTime";
@@ -56,9 +56,7 @@ var hours, minutes, seconds; // variables for time units
 function getCountdown(){
     if (hours === "00" && minutes === "00" && seconds === "01"){
         SaveRemainingTime(Countdown.textContent);
-        setTimeout(() => {
-            location.reload();
-        }, 2000);
+        location.reload();
         console.log('time finished');
     }else{
 	    // find the amount of "seconds" between now and target
@@ -81,8 +79,8 @@ function pad(n) {
 }
 
 // Save remaining time every 5 seconds
-function SaveRemainingTime(val){
-    new Promise((resolve, reject) =>{
+async function SaveRemainingTime(val){
+    await new Promise((resolve, reject) =>{
         if (!GotToken) {reject("There's no token, cannot load account data!")};
         setInterval(() => {
             if (FetchUserData != undefined){

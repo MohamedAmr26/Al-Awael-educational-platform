@@ -202,7 +202,7 @@ async function BuyLecture(){
             if (response.ButtonSort){
                 const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');
                 const BuyButtons = document.getElementsByClassName('BuyAssignmentButton');
-                
+
                 function DeleteAll(buttons){
                     for (let z = 0; z < buttons.length; z++){
                         if (buttons[z].classList.contains('hidden')){
@@ -210,13 +210,15 @@ async function BuyLecture(){
                         }
                     }
                 }
-                for (let y = 0; y < response.ButtonSort.length; y++){
-                    if (response.ButtonSort[y] == "Buy"){
-                        BuyButtons[y].classList.remove('hidden');
-                    }else{
-                        BoughtButtons[y].classList.remove('hidden');
-                    }
-                }
+                Array.from(BoughtButtons).forEach((boButton, index) => {
+                    response.ButtonSort.forEach((ele, y) => {
+                        if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
+                            BuyButtons[index].classList.remove('hidden');
+                        }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
+                            BoughtButtons[index].classList.remove('hidden');
+                        }    
+                    })
+                })
                 DeleteAll(BuyButtons);
                 DeleteAll(BoughtButtons);
             }

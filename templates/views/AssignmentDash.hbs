@@ -13,6 +13,22 @@
     <link rel="stylesheet" href="css/DefaultFramework.css">
 </head>
 <body>
+                <style>
+                @keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 4s steps(40, end);
+}
+            </style>
     <div class="Main relative min-h-screen flex justify-center overflow-hidden">
         <div class="logo bg-[url('/Assets/LogoImages/Logo.png')] bg-center bg-no-repeat bg-contain h-[110px] w-[110px] fixed left-2 top-2 z-20"></div>
         <div class="board z-10 justify-center flex self-center min-w-[85%] max-w-[95vw] min-h-[78vh] max-h-fit bg-white rounded-[20px] relative" style="box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.25);">
@@ -39,9 +55,9 @@
                 <section class="ExamFinishedBoard font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                     <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
                     <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
-                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-green-500">{{ScorePercentage}}%</span></h2>
+                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-green-500 typeWriter">{{ScorePercentage}}%</span></h2>
                         <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
-                        <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500">{{CorrectAnswers}}</span></h2>
+                        <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500 typewriter">{{CorrectAnswers}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">{{QuestionsNumber}}</span></h2>
                         <br><br>
                     </div>
@@ -57,9 +73,9 @@
                 <section class="ExamFinishedBoard2 font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                     <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
                     <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
-                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500">{{ScorePercentage}}%</span></h2>
+                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500 typewriter">{{ScorePercentage}}%</span></h2>
                         <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
-                        <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500">{{CorrectAnswers}}</span></h2>
+                        <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500 typewriter">{{CorrectAnswers}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">{{QuestionsNumber}}</span></h2>
                         <br><br>
                     </div>
@@ -103,6 +119,24 @@ function getCookie(cname) {
             window.open(`/mySubjects/lecture/homeWorkReport?AnswersCorrection=${getCookie('AnswersCorrection')}&UnmarkedAnswers=${getCookie('UnmarkedAnswers')}&ResponseGlobal=${getCookie('GlobalResponse')}`);
         }
     }
+
+    Array.from(document.querySelectorAll('.typeWriter')).forEach((ele) => {
+        const value = ele.textContent.replace('%', '');
+    var finalValue = parseInt(value);
+    var duration = 2000; // Animation duration in milliseconds
+    var interval = Math.floor(duration / finalValue);
+    var count = 0;
+    var result = '';
+
+    var timer = setInterval(function() {
+        count++;
+        result = count + '%';
+        ele.textContent = result;
+        if (count === finalValue) {
+            clearInterval(timer);
+        }
+    }, interval);
+    })
 </script>
 
 </html>

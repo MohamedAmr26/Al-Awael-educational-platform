@@ -18,7 +18,7 @@
         <h1 class="text-center text-4xl lg:text-5xl xl:text-5xl text-white font-bold font-family-Cairo">{{AssignmentName}}</h1>
         <div class="Timer text-[2em] bg-white rounded-3xl flex flex-row-reverse p-1 absolute right-[20px]">
             <i class="fa-solid fa-stopwatch text-red-500 mt-2 mr-3"></i>
-            <h1 class="Countdown mx-3 text-red-500 font-bold">01:00:00</h1>
+            <h1 class="Countdown mx-3 text-red-500 font-bold">{{AssignmentLength}}</h1>
         </div>
     </div>
     <style>
@@ -103,6 +103,7 @@
     });
 </script>
 <script src="js/routes/Subjects/AssignmentClientServe.js"></script>
+<script src="js/routes/Subjects/TimerPropertiesAssignment.js"></script>
 <style>
     .selected:not(.Answer){
         background-color: #1B203D;

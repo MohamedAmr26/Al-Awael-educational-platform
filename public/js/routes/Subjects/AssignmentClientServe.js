@@ -245,6 +245,7 @@ function finishLecture(){
         5- make the link for the report, /assignment/report/jsonObject
     */
     let wrongAnswers = 0;
+    let didntAnswered = 0;
     let AnswersCorrection = {
     };
     Object.keys(ResponseGlobal.AssignmentContent).forEach((ele, i) => {
@@ -258,11 +259,18 @@ function finishLecture(){
             }
         })
     })
+    Object.keys(ResponseGlobal.AssignmentContent).forEach((element, index) => {
+        if (Object.values(UnmarkedAnswers)[index] === undefined){
+            didntAnswered+=1;
+        }
+    })
+    wrongAnswers += didntAnswered;
+
     let newResponse = {Homework: ResponseGlobal.AssignmentContent, HomeworkImageURLs: ResponseGlobal.AssignmentContentImageURLs};
 
     var expirationDate = new Date();
     expirationDate.setDate(expirationDate.getDate() + 1);
-    console.log(newResponse)
+    
     document.cookie = `GlobalResponse=${JSON.stringify(newResponse)}; expires=` + expirationDate.toUTCString() + "; path=/"
     document.cookie = `AnswersCorrection=${JSON.stringify(AnswersCorrection)}; expires=` + expirationDate.toUTCString() + "; path=/"
     document.cookie = `UnmarkedAnswers=${JSON.stringify(UnmarkedAnswers)}; expires=` + expirationDate.toUTCString() + "; path=/"
