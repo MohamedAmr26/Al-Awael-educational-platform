@@ -103,29 +103,6 @@ router.get('/subjectsFromGrade', async (req, res) => {
     res.send(gradeSubjects);
 })
 
-/*router.get('/getDataFromToken', async (req, res) => {
-    const token = req.query.token;
-
-    try{
-        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-        res.send({success: true, stringifiedToken});
-    }catch(err){
-        res.send({error: `${err} ,error in stringing the token!`}).status(500);
-    }
-})*/
-
-/*router.get('/generateCrypt/:pass', async (req, res) => {
-    bcrypt.genSalt(10, (err, salt) => {
-        bcrypt.hash(req.params.pass, salt, (error, hash) =>{
-            if (!error){
-                res.send(hash);
-            }else{
-                res.send({error: "Cannot hash the password!"});
-            }
-        })    
-    })
-})*/
-
 router.post('/login', async (req, res) => {
     const id = Number(req.body.id);
     const password = String(req.body.password);
@@ -264,6 +241,28 @@ router.put('/updateLecture', checkTokenRank, async (req, res) =>{
 router.get('/updateLecture', checkTokenRank, async (req, res) =>{
     if (req.rank === 1 || req.rank === 2){
         res.render('UpdateLecture.hbs');
+    }else{
+        res.redirect(panel);
+    }
+})
+
+router.get('/createAssignment', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('CreateAssignment.hbs');
+    }else{
+        res.redirect(panel);
+    }
+})
+router.get('/updateAssignment', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('UpdateAssignment.hbs');
+    }else{
+        res.redirect(panel);
+    }
+})
+router.get('/deleteAssignment', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('DeleteAssignment.hbs');
     }else{
         res.redirect(panel);
     }

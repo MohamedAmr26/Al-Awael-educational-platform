@@ -34,10 +34,9 @@ function UpdateOptions(){
 }
 
 UpdateOptions();
-
 // force the time input into a certain format
+// Add an event listener to the input field
 
-    // Add an event listener to the input field
 estimatedTimeInput.addEventListener("input", function(event) {
     var input = event.target.value;
     var start = event.target.selectionStart;
@@ -82,22 +81,24 @@ lecturePrice.addEventListener('input', function() {
 });
 
 // Content Inputs
-const ContentVideo = document.querySelector('#ContentVideo');
-const DeleteContent = document.querySelector('.DeleteContent');
-const AddContent = document.querySelector('.AddContent');
-const ContentHolder = document.querySelector('.ContentHolder');
-
-DeleteContent.addEventListener('click', () => {
-    if (ContentHolder.children.length > 1){
-        ContentHolder.removeChild(ContentHolder.lastElementChild);
-    }
-})
-AddContent.addEventListener('click', () => {
-    const cloned = ContentVideo.cloneNode(true);
-    cloned.childNodes.item(1).value = '';
-    cloned.childNodes.item(5).value = '';
-    ContentHolder.appendChild(cloned)
-})
+if (document.querySelector('#ContentVideo')){
+    const ContentVideo = document.querySelector('#ContentVideo');
+    const DeleteContent = document.querySelector('.DeleteContent');
+    const AddContent = document.querySelector('.AddContent');
+    const ContentHolder = document.querySelector('.ContentHolder');
+    
+    DeleteContent.addEventListener('click', () => {
+        if (ContentHolder.children.length > 1){
+            ContentHolder.removeChild(ContentHolder.lastElementChild);
+        }
+    })
+    AddContent.addEventListener('click', () => {
+        const cloned = ContentVideo.cloneNode(true);
+        cloned.childNodes.item(1).value = '';
+        cloned.childNodes.item(5).value = '';
+        ContentHolder.appendChild(cloned)
+    })    
+}
 
 // Homework Inputs
 const ContentQuestion = document.querySelector('.Question');
@@ -105,156 +106,166 @@ const DeleteQuestion = document.querySelector('.DeleteQuestion');
 const AddQuestion = document.querySelector('.AddQuestion');
 const CloneQuestion = document.querySelector('.CloneQuestion');
 const QuestionsHolder = document.querySelector('.QuestionsHolder');
-var questionsTitles = {
+const openExcelSheet = document.querySelector('#openExcelSheet');
 
-}
+const ContentQuestion2 = document.querySelector('.Question2');
+const DeleteQuestion2 = document.querySelector('.DeleteQuestion2');
+const AddQuestion2 = document.querySelector('.AddQuestion2');
+const CloneQuestion2 = document.querySelector('.CloneQuestion2');
+const QuestionsHolder2 = document.querySelector('.QuestionsHolder2');
+const openExcelSheet2 = document.querySelector('#openExcelSheet2');
 
-DeleteQuestion.addEventListener('click', () => {
-    if (QuestionsHolder.children.length > 1){
-        delete questionsTitles[QuestionsHolder.lastElementChild.getAttribute('qindex')];
-        QuestionsHolder.removeChild(QuestionsHolder.lastElementChild);
-    }
-})
 function DeleteImage(button){
     button.parentElement.querySelector('.QuestionImage').setAttribute('src', '');
 }
-
-function AddQuestionu(cloned, append){
-    cloned.childNodes.item(1).setAttribute('src', '');
-    cloned.childNodes.item(3).value = '';
-    if (append == true){
-        cloned.setAttribute('qindex', 0);
-    }else{
-        cloned.setAttribute('qindex', QuestionsHolder.children.length);
-    }
-
-    const i = cloned.getAttribute('qindex');
-
-    cloned.childNodes.item(11).childNodes.forEach((current, index) => {
-        if (!current.classList){return};
-        
-        current.childNodes.forEach(inputs => {
-            if (!inputs.classList){return};
-
-            if (inputs.getAttribute('type') === "radio"){
-                inputs.setAttribute('name', "radio-group-"+i);
-                inputs.value = '';
-            }else{
-                inputs.value = '';
-            }
-        })
-    })
-
-    cloned.childNodes.item(7).addEventListener('click', () => {
-        const questionImage = cloned.childNodes.item(1);
-        questionImage.setAttribute('src', '');
-    })
-}
-
-AddQuestionu(ContentQuestion, true);
-
-AddQuestion.addEventListener('click', () => {
-    const cloned = ContentQuestion.cloneNode(true);
-    AddQuestionu(cloned);
-    QuestionsHolder.appendChild(cloned);
-})
-
-CloneQuestion.addEventListener('click', () => {
-    const cloned = QuestionsHolder.lastElementChild.cloneNode(true);
-    cloned.setAttribute('qindex', QuestionsHolder.children.length);
-
-    const i = cloned.getAttribute('qindex');
-    cloned.childNodes.item(11).childNodes.forEach(current => {
-        if (!current.classList){return};
-        current.childNodes.forEach(inputs => {
-            if (!inputs.classList ){return};
-            if (inputs.getAttribute('type') === "radio"){
-                inputs.setAttribute('name', "radio-group-"+i)
-            }
-        })
-    })
-    QuestionsHolder.appendChild(cloned)
-
-    cloned.childNodes.item(7).addEventListener('click', () => {
-        const questionImage = cloned.childNodes.item(1);
-        questionImage.setAttribute('src', '');
-    })
-})
-
 function onImageInput(input){
     const file = input.files[0];
     const questionImage = input.parentElement.parentElement.childNodes.item(1);
     questionImage.setAttribute('src', window.URL.createObjectURL(file));
 }
 
-setInterval(() => {    
-    var inputs = document.getElementsByClassName('QuestionInput');
-    for (let inputIndex = 0; inputIndex < inputs.length; inputIndex++){
-        const input = inputs[inputIndex];
-        if (input.value != ''){
-            input.parentElement.querySelector('#SimiliarMessage').classList.add('hidden');
-            questionsTitles[input.parentElement.getAttribute('qindex')] = input.value;
+HomeworkInputs(ContentQuestion, DeleteQuestion, AddQuestion, CloneQuestion, QuestionsHolder, openExcelSheet, '1');
+if (document.querySelector('.CloneQuestion2')){HomeworkInputs(ContentQuestion2, DeleteQuestion2, AddQuestion2, CloneQuestion2, QuestionsHolder2, openExcelSheet2, '2')}
 
-            for (let i = 0; i < Object.values(questionsTitles).length; i++){
-                if (questionsTitles[input.parentElement.getAttribute('qindex')] === Object.values(questionsTitles)[i] && input.parentElement.getAttribute('qindex') != Object.keys(questionsTitles)[i]){
-                    input.parentElement.querySelector('#SimiliarMessage').classList.remove('hidden');
-                }else if(questionsTitles[input.parentElement.getAttribute('qindex')] !== Object.values(questionsTitles)[i]){
-                    input.parentElement.querySelector('#SimiliarMessage').classList.add('hidden');
+function HomeworkInputs(ContentQuestion, DeleteQuestion, AddQuestion, CloneQuestion, QuestionsHolder, openExcelSheet, xyz){
+    let questionsTitles = {}
+    DeleteQuestion.addEventListener('click', () => {
+        if (QuestionsHolder.children.length > 1){
+            delete questionsTitles[QuestionsHolder.lastElementChild.getAttribute('qindex')];
+            QuestionsHolder.removeChild(QuestionsHolder.lastElementChild);
+        }
+    })
+    
+    function AddQuestionu(cloned, append){
+        cloned.childNodes.item(1).setAttribute('src', '');
+        cloned.childNodes.item(3).value = '';
+        if (append == true){
+            cloned.setAttribute('qindex', 0);
+        }else{
+            cloned.setAttribute('qindex', QuestionsHolder.children.length);
+        }
+    
+        const i = cloned.getAttribute('qindex');
+    
+        cloned.childNodes.item(11).childNodes.forEach((current, index) => {
+            if (!current.classList){return};
+            
+            current.childNodes.forEach(inputs => {
+                if (!inputs.classList){return};
+    
+                if (inputs.getAttribute('type') === "radio"){
+                    inputs.setAttribute('name', "radio-group-"+i+"-Group-"+xyz);
+                    inputs.value = '';
+                }else{
+                    inputs.value = '';
+                }
+            })
+        })
+    
+        cloned.childNodes.item(7).addEventListener('click', () => {
+            const questionImage = cloned.childNodes.item(1);
+            questionImage.setAttribute('src', '');
+        })
+    }
+    
+    AddQuestionu(ContentQuestion, true);
+    
+    AddQuestion.addEventListener('click', () => {
+        const cloned = ContentQuestion.cloneNode(true);
+        AddQuestionu(cloned);
+        QuestionsHolder.appendChild(cloned);
+    })
+    
+    CloneQuestion.addEventListener('click', () => {
+        const cloned = QuestionsHolder.lastElementChild.cloneNode(true);
+        cloned.setAttribute('qindex', QuestionsHolder.children.length);
+    
+        const i = cloned.getAttribute('qindex');
+        cloned.childNodes.item(11).childNodes.forEach(current => {
+            if (!current.classList){return};
+            current.childNodes.forEach(inputs => {
+                if (!inputs.classList ){return};
+                if (inputs.getAttribute('type') === "radio"){
+                    inputs.setAttribute('name', "radio-group-"+i+"-Group-"+xyz)
+                }
+            })
+        })
+        QuestionsHolder.appendChild(cloned)
+    
+        cloned.childNodes.item(7).addEventListener('click', () => {
+            const questionImage = cloned.childNodes.item(1);
+            questionImage.setAttribute('src', '');
+        })
+    })
+        
+    setInterval(() => {    
+        var inputs = document.getElementsByClassName('QuestionInput');
+        for (let inputIndex = 0; inputIndex < inputs.length; inputIndex++){
+            const input = inputs[inputIndex];
+            if (input.value != ''){
+                input.parentElement.querySelector('#SimiliarMessage').classList.add('hidden');
+                questionsTitles[input.parentElement.getAttribute('qindex')] = input.value;
+    
+                for (let i = 0; i < Object.values(questionsTitles).length; i++){
+                    if (questionsTitles[input.parentElement.getAttribute('qindex')] === Object.values(questionsTitles)[i] && input.parentElement.getAttribute('qindex') != Object.keys(questionsTitles)[i]){
+                        input.parentElement.querySelector('#SimiliarMessage').classList.remove('hidden');
+                    }else if(questionsTitles[input.parentElement.getAttribute('qindex')] !== Object.values(questionsTitles)[i]){
+                        input.parentElement.querySelector('#SimiliarMessage').classList.add('hidden');
+                    }
                 }
             }
         }
+    }, 500);
+    
+    // importing excel sheet
+    openExcelSheet.oninput = function(){
+        const file = openExcelSheet.files[0];
+    
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var data = new Uint8Array(e.target.result);
+            var workbook = XLSX.read(data, { type: 'array' });
+    
+            var firstSheetName = workbook.SheetNames[0];
+            var firstSheet = workbook.Sheets[firstSheetName];
+            var excelData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+    
+            console.log(excelData);
+            turnExcelDataIntoQuestion(excelData);
+        };
+        reader.readAsArrayBuffer(file);
     }
-}, 500);
-
-//// importing excel sheet
-const openExcelSheet = document.querySelector('#openExcelSheet');
-openExcelSheet.oninput = function(){
-    const file = openExcelSheet.files[0];
-
-    var reader = new FileReader();
-    reader.onload = function(e) {
-        var data = new Uint8Array(e.target.result);
-        var workbook = XLSX.read(data, { type: 'array' });
-
-        var firstSheetName = workbook.SheetNames[0];
-        var firstSheet = workbook.Sheets[firstSheetName];
-        var excelData = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-
-        console.log(excelData);
-        turnExcelDataIntoQuestion(excelData);
-    };
-    reader.readAsArrayBuffer(file);
-}
-
-function turnExcelDataIntoQuestion(excelData){    
-    excelData.map((row) => {
-        // 0 Title
-        // 1 Choice1
-        // 2 Choice2
-        // 3 Choice3
-        // 4 Choice4
-        // 5 CorrectChoice
-
-        let i = QuestionsHolder.children.length+1;
-        if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){i-=1}
-        console.log(i)
-        const clonedQues = ContentQuestion.cloneNode(true);
-        clonedQues.querySelector('.QuestionImage').setAttribute('src', '');
-        clonedQues.querySelector('#Question').value = row[0];
-        let index = 0;
-        for (let answer of clonedQues.querySelector('.Answers').children){
-            answer.querySelector('#AnswerO').setAttribute('name', "radio-group-"+i);
-            answer.querySelector('.AnswerTitle').value = row[index+1];
-            index++;
-            if (answer.querySelector('.AnswerTitle').value === row[5]){
-                answer.querySelector('#AnswerO').setAttribute('checked', 'true');
+    
+    function turnExcelDataIntoQuestion(excelData){    
+        excelData.map((row) => {
+            // 0 Title
+            // 1 Choice1
+            // 2 Choice2
+            // 3 Choice3
+            // 4 Choice4
+            // 5 CorrectChoice
+    
+            let i = QuestionsHolder.children.length+1;
+            if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){i-=1}
+            console.log(i)
+            const clonedQues = ContentQuestion.cloneNode(true);
+            clonedQues.querySelector('.QuestionImage').setAttribute('src', '');
+            clonedQues.querySelector('#Question').value = row[0];
+            let index = 0;
+            for (let answer of clonedQues.querySelector('.Answers').children){
+                answer.querySelector('#AnswerO').setAttribute('name', "radio-group-"+i+"-Group-"+xyz);
+                answer.querySelector('.AnswerTitle').value = row[index+1];
+                index++;
+                if (answer.querySelector('.AnswerTitle').value === row[5]){
+                    answer.querySelector('#AnswerO').setAttribute('checked', 'true');
+                }
             }
-        }
-        QuestionsHolder.appendChild(clonedQues);
-
-        // delete previous question if empty
-        if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){
-            QuestionsHolder.children[0].remove();
-        }
-    })
+            QuestionsHolder.appendChild(clonedQues);
+    
+            // delete previous question if empty
+            if (QuestionsHolder.children[0].querySelector('.AnswerTitle').value === ""){
+                QuestionsHolder.children[0].remove();
+            }
+        })
+    }
 }

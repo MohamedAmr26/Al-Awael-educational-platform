@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - Create New Assignment</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+</head>
+<body rank="1">
+        <div class="Loading z-40 font-family-Cairo hidden fixed w-full h-full top-0 left-0 bg-slate-600 flex justify-center items-center">
+            <h1 class="text-white text-3xl">....جاري رفع الأمتحان<h1>
+        </div>
+        <h1 class="font-family-Cairo text-5xl font-bold text-center my-5">انشاء أمتحان جديد</h1>
+        <form class="font-family-Cairo text-right flex items-center p-5 flex-col gap-5">
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="StudyingSection" class="block text-lg font-bold leading-6 text-gray-900">الصف الدراسي</label>
+                <div class="mt-2">
+                    <select id="Grade" name="Grade" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right" oninput="UpdateOptions()">
+                        <option value="1P">الأول الأعدادي</option>
+                        <option value="2P">الثاني الأعدادي</option>
+                        <option value="3P">الثالث الأعدادي</option>
+                        <option value="1S">الأول الثانوي</option>
+                        <option value="2S">الثاني الثانوي</option>
+                        <option value="3S">الثالث الثانوي</option>
+                    </select>
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="StudyingSection" class="block text-lg font-bold leading-6 text-gray-900">المادة</label>
+                <div class="mt-2">
+                    <select id="Subjects" name="Subjects" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right">
+                    </select>
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="LectureName" class="block text-lg font-bold leading-6 text-gray-900">أسم الأمتحان</label>
+                <div class="mt-2">
+                    <input id="LectureName" name="LectureName" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="LecturePrice" class="block text-lg font-bold leading-6 text-gray-900">سعر الأمتحان</label>
+                <div class="mt-2">
+                    <input id="LecturePrice" name="LectureName" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="MinimumRate" class="block text-lg font-bold leading-6 text-gray-900">أقل تقييم</label>
+                <div class="mt-2">
+                    <input id="MinimumRate" name="MinimumRate" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%]">
+                <label for="EstimatedTime" class="block text-lg font-bold leading-6 text-gray-900">مدة الأمتحان</label>
+                <div class="mt-2">
+                    <input value="00:00:00" pattern="^(?:[0-1]\d|2[0-3]):[0-5]\d:[0-5]\d$" maxlength="8" id="EstimatedTime" name="EstimatedTime" type="text" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                </div>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%] relative">
+                <label for="LectureContent" class="block text-lg font-bold leading-6 text-gray-900">أسئلة الأمتحان</label>
+                <input accept=".xlsx, .xls" type="file" id="openExcelSheet" style="display: none;">
+                <button type="button" class="bg-green-600 z-20 rounded-md p-1 text-white font-medium hover:bg-green-700 hover:text-gray-200 left-0 absolute" onclick="document.getElementById('openExcelSheet').click()"><i class="fa-regular fa-file-excel fa-lg"></i>&nbsp; Import</button>
+                <div class="relative QuestionsHolder flex items-center gap-5 flex-col">
+                    <div class="relative Question mt-10 flex flex-col gap-2 border-2 p-5 border-black items-center min-w-full" qindex="0">
+                        <img src="" class="QuestionImage w-[70%] h-auto rounded-xl">
+                        <input placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="QuestionInput w-full lg:w-1/2 xl:w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                        <h1 id="SimiliarMessage" class="hidden text-lg text-red-500">يجب ان نص السؤال مميز عن باقي الاسئلة</h1>
+                        <a class="ImageInput text-xl absolute top-[-10px] right-0">
+                            <i class="fa-solid fa-image text-white bg-black p-2 rounded-full"></i>
+                            <input oninput="onImageInput(this)" accept="image/*" class="testingInput cursor-pointer z-10 w-full h-full right-0 top-0 overflow-hidden absolute opacity-0" type="file">
+                        </a>
+                        <a onclick="DeleteImage(this)" class="DeleteImage cursor-pointer text-xl absolute top-[-10px] right-[40px]"><i class="fa-solid fa-trash text-white bg-black p-[9px] rounded-full"></i></a>
+                        <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
+                            <div class="Answer border-2 border-black flex gap-3 px-3 py-1 relative self-end" index="1">
+                                <input type="radio" id="AnswerO" name="radio-group" checked>
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                            <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="2">
+                                <input type="radio" id="AnswerO" name="radio-group">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                            <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="3">
+                                <input type="radio" id="AnswerO" name="radio-group">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                            <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="4">
+                                <input type="radio" id="AnswerO" name="radio-group">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a class="DeleteQuestion cursor-pointer text-xl"><i class="fa-solid fa-trash text-red-500"></i></a>
+                <a class="CloneQuestion cursor-pointer text-xl"><i class="fa-solid fa-clone"></i></a>
+                <a class="AddQuestion cursor-pointer text-xl"><i class="fa-solid fa-circle-plus text-green-700"></i></a>
+            </div>
+            <div class="w-[90%] xl:w-[49%] lg:w-[49%] md:w-[49%] relative">
+                <label for="LectureContent" class="block text-lg font-bold leading-6 text-gray-900">أسئلة محاولة الأمتحان الثانية</label>
+                <input accept=".xlsx, .xls" type="file" id="openExcelSheet2" style="display: none;">
+                <button type="button" class="bg-green-600 z-20 rounded-md p-1 text-white font-medium hover:bg-green-700 hover:text-gray-200 left-0 absolute" onclick="document.getElementById('openExcelSheet2').click()"><i class="fa-regular fa-file-excel fa-lg"></i>&nbsp; Import</button>
+                <div class="relative QuestionsHolder2 flex items-center gap-5 flex-col">
+                    <div class="relative Question2 mt-10 flex flex-col gap-2 border-2 p-5 border-black items-center min-w-full" qindex="0">
+                        <img src="" class="QuestionImage w-[70%] h-auto rounded-xl">
+                        <input placeholder="أكتب السؤال هنا" id="Question" name="Question" type="text" required class="QuestionInput w-full lg:w-1/2 xl:w-1/2 rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right appearance-none">
+                        <h1 id="SimiliarMessage" class="hidden text-lg text-red-500">يجب ان نص السؤال مميز عن باقي الاسئلة</h1>
+                        <a class="ImageInput text-xl absolute top-[-10px] right-0">
+                            <i class="fa-solid fa-image text-white bg-black p-2 rounded-full"></i>
+                            <input oninput="onImageInput(this)" accept="image/*" class="testingInput cursor-pointer z-10 w-full h-full right-0 top-0 overflow-hidden absolute opacity-0" type="file">
+                        </a>
+                        <a onclick="DeleteImage(this)" class="DeleteImage cursor-pointer text-xl absolute top-[-10px] right-[40px]"><i class="fa-solid fa-trash text-white bg-black p-[9px] rounded-full"></i></a>
+                        <div class="Answers flex flex-col md:flex-row lg:flex-row xl:flex-row self-end md:self-center lg:self-center xl:self-center my-2 gap-x-[15px] gap-y-[10px] text-lg font-bold mr-[30px] md:mr-0 lg:mr-0 xl:mr-0" Qindex="" cIndex="">
+                            <div class="Answer border-2 border-black flex gap-3 px-3 py-1 relative self-end" index="1">
+                                <input type="radio" id="AnswerO" name="radio-group" checked>
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                            <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="2">
+                                <input type="radio" id="AnswerO" name="radio-group">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                            <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="3">
+                                <input type="radio" id="AnswerO" name="radio-group">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                            <div class="Answer flex border-2 border-black px-3 py-1 gap-3 relative self-end" index="4">
+                                <input type="radio" id="AnswerO" name="radio-group">
+                                <input for="AnswerO" class="AnswerTitle z-10 text-[.85em] max-w-[110px]" placeholder="ضع الاجابة هنا">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a class="DeleteQuestion2 cursor-pointer text-xl"><i class="fa-solid fa-trash text-red-500"></i></a>
+                <a class="CloneQuestion2 cursor-pointer text-xl"><i class="fa-solid fa-clone"></i></a>
+                <a class="AddQuestion2 cursor-pointer text-xl"><i class="fa-solid fa-circle-plus text-green-700"></i></a>
+            </div>
+            <div class="flex flex-row-reverse gap-5 mt-10 text-xl">
+                <button type="submit" id="SubmitButton" class="bg-[--PrimaryColor] hover:bg-[--PrimaryDarkerColor] inline-flex w-full justify-center rounded-md px-3 py-2 font-semibold text-white shadow-sm sm:ml-3 sm:w-auto">رفع الحصة</button>
+                <button type="button" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto" onclick="location.href='/admin/panel'">الغاء</button>
+            </div>
+    </form>
+</body>
+
+<script src="js/sweetAlert.js"></script>
+<script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+<script src="js/routes/Admin/LectureCreation.js"></script>
+<script src="js/routes/Admin/FetchAssignment.js"></script>
+</html>
