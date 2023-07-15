@@ -1,19 +1,28 @@
 let AnswersSort = {};
+let failed = false;
 const subjectID = location.href.split('/')[4];
 const AssignmentName = decodeURIComponent(location.href.split('/')[5]);
 
 // fetch call to the server to get homework data response
 fetch(`${location.origin}/assignment/${subjectID}/${AssignmentName}/loadAssignment`, {method:"GET"}).then(response => response.json()).then(result =>{
-    if (result.assignmentDocument){
+    if (result.assignmentDocument && !result.failed){
         const response = result.assignmentDocument;
 
         LoadOnPage(response);
         Object.keys(response.AssignmentContent).forEach((current, index) => {
             return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
         });
+    }else if (result.assignmentDocument && result.failed){
+        failed = true;
+        const response = result.assignmentDocument;
+
+        LoadOnPage(response);
+        Object.keys(response.AlterAssignmentContent).forEach((current, index) => {
+            return AnswersSort[index] = Math.random() * (0.5 - -0.5) + -0.5;
+        });
     }
 }).catch(err => {
-    alert(err + ", refresh the page and try again!");
+    console.log(err + ", refresh the page and try again!");
 });
 
 
@@ -34,26 +43,25 @@ function LoadObjectsFromSessionStorage(){
     if (sessionStorage.getItem('UnmarkedAnswers')){
         sessionStorage.removeItem('UnmarkedAnswers');
     }    
-    LoadText();
 }
 LoadObjectsFromSessionStorage();
-function LoadText(){
-    if (!ResponseGlobal.AssignmentContent){return}
-}
 function AddObjectsIntoSessionStorage(){
     sessionStorage.setItem('UnmarkedAnswers', JSON.stringify(UnmarkedAnswers));    
-    LoadText();
 }
 
 function SetQuestion(Question, response, index){
     Checked = false;
     ResponseGlobal = response;
-    
-    QuestionTitle.innerHTML = Object.keys(response.AssignmentContent)[index];
+
+    let AssignmentContent = response.AssignmentContent;
+    let AssignmentContentImageURLs = response.AssignmentContentImageURLs;
+    if (failed == true){AssignmentContent = response.AlterAssignmentContent; AssignmentContentImageURLs = response.AlterAssignmentContentImagesURLs}
+
+    QuestionTitle.innerHTML = Object.keys(AssignmentContent)[index];
     Answers.setAttribute('Qindex', index);
-    if(response.AssignmentContentImageURLs[index] != 'None'){
+    if(AssignmentContentImageURLs[index] != 'None'){
         if (QuestionImage.classList.contains('hidden')) { QuestionImage.classList.remove('hidden');}
-        QuestionImage.src = response.AssignmentContentImageURLs[index];
+        QuestionImage.src = AssignmentContentImageURLs[index];
     }else{
         if (!QuestionImage.classList.contains('hidden')) { QuestionImage.classList.add('hidden');}
     }
@@ -66,13 +74,13 @@ function SetQuestion(Question, response, index){
     }
 
     //Set answers
-    const AnswersARR = Object.values(Object.values(response.AssignmentContent)[index]);
+    const AnswersARR = Object.values(Object.values(AssignmentContent)[index]);
     AnswersARR.map((element, x) => {
         const newAnswer = Answer.cloneNode(true);
         newAnswer.setAttribute('index', x);
         newAnswer.querySelector('#AnswerO').id = "Answer"+x;
         newAnswer.querySelector('.AnswerTitle').setAttribute('for', "Answer"+x);
-        newAnswer.querySelector('.AnswerTitle').textContent = Object.keys(Object.values(response.AssignmentContent)[index])[x];
+        newAnswer.querySelector('.AnswerTitle').textContent = Object.keys(Object.values(AssignmentContent)[index])[x];
         newAnswer.classList.remove('hidden');
         newAnswer.classList.add('flex');
 
@@ -86,7 +94,7 @@ function SetQuestion(Question, response, index){
             }
         });
 
-        Object.values(Object.values(response.AssignmentContent)[index]).forEach((current, index) => {
+        Object.values(Object.values(AssignmentContent)[index]).forEach((current, index) => {
             if (current === true){
                 Answers.setAttribute('cIndex', index);
             }
@@ -145,7 +153,11 @@ function SetQuestion(Question, response, index){
 }
 
 function LoadOnPage(response){
-    for (let i = 0; i < Object.values(response.AssignmentContent).length; i++){
+    let AssignmentContent = response.AssignmentContent;
+    let AssignmentContentImageURLs = response.AssignmentContentImageURLs;
+    if (failed == true){AssignmentContent = response.AlterAssignmentContent; AssignmentContentImageURLs = response.AlterAssignmentContentImagesURLs}
+
+    for (let i = 0; i < Object.values(AssignmentContent).length; i++){
         const newQuestion = Question.cloneNode(true);
         newQuestion.textContent = i+1;
         newQuestion.classList.remove('hidden');
@@ -158,7 +170,6 @@ function LoadOnPage(response){
     }
 
     AddListeners(response);
-    LoadText();
 }
 
 function AddListeners(response){
@@ -218,10 +229,14 @@ function getCookie(cname) {
 let Debounce = false;
 let submitDebounce = false;
 function Submit(){
-    if (submitDebounce == false && ResponseGlobal.AssignmentContent){
+    let AssignmentContent = ResponseGlobal.AssignmentContent;
+    let AssignmentContentImageURLs = ResponseGlobal.AssignmentContentImageURLs;
+    if (failed == true){AssignmentContent = ResponseGlobal.AlterAssignmentContent; AssignmentContentImageURLs = ResponseGlobal.AlterAssignmentContentImagesURLs}
+
+    if (submitDebounce == false && AssignmentContent){
         submitDebounce = true;
         // Check that all questions are answered
-        const answersNumber = Object.keys(ResponseGlobal.AssignmentContent).length;
+        const answersNumber = Object.keys(AssignmentContent).length;
         const answersAnswered = Object.keys(UnmarkedAnswers).length;
         if (answersNumber === answersAnswered){
             finishLecture();
@@ -240,6 +255,9 @@ function Submit(){
 }
 
 function finishLecture(){
+    let AssignmentContent = ResponseGlobal.AssignmentContent;
+    let AssignmentContentImageURLs = ResponseGlobal.AssignmentContentImageURLs;
+    if (failed == true){AssignmentContent = ResponseGlobal.AlterAssignmentContent; AssignmentContentImageURLs = ResponseGlobal.AlterAssignmentContentImagesURLs}
     // send the assignment data to the backend
     /* (backend) - 
         5- make the link for the report, /assignment/report/jsonObject
@@ -248,8 +266,8 @@ function finishLecture(){
     let didntAnswered = 0;
     let AnswersCorrection = {
     };
-    Object.keys(ResponseGlobal.AssignmentContent).forEach((ele, i) => {
-        const answers = Object.values(ResponseGlobal.AssignmentContent)[i];
+    Object.keys(AssignmentContent).forEach((ele, i) => {
+        const answers = Object.values(AssignmentContent)[i];
         Object.keys(answers).forEach((answer, x) => {
             if (Object.keys(UnmarkedAnswers)[i] === Object.keys(answers)[x]){
                 AnswersCorrection[Object.keys(answers)[x]] = {Correct: Object.values(answers)[x], Qindex: i};
@@ -259,14 +277,14 @@ function finishLecture(){
             }
         })
     })
-    Object.keys(ResponseGlobal.AssignmentContent).forEach((element, index) => {
+    Object.keys(AssignmentContent).forEach((element, index) => {
         if (Object.values(UnmarkedAnswers)[index] === undefined){
             didntAnswered+=1;
         }
     })
     wrongAnswers += didntAnswered;
 
-    let newResponse = {Homework: ResponseGlobal.AssignmentContent, HomeworkImageURLs: ResponseGlobal.AssignmentContentImageURLs};
+    let newResponse = {Homework: AssignmentContent, HomeworkImageURLs: AssignmentContentImageURLs};
 
     var expirationDate = new Date();
     expirationDate.setDate(expirationDate.getDate() + 1);
@@ -275,7 +293,7 @@ function finishLecture(){
     document.cookie = `AnswersCorrection=${JSON.stringify(AnswersCorrection)}; expires=` + expirationDate.toUTCString() + "; path=/"
     document.cookie = `UnmarkedAnswers=${JSON.stringify(UnmarkedAnswers)}; expires=` + expirationDate.toUTCString() + "; path=/"
 
-    let ScoreFormat = Object.keys(ResponseGlobal.AssignmentContent).length + '&' + (Object.keys(ResponseGlobal.AssignmentContent).length-wrongAnswers);
+    let ScoreFormat = Object.keys(AssignmentContent).length + '&' + (Object.keys(AssignmentContent).length-wrongAnswers);
     fetch(`${location.origin}/assignment/${subjectID}/${AssignmentName}/${ScoreFormat}/sendResult`, {method:"GET"}).then(response => response.json()).then(result =>{
         if (result.success){
             canAsk = false;

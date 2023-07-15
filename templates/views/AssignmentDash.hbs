@@ -39,7 +39,7 @@
                         <h1 class="font-bold text-[2em] mb-10">{{AssignmentName}}</h1>
                         <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-gray-500">{{QuestionsNumber}} سؤال</span></h2>
-                        <h2 class="font-normal text-[1.75em]">عدد المحاولات: <span class="text-red-500">3 محاولات</span></h2>
+                        <h2 class="font-normal text-[1.75em]">عدد المحاولات: <span class="text-red-500">1 محاولات</span></h2>
                         <h2 class="font-normal text-[1.75em]">الحد الأدني للتقييم: <span class="text-green-500">%{{MinimumRate}}</span></h2>
                         <br><br>
                         <div class="flex flex-row flex-wrap gap-5 items-start justify-center">
@@ -65,7 +65,7 @@
                         <button onclick="location.href = `/mySubjects/${location.href.split('/')[4]}`" class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-green-600 hover:bg-green-800 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">العودة</button>
                         <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-gray-400 hover:bg-gray-600 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg" onclick="OpenAssignmentReport()">مراجعة الاسئلة</button>
                     </div>
-                    <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="background-image: url('Assets/Vectors/background2.png');"></div>
+                    <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="z-index=-1;background-image: url('Assets/Vectors/background2.png');"></div>
                     <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background2.png');"></div>
                 </section>
             {{/if}}
@@ -80,10 +80,29 @@
                         <br><br>
                     </div>
                     <div class="flex flex-col gap-5 items-start justify-center">
-                        <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-red-600 hover:bg-red-800 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">اعادة الأمتحان</button>
+                        <button onclick="location.href=location.href.replace('result', 'exercise').replace('/'+location.href.split('/')[6], '')" class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-red-600 hover:bg-red-800 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">اعادة الأمتحان</button>
                         <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-gray-400 hover:bg-gray-600 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg" onclick="OpenAssignmentReport()">مراجعة الاسئلة</button>
                     </div>
-                    <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="background-image: url('Assets/Vectors/background3.png');"></div>
+                    <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="z-index=-1;background-image: url('Assets/Vectors/background3.png');"></div>
+                    <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background3.png');"></div>
+                    <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500 animate__animated animate__fadeIn animate__delay-1s" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
+                </section>
+            {{/if}}
+            {{#if Failed2}}
+                <section class="ExamFinishedBoard3 font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
+                    <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
+                    <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
+                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500 typewriter">{{ScorePercentage}}%</span></h2>
+                        <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
+                        <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500 typewriter">{{CorrectAnswers}}</span></h2>
+                        <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">{{QuestionsNumber}}</span></h2>
+                        <br><br>
+                    </div>
+                    <div class="flex flex-col gap-5 items-start justify-center">
+                        <button onclick="location.href = `/mySubjects/${location.href.split('/')[4]}`" class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-green-600 hover:bg-green-800 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg">العودة</button>
+                        <button class="font-normal text-2xl text-white px-8 py-3 rounded-[10px] transition-all bg-gray-400 hover:bg-gray-600 hover:text-black cursor-pointer w-full md:w-fit lg:w-fit xl:w-fit min-w-[225px] shadow-lg" onclick="OpenAssignmentReport()">مراجعة الاسئلة</button>
+                    </div>
+                    <div class="w-[30em] h-[30em] bg-center bg-no-repeat bg-contain absolute right-0 bottom-0 hidden lg:block xl:block" style="z-index=-1;background-image: url('Assets/Vectors/background3.png');"></div>
                     <div class="w-full h-[35vh] bg-center bg-no-repeat bg-contain lg:hidden" style="background-image: url('Assets/Vectors/background3.png');"></div>
                     <a href="/" class="absolute font-bold bottom-0 md:bottom-2 lg:bottom-2 xl:bottom-2 left-2 text-xl md:text-2xl lg:text-2xl xl:text-2xl text-black transition-all hover:text-gray-500 animate__animated animate__fadeIn animate__delay-1s" onmouseenter="this.querySelector('i').classList.add('fa-beat-fade')" onmouseleave="this.querySelector('i').classList.remove('fa-beat-fade')"><i class="fa-solid fa-arrow-left"></i>&nbsp;العودة للصفحة الرئيسية</a>
                 </section>
@@ -122,6 +141,7 @@ function getCookie(cname) {
 
     Array.from(document.querySelectorAll('.typeWriter')).forEach((ele) => {
         const value = ele.textContent.replace('%', '');
+        if (value == '0'){return};
     var finalValue = parseInt(value);
     var duration = 2000; // Animation duration in milliseconds
     var interval = Math.floor(duration / finalValue);
