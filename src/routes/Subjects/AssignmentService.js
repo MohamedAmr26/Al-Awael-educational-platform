@@ -187,7 +187,12 @@ router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req
                 Board: true
             });
         }else{
-            res.sendFile(path.join(publicDirectory, '404Page.html'));
+            const BoughtAssignments = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$ne: '0/0'}});
+            if (BoughtAssignments){
+                res.redirect(`/assignment/${SubjectID}/${AssignmentName}/${BoughtAssignments.AssignmentScore.split('/').join("&")}/result`);
+            }else{
+                res.sendFile(path.join(publicDirectory, '404Page.html'));
+            }
         }
     }
 })
@@ -307,7 +312,7 @@ router.get('/:SubjectID/:AssignmentName/:Score/result', checkToken, assignChecki
 router.get('/:SubjectID/:AssignmentName/:Score/sendResult', checkToken, assignChecking, async (req, res) => {
     const {phoneNumber} = req.userData;
     const {SubjectID, AssignmentName, Score} = req.params;
-    
+
     if (req.done){
         try{
             const document = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, AssignmentName: {$eq: AssignmentName}, AssignmentFinished: {$eq: false}, AssignmentScore: {$eq: '0/0'}});
