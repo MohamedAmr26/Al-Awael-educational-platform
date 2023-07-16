@@ -8,12 +8,12 @@ function CreateOption(select, Option_Text , Option_Value){
     select.add(newOption, undefined);
 }
 
-function UpdateOptions(){
+async function UpdateOptions(){
     const Grade = gradeSelect.value;
     while (subjectsSelect.options.length > 0) {
         subjectsSelect.remove(0);
     }
-    fetch(`${location.origin}/admin/subjectsFromGrade?Grade=${gradeSelect.value}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+    await fetch(`${location.origin}/admin/subjectsFromGrade?Grade=${gradeSelect.value}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
         var addedOptions = {};
         result.forEach((current, index) => {
             for (let i = 0; i < Object.values(current.Subjects).length; i++){
@@ -175,6 +175,53 @@ function HomeworkInputs(ContentQuestion, DeleteQuestion, AddQuestion, CloneQuest
         AddQuestionu(cloned);
         QuestionsHolder.appendChild(cloned);
     })
+    
+////////////////// FOR TESTING ONLY ////////////////////////////////////////////////////
+/*
+    gradeSelect.value = "1S"
+    UpdateOptions()
+    LectureName.value = "Unité 1: Le Club des citadins"
+    LecturePrice.value = 30
+    document.querySelector('#MinimumRate').value = 50
+    estimatedTimeInput.value = "01:00:00"
+
+    QuestionsHolder.firstElementChild.childNodes.item(3).value = 'question 0';
+    QuestionsHolder.firstElementChild.childNodes.item(11).childNodes.forEach((current, index) => {
+        if (!current.classList){return};
+        let counting = 1;
+        current.childNodes.forEach(inputs => {
+            if (!inputs.classList){return};
+            counting+=1;
+            if (inputs.getAttribute('type') !== "radio"){
+                inputs.value = 'answer' + counting;
+            }else{
+                inputs.checked = true
+            }
+        })
+    })
+
+    for (let i = 1; i< 5; i++){
+        const cloned = ContentQuestion.cloneNode(true);
+
+        AddQuestionu(cloned);
+        cloned.childNodes.item(3).value = 'question '+i;
+        cloned.childNodes.item(11).childNodes.forEach((current, index) => {
+            if (!current.classList){return};
+            let counting = 1;
+            current.childNodes.forEach(inputs => {
+                if (!inputs.classList){return};
+                counting+=1;
+                if (inputs.getAttribute('type') !== "radio"){
+                    inputs.value = 'answer' + counting;
+                }else{
+                    inputs.checked = true
+                }
+            })
+        })
+        QuestionsHolder.appendChild(cloned);
+    }
+    */
+////////////////////////////////////////////////////////////////////////////////////////
     
     CloneQuestion.addEventListener('click', () => {
         const cloned = QuestionsHolder.lastElementChild.cloneNode(true);

@@ -55,7 +55,7 @@
                 <section class="ExamFinishedBoard font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                     <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
                     <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
-                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-green-500 typeWriter">{{ScorePercentage}}%</span></h2>
+                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-green-500 percent typewriter">{{ScorePercentage}}%</span></h2>
                         <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500 typewriter">{{CorrectAnswers}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">{{QuestionsNumber}}</span></h2>
@@ -73,7 +73,7 @@
                 <section class="ExamFinishedBoard2 font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                     <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
                     <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
-                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500 typewriter">{{ScorePercentage}}%</span></h2>
+                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500 percent typewriter">{{ScorePercentage}}%</span></h2>
                         <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500 typewriter">{{CorrectAnswers}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">{{QuestionsNumber}}</span></h2>
@@ -92,7 +92,7 @@
                 <section class="ExamFinishedBoard3 font-family-Cairo w-[95%] h-full self-center p-2 mb-10 flex flex-col justify-center items-center">
                     <h1 class="font-bold text-center text-[2em] lg:text-[3.5em] xl:text-[3.5em] mb-10 self-center">!لقد أنهيت الامتحان بنجاح</h1>
                     <div class="assignmentData text-center space-y-3 flex flex-col" dir="rtl">
-                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500 typewriter">{{ScorePercentage}}%</span></h2>
+                        <h2 class="font-bold text-[2.25em]">التقييم: <span class="text-red-500 percent typewriter">{{ScorePercentage}}%</span></h2>
                         <h2 class="font-normal text-[1.75em]">مدة الامتحان: <span class="text-red-500">{{AssignmentLength}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة الصحيحة: <span class="text-green-500 typewriter">{{CorrectAnswers}}</span></h2>
                         <h2 class="font-normal text-[1.75em]">عدد الاسئلة: <span class="text-green-500">{{QuestionsNumber}}</span></h2>
@@ -139,9 +139,10 @@ function getCookie(cname) {
         }
     }
 
-    Array.from(document.querySelectorAll('.typeWriter')).forEach((ele) => {
-        const value = ele.textContent.replace('%', '');
-        if (value == '0'){return};
+    window.onload = function(){
+        Array.from(document.getElementsByClassName('typewriter')).forEach((ele) => {
+            const value = ele.textContent.replace('%', '');
+    if (value == '0'){return};
     var finalValue = parseInt(value);
     var duration = 2000; // Animation duration in milliseconds
     var interval = Math.floor(duration / finalValue);
@@ -150,20 +151,22 @@ function getCookie(cname) {
 
     var timer = setInterval(function() {
         count++;
-        result = count + '%';
+        if (ele.classList.contains('percent')){
+            result = count + '%';
+        }else{
+            result = count;
+        }
         ele.textContent = result;
         if (count === finalValue) {
             clearInterval(timer);
         }
     }, interval);
-    })
+
+        })
+    }
 
     function RepeatAssignment(){
-        //if (location.href.includes('result')){
-            location.href = location.href.replace('result', 'exercise').replace('/'+location.href.split('/')[6], '');
-        //}else{
-
-        //}
+        location.href = location.href.replace('result', 'exercise').replace('/'+location.href.split('/')[6], '');
     }
 </script>
 

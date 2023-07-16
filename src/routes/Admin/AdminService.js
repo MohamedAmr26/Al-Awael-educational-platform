@@ -142,7 +142,7 @@ router.get('/walletRequestsARR', (req, res) => {
 })
 
 router.post('/uploadLecture', async (req, res) => {
-    const token = req.body.token;
+    const token = req.cookies.adminToken;
     const Lecture = req.body.NewLecture;
     const Subject = req.body.Subject;
     
@@ -150,6 +150,23 @@ router.post('/uploadLecture', async (req, res) => {
         const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
         try{
             Subjects_Database.collection(Subject).insertOne(Lecture);
+            res.send({success: true});
+        }catch(err){
+            res.send({error: `${err} ,error in uploading to database!`}).status(500);
+        }
+    }catch(err){
+        res.send({error: `${err} ,error in stringing the token!`}).status(500);
+    }
+})
+router.post('/uploadAssignment', async (req, res) => {
+    const token = req.cookies.adminToken;
+    const Assignment = req.body.NewLecture;
+    const Subject = req.body.Subject;
+    
+    try{
+        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+        try{
+            Subjects_Database.collection(Subject).insertOne(Assignment);
             res.send({success: true});
         }catch(err){
             res.send({error: `${err} ,error in uploading to database!`}).status(500);
