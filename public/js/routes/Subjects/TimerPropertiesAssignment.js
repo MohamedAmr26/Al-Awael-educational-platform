@@ -27,9 +27,8 @@ let hours, minutes, seconds; // variables for time units
 function getCountdown(){
     if (hours === "00" && minutes === "00" && seconds === "01"){
         canAsk = false;
-        finishLecture();
         clearInterval(inter);
-        location.reload();
+        finishLecture();
         console.log('time finished');
     }else{
 	    // find the amount of "seconds" between now and target

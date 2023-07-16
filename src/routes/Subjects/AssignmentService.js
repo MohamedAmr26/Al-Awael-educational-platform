@@ -93,7 +93,11 @@ router.get('/:SubjectID/:AssignmentName/exercise', checkToken, assignChecking, a
                     res.redirect(`/assignment/${SubjectID}/${AssignmentName}/${BoughtAssignments2.AssignmentScore.split('/').join('&')}/result`)
                 }
                 else{
-                    res.render('AssignmentExercise.hbs',{AssignmentName, AssignmentLength: req.assignmentDocument.AssignmentLength});
+                    if (BoughtAssignments2.AlterAssignmentScore !== "0/0"){
+                        res.redirect(`/assignment/${SubjectID}/${AssignmentName}/${BoughtAssignments2.AlterAssignmentScore.split('/').join('&')}/result`)
+                    }else{
+                        res.render('AssignmentExercise.hbs',{AssignmentName, AssignmentLength: req.assignmentDocument.AssignmentLength});
+                    }
                 }
             }else{
                 res.sendFile(path.join(publicDirectory, '404Page.html'));
@@ -156,7 +160,7 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
                     AssignmentPrice: assignmentDocument.AssignmentPrice,
                     AssignmentCollection: SubjectID,
                     AssignmentFinished: false,
-                    AssignmentScore: '0/0',
+                    AssignmentScore: "0/0",
                     TriesNumber: 0,
                     MinimumRate: assignmentDocument.MinimumRate,
                     AlterAssignmentScore: "0/0"
@@ -325,6 +329,7 @@ router.get('/:SubjectID/:AssignmentName/:Score/sendResult', checkToken, assignCh
                     await BoughtLecturesCollection.updateOne(document, {$set: {AlterAssignmentScore: Score.split('&').join("/"), TriesNumber: 1}});
                     res.send({success: true})
                 }else{
+                    console.log('yeah here')
                     res.status(404).send({err: 'Cannot find the document'});
                 }
             }

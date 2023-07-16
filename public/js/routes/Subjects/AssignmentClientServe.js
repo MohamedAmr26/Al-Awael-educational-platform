@@ -254,7 +254,7 @@ function Submit(){
     }
 }
 
-function finishLecture(){
+async function finishLecture(){
     let AssignmentContent = ResponseGlobal.AssignmentContent;
     let AssignmentContentImageURLs = ResponseGlobal.AssignmentContentImageURLs;
     if (failed == true){AssignmentContent = ResponseGlobal.AlterAssignmentContent; AssignmentContentImageURLs = ResponseGlobal.AlterAssignmentContentImagesURLs}
@@ -300,6 +300,6 @@ function finishLecture(){
             location.href = `/assignment/${subjectID}/${encodeURIComponent(AssignmentName)}/${ScoreFormat}/result`;
         }
     }).catch(err => {
-        alert(err + ", refresh the page and try again!");
+        console.log(err + ", refresh the page and try again!");
     });
 }
