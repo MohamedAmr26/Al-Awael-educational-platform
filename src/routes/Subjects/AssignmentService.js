@@ -115,7 +115,12 @@ router.get('/checkAfford/:SubjectID/:AssignmentName', checkToken, async (req, re
         const assignment = await subjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
         if (assignment){
             if (assignment.AssignmentPrice <= WalletBalance){
-                CheckAlreadyIn();
+                const BoughtAssignment = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
+                if (BoughtAssignment){
+                    res.send({alreadyBought: true})
+                }else{
+                    CheckAlreadyIn();
+                }
             }else{
                 res.send({noBalance: true})
             }
@@ -213,7 +218,12 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
             if (boughtOrNot && assign.AssignmentName === boughtOrNot.AssignmentName){
                 ButtonSort.push("Bought&"+assign.AssignmentName);
             }else{
-                ButtonSort.push("Buy&"+ assign.AssignmentName);
+                const boughtOrNot = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: assign.AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
+                if (!boughtOrNot){
+                    ButtonSort.push("Buy&"+ assign.AssignmentName);
+                }else{
+                    ButtonSort.push("Done&"+ assign.AssignmentName);
+                }
             }
         })
     );

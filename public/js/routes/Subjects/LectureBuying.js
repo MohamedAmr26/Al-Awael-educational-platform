@@ -63,8 +63,16 @@ async function BuyAssignment(){
             }, 1500);
         }else if (response.alreadyIn){
             SuccessCurrent = false;
-            console.log('you are already in a lecture, finish it first!');
+            console.log('you are already in an assignment, finish it first!');
             const ErrorMessage2 = document.querySelector('#ErrorMessage3');
+            ErrorMessage2.classList.remove('hidden');
+            setTimeout(() => {
+                ErrorMessage2.classList.add('hidden');
+            }, 1500);
+        }else if(response.alreadyBought){
+            SuccessCurrent = false;
+            console.log('you already bought an assignment, cannot buy once again!');
+            const ErrorMessage2 = document.querySelector('#ErrorMessage5');
             ErrorMessage2.classList.remove('hidden');
             setTimeout(() => {
                 ErrorMessage2.classList.add('hidden');
@@ -201,6 +209,7 @@ async function BuyLecture(){
         fetch(`${location.origin}/assignment/getButtonSort?SubjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
             if (response.ButtonSort){
                 const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');
+                const DoneButtons = document.getElementsByClassName('DoneAssignmentButton');
                 const BuyButtons = document.getElementsByClassName('BuyAssignmentButton');
 
                 function DeleteAll(buttons){
@@ -216,7 +225,9 @@ async function BuyLecture(){
                             BuyButtons[index].classList.remove('hidden');
                         }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
                             BoughtButtons[index].classList.remove('hidden');
-                        }    
+                        }else if (response.ButtonSort[y].split('&')[0] == "Done" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
+                            DoneButtons[index].classList.remove('hidden');
+                        }
                     })
                 })
                 DeleteAll(BuyButtons);

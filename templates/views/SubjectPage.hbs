@@ -72,6 +72,7 @@
         </div>
         <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage3">!قم بأنهاء الأمتحان السابق أولا لشراء هذا الأمتحان</h3>
         <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage4">!رصيدك الحالي في المحفظة لا يسمح لشراء الأمتحان</h3>
+        <h3 class="text-right font-semibold leading-4 mb-4 text-red-500 bg-gray-50 text-lg hidden" id="ErrorMessage5">!لقد قمت بشراء الأمتحان من قبل, لا يمكنك شراءه مرة اخري</h3>
     </div>
     </div>
     </div>
@@ -124,6 +125,7 @@
                                 <button id="CaretButton" class="focus:outline-none rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 self-center h-10 w-10" onclick="OpenContent(this, {{@index}}, true)"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
                                 <button class="BuyAssignmentButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModalAssignment('{{this.AssignmentName}}', '{{this.AssignmentPrice}}', '{{this.AssignmentLength}}')">شراء الأمتحان</button>
                                 <button class="BoughtAssignmentButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/assignment/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.AssignmentName}}`">أكمل الامتحان</button>
+                                <button class="DoneAssignmentButton bg-gray-500 rounded-2xl hidden text-lg py-1.5 px-4 text-white transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="alertCannotBuy()">أشتريت مسبقاً</button>
                             </div>
                             <div class="AssignmentContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
                                 <h1 class="my-2 hidden font-bold text-gray-600">عدد الاسئلة: <span class="font-normal text-red-600">{{count this.AssignmentContent}} سؤال</span></h1>
@@ -140,6 +142,7 @@
 </div>
 
     {{>footer}}
+    <script src="js/sweetAlert.js"></script>
     <script src="js/routes/Subjects/OpenContentEffect.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <script src="js/GetUserDataFromToken.js"></script>
@@ -166,5 +169,14 @@
             })
         }
         Rearrange()
+
+        function alertCannotBuy(){
+            Swal.fire({
+                title: 'حدث خطأ',
+                text: 'لا يمكنك شراء الأمتحان اكثر من مرة واحدة فقط',
+                icon: 'error',
+                allowOutsideClick: true
+            })
+        }
     </script>
 </body>
