@@ -40,9 +40,28 @@ function checkToken(req, res, next){
         res.redirect('/');
     }
 }
+async function getCurrentLectureAssignment(req, res, next){
+    const billingLec = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}, HomeworkFinished: {$eq: false}});
+    if (billingLec){
+        req.currentLectureAssignment = '/mySubjects/'+billingLec.LectureCollection;
+        next();
+    }else{
+        const billingAssignment = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}, AssignmentFinished: {$eq: false}});
+        if (billingAssignment){
+            req.currentLectureAssignment = '/mySubjects/'+billingAssignment.AssignmentCollection;
+            next();
+        }else{
+            req.currentLectureAssignment = null;
+            next();
+        }    
+    }
+}
 
-router.get('/', checkToken, (req, res) =>{
-    res.render('MySubjects.hbs');
+router.get('/', checkToken, getCurrentLectureAssignment, (req, res) =>{
+    res.render('MySubjects.hbs', {
+        currentLectureAssignmentStatus: '',
+        currentLectureAssignmentLink: !req.currentLectureAssignment === null? req.currentLectureAssignment : null
+    });
 })
 router.get('/getButtonSort', checkToken, async (req, res) => {
     var ButtonSort = [];
@@ -67,7 +86,7 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
 
     res.send({ButtonSort});
 })
-router.get('/:subjectID', checkToken, async (req, res) => {
+router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
     const token = req.cookies.token;
     const subjectID = req.params.subjectID;
@@ -97,7 +116,9 @@ router.get('/:subjectID', checkToken, async (req, res) => {
                                 Lectures,
                                 Assignments,
                                 WalletBalance,
-                                videoID: '73ae9335-d071-491e-91f4-e35f4e7af970'
+                                videoID: '73ae9335-d071-491e-91f4-e35f4e7af970',
+                                currentLectureAssignmentStatus: '',
+                                currentLectureAssignmentLink: req.currentLectureAssignment
                             });
                         break;
                     }else if(Object.keys(RequiredSubjects.Subjects)[i] !== subjectID && i+1 === Object.values(RequiredSubjects.Subjects).length){
