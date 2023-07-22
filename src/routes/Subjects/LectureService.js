@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const datefns = require('date-fns');
 const path = require('path');
 const publicDirectory = path.join(__dirname, '../../../public');
-const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
+const {AccountsCollection, PlansLecturesCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
 const cookieParser = require('cookie-parser');
 
@@ -57,8 +57,25 @@ router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) 
     try{
         const lecture = await subjectCollection.findOne({LectureName: {$eq: LectureName}});
         if (lecture){
-            if (lecture.LecturePrice <= WalletBalance){
-                res.send({success: true});
+            if (WalletBalance >= lecture.LecturePrice){
+                try{
+                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+                    if (doc){
+                        Object.keys(doc.Subjects).forEach((ele, index) => {
+                            if (ele === SubjectID && Object.values(doc.Subjects)[index].includes(LectureName) == true){
+                                res.send({lectureInPlan: true});
+                            }else{
+                                if(index+1 === Object.keys(doc.Subjects).length){
+                                    res.send({success: true});
+                                }
+                            }
+                        })
+                    }else{
+                        res.status(404);
+                    }
+                }catch(err){
+                    res.status(500).send(err);
+                }
             }else{
                 res.send({fail: true})
             }
@@ -104,7 +121,30 @@ router.put('/', async (req, res) => {
     }
 })
 
-router.post('/', async (req, res) => {
+async function checkPlan(req, res, next){
+    try{
+        const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+        if (doc){
+            Object.keys(doc.Subjects).forEach((ele, index) => {
+                if (ele === req.body.LectureCollection && Object.values(doc.Subjects)[index].includes(req.body.LectureName) == true){
+                    req.inPlan = true;
+                    next();
+                }else{
+                    if(index+1 === Object.keys(doc.Subjects).length){
+                        req.normal = true;
+                        next();
+                    }
+                }
+            })
+        }else{
+            res.status(404);
+        }
+    }catch(err){
+        res.status(500).send(err);
+    }
+}
+
+router.post('/', checkToken, checkPlan, async (req, res) => {
     try{
         // Withdraw from user balance
         const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.body.phoneNumber}});
@@ -120,7 +160,9 @@ router.post('/', async (req, res) => {
                 HomeworkScore: ''
             });
             
-            AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
+            if (req.normal){
+                AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
+            }
             res.send({success: true});
         }else{
             res.status(500).send({err: 'error while finding the account!'});

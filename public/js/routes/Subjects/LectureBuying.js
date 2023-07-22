@@ -1,4 +1,4 @@
-function OpenBuyModal(Name, Price, EstimatedTime){
+function OpenBuyModal(Name, Price, EstimatedTime, val){
     const modal = document.querySelector('#modal');
     const LectureNameInput = document.querySelector('.LectureNameModal');
     const LecturePriceInput = document.querySelector('.LecturePriceModal');
@@ -6,7 +6,9 @@ function OpenBuyModal(Name, Price, EstimatedTime){
     const RemainingTimeInput = document.querySelector('.LectureRemainingModal');
 
     if (modal.classList.contains('hidden')){
-        modal.classList.remove('hidden');
+        if (!val){
+            modal.classList.remove('hidden');
+        }
         LectureNameInput.textContent = Name;
         LecturePriceInput.textContent = Price + ' جنية';
         EstimatedTimeInput.textContent = EstimatedTime;
@@ -92,8 +94,6 @@ async function BuyLecture(){
         return
     }
     Debounce = true;
-    const WalletBalance = document.querySelector('#WalletBalance').textContent;
-    const LecturePrice = document.querySelector('.LecturePriceModal').textContent.split(' ')[0];
     const modal = document.querySelector('#modal');
     const LectureNameInput = document.querySelector('.LectureNameModal').textContent;
     const LecturePriceInput = document.querySelector('.LecturePriceModal').textContent;
@@ -118,6 +118,33 @@ async function BuyLecture(){
                     }, 1500);
                 }
             })
+        }else if (response.lectureInPlan){
+            //Validate that the user don't have any current lecture
+            await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}`, {method:"GET"}).then(response => response.json()).then(response =>{
+                if (response.success){
+                    console.log('Du bist in einem Plan!');
+                    if (modal.classList.contains('hidden')){
+                        SuccessCurrent = true;
+                        continueProccessing();
+                    }else{
+                        SuccessCurrent = false;
+                        const ErrorMessage3 = document.querySelector('#ErrorMessage3');
+                        ErrorMessage3.classList.remove('hidden');
+                        setTimeout(() => {
+                            ErrorMessage3.classList.add('hidden');
+                        }, 1500);    
+                    }        
+                }else if (response.fail){
+                    SuccessCurrent = false;
+                    console.log('you are already in a lecture, finish it first!');
+                    Swal.fire({
+                        title: 'حدث خطأ',
+                        text: '!لا يمكنك التسجيل للحصة الا بعد الانتهاء من الحصة المسجلة حاليا',
+                        icon: 'error',
+                        allowOutsideClick: true
+                    })        
+                }
+            })            
         }else{
             const ErrorMessage = document.querySelector('#ErrorMessage');
             ErrorMessage.classList.remove('hidden');
@@ -180,6 +207,7 @@ async function BuyLecture(){
                 const BoughtButtons = document.getElementsByClassName('BoughtButton');
                 const HMButtons = document.getElementsByClassName('HomeworkButton');
                 const BuyButtons = document.getElementsByClassName('BuyButton');
+                const GotButtons = document.getElementsByClassName('GotButton');
 
                 function DeleteAll(buttons){
                     for (let z = 0; z < buttons.length; z++){
@@ -188,19 +216,23 @@ async function BuyLecture(){
                         }
                     }
                 }
-                for (let y = 0; y < response.ButtonSort.length; y++){
-                    if (response.ButtonSort[y] == "Buy" && BuyButtons[y]){
-                        BuyButtons[y].classList.remove('hidden');
-                    }else if(response.ButtonSort[y] == "Bought" && BoughtButtons[y]){
-                        BoughtButtons[y].classList.remove('hidden');
-                    }
-                    else if (response.ButtonSort[y] == "Homework" && HMButtons[y]){
-                        HMButtons[y].classList.remove('hidden');
-                    }
-                }
+                Array.from(BoughtButtons).forEach((boButton, index) => {
+                    response.ButtonSort.forEach((ele, y) => {
+                        if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
+                            BuyButtons[index].classList.remove('hidden');
+                        }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
+                            BoughtButtons[index].classList.remove('hidden');
+                        }else if (response.ButtonSort[y].split('&')[0] == "Homework" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
+                            HMButtons[index].classList.remove('hidden');
+                        }else if (response.ButtonSort[y].split('&')[0] == "Got" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
+                            GotButtons[index].classList.remove('hidden');
+                        }
+                    })
+                })
                 DeleteAll(BuyButtons);
                 DeleteAll(BoughtButtons);
-                DeleteAll(HMButtons);    
+                DeleteAll(HMButtons);
+                DeleteAll(GotButtons);
             }
         }).catch(err => {
             console.log(err)
@@ -221,11 +253,11 @@ async function BuyLecture(){
                 }
                 Array.from(BoughtButtons).forEach((boButton, index) => {
                     response.ButtonSort.forEach((ele, y) => {
-                        if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
+                        if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
                             BuyButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
+                        }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
                             BoughtButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Done" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === response.ButtonSort[y].split('&')[1]){
+                        }else if (response.ButtonSort[y].split('&')[0] == "Done" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
                             DoneButtons[index].classList.remove('hidden');
                         }
                     })
