@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
     <base href="/">
     <meta charset="UTF-8">
@@ -20,7 +20,7 @@
             <a href="/dashboard/latestActivity" class="notselected">النشاط مؤخراً</a>
             <a class="locked" class="notselected">الجدول</a>
             <a href="/dashboard/wallet" class="notselected">المحفظة</a>
-            <a href="#" class="notselected">الباقات</a>
+            <a href="/dashboard/plans" class="notselected">الباقات</a>
             <a href="#" class="notselected">المواد الدراسية</a>
         {{/colorSelected}}
     </div>
@@ -34,7 +34,7 @@
         <a href="/dashboard/latestActivity" class="my-2">النشاط مؤخراً</a><hr>
         <a class="locked" class="my-2">الجدول</a><hr>
         <a href="/dashboard/wallet" class="my-2">المحفظة</a><hr>
-        <a href="#" class="my-2">الباقات</a><hr>
+        <a href="/dashboard/plans" class="my-2">الباقات</a><hr>
         <a href="#" class="my-2">المواد الدراسية</a>
     </div>
     <div class="fixed background"></div>
@@ -134,6 +134,74 @@
                 }
             </style>
             {{/if}}
+            {{#if plans}}
+            <div class="plansDisplay font-family-Cairo">
+                <div class="CardsHolder flex flex-row-reverse gap-x-10 my-8 flex-wrap justify-center">
+                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center bg-slate-400 rounded-xl">
+                        <div class="bg-gray-200 text-slate-500 rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
+                            <h1 class="text-2xl font-bold">باقة الأوائل الفضية</h1>
+                        </div>
+                        <div class="advantages text-right self-end mx-5 mt-5 space-y-5 text-white">
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك 4 مواد</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">حصص لكل مادة 8</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">كل الصفوف الدراسية</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%تخفيض 20</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%25 نقاط زائدة</h1>
+                        </div>
+                        <div class="text-4xl font-bold mr-5 flex text-red-600 my-5">
+                            <s>800</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">640</span>
+                        </div>
+                        <button class="text-slate-600 text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-slate-700">أشتري الأن</button>
+                    </div>
+                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center bg-[#DBB42C] rounded-xl">
+                        <div class="bg-gray-200 text-orange-400 rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
+                            <h1 class="text-2xl font-bold">باقة الأوائل الذهبية</h1>
+                        </div>
+                        <div class="advantages text-right self-end mx-5 mt-5 space-y-5 text-white">
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك 8 مواد</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">حصص لكل مادة 8</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">كل الصفوف الدراسية</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%تخفيض 20</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%25 نقاط زائدة</h1>
+                        </div>
+                        <div class="text-4xl font-bold flex text-red-600 my-5">
+                            <s>1600</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">1280</span>
+                        </div>
+                        <button class="text-[#DBB42C] text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]">أشتري الأن</button>
+                    </div>
+                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center bg-[#91c7d3] rounded-xl">
+                        <div class="bg-gray-200 text-[#799197] rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
+                            <h1 class="text-2xl font-bold">باقة الأوائل الألماسية</h1>
+                        </div>
+                        <div class="advantages text-right self-end mx-5 mt-5 space-y-5 text-white">
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك 10 مواد</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">حصص لكل مادة 8</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">الصف الأول الثانوي فقط</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%تخفيض 20</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%25 نقاط زائدة</h1>
+                        </div>
+                        <div class="text-4xl font-bold flex text-red-600 my-5">
+                            <s>2000</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">1600</span>
+                        </div>
+                        <button class="text-[#91c7d3] text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]">أشتري الأن</button>
+                    </div>
+                </div>
+                <hr class="mx-auto w-4/5 bg-black h-0.5">
+                <div class="text-right w-4/5 my-10">
+                    <h1 class="beforeDotblack relative text-2xl font-bold mr-5">باقتك الحالية : <span>لا يوجد</span></h1>
+                    <div class="planCard hidden relative w-72 h-24 py-4 px-4 bg-gradient-to-r from-[--GoldenPlanColor] ml-10 my-5 lg:ml-[60%] xl:ml-[60%] from-40% to-[#948D75] to-100%">
+                        <h1 id="planName" class="mt-2 text-white font-bold text-center text-2xl drop-shadow-md">باقة الاوائل الذهبية</h1>
+                        <i class="fa-solid fa-gem text-white text-4xl"></i>
+                    </div>
+                    <h1 class="beforeDotblack relative text-2xl font-bold mr-5">الباقة سارية حتي : <span>غير معروف</span></h1>
+                </div>
+                <div class="buttonsHolder my-10 flex gap-5 justify-center mx-auto flex-wrap">
+                    <button class="bg-red-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-red-600">ايقاف الباقة</button>
+                    <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-green-600">تجديد الباقة يدوياً</button>
+                    <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
+                </div>
+            </div>
+            {{/if}}
     </div>
     </div>
 </body>
@@ -152,5 +220,18 @@
         document.querySelector('.menuMobileSection').classList.add('translate-x-[100%]');
         document.querySelector('.menuMobileSection').classList.remove('translate-x-[0%]');
      } 
+    }
+    function changeButton(button){
+        if (!button.classList.contains('unactivated')){
+            button.classList.add('unactivated');
+            button.textContent='تجديد الباقة التلقائي : غير مفعل';
+            button.classList.remove('bg-green-500');
+            button.classList.add('bg-red-500');
+        }else{
+            button.classList.remove('unactivated');
+            button.textContent='تجديد الباقة التلقائي : مفعل';
+            button.classList.add('bg-green-500');
+            button.classList.remove('bg-red-500');
+        }
     }
 </script>

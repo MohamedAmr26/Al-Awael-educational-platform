@@ -162,6 +162,17 @@ router.post('/', checkToken, checkPlan, async (req, res) => {
             
             if (req.normal){
                 AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
+            }else{
+                try{
+                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+                    if (doc){
+                        PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection}`]: {$eq: req.body.LectureName}}});
+                    }else{
+                        res.status(404);
+                    }
+                }catch(err){
+                    res.status(500).send(err);
+                }
             }
             res.send({success: true});
         }else{

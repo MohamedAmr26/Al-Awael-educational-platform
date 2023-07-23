@@ -27,5 +27,8 @@ router.get('/latestActivity', checkToken, (req, res) => {
 router.get('/wallet', checkToken, (req, res) => {
     res.render('dashboard.hbs', {wallet: true, name: "المحفظة"});
 })
+router.get('/plans', checkToken, (req, res) => {
+    res.render('dashboard.hbs', {plans: true, name: "الباقات"});
+})
 
 module.exports = router;
