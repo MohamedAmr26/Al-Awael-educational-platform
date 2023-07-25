@@ -57,6 +57,13 @@ document.querySelector('.OrderButton').onclick = function(){
                     icon: 'error',
                     allowOutsideClick: true
                 })
+            }else if(response.alreadyIn){
+                Swal.fire({
+                    title: 'حدث خطأ',
+                    text: 'أنت لديك حاليا في حسابك باقة لم يتنهي مدتها',
+                    icon: 'error',
+                    allowOutsideClick: true
+                })
             }
         }).catch(err => {
             console.log(err)

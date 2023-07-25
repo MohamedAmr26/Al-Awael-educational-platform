@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const {TranslateGrade} = require('../../TranslateGrade');
 const publicDirectory = path.join(__dirname, '../../../public');
+const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 
 async function checkToken(req, res, next){
     try{
@@ -54,35 +55,60 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
     }
     const {Grade, StudyingSection, LanguageSection, WalletBalance, phoneNumber} = req.userData;
     const {Subjects} = req.body;
+    let pass = false;
 
     // check afford
     if (WalletBalance >= plan.PriceAfterDiscount && plan.Grades.includes(TranslateGrade(Grade))){
-        // make new document in plansLectures, take money from the wallet
-        let newSubjects = {};
-        for (const ele of Subjects){
-            try{
-                const subjectCollection = Subjects_Database.collection(ele);
-                if (subjectCollection){
-                    const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < plan.SubjectsNumber});
-                    newSubjects[ele] = lectures;
-
-                    if (lectures.length < 8) {
-                        do
-                        newSubjects[ele].push('Upcoming');
-                        while(lectures.length < 8)
+        // check that user isn't in on another plan (alreadyIn)
+        try{
+            const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+            if (doc){
+                if (Number(String(formatDistanceToNowStrict(new Date(doc.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30){
+                    //delete previous plan
+                    try{
+                        await PlansLecturesCollection.deleteOne(doc);
+                        pass = true;
+                    }catch{
+                        res.send({error: 'something wrong happend!, try again later 500'});
                     }
+                }else{
+                    res.send({alreadyIn: true});
                 }
+            }else{
+                pass = true;
+            }
+        }catch(err){
+            res.send({error: 'something wrong happend!, try again later 500'});
+        }
+
+        if (pass == true){
+            // make new document in plansLectures, take money from the wallet
+            let newSubjects = {};
+            for (const ele of Subjects){
+                try{
+                    const subjectCollection = Subjects_Database.collection(ele);
+                    if (subjectCollection){
+                        const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < plan.SubjectsNumber});
+                        newSubjects[ele] = lectures;
+
+                        if (lectures.length < 8) {
+                            do
+                            newSubjects[ele].push('Upcoming');
+                            while(lectures.length < 8)
+                        }
+                    }
+                }catch{
+                    res.send({error: 'something wrong happend!, try again later 500'});
+                }
+            };    
+
+            try{
+                await PlansLecturesCollection.insertOne({phoneNumber, PlanName: plan.PlanName, Subjects: newSubjects, SubscriptionDate: new Date()});
+                await AccountsCollection.updateOne(req.userData, {$inc: {WalletBalance: -plan.PriceAfterDiscount}});
+                res.send({success: true});
             }catch{
                 res.send({error: 'something wrong happend!, try again later 500'});
             }
-        };    
-
-        try{
-            await PlansLecturesCollection.insertOne({phoneNumber, Subjects: newSubjects, SubscriptionDate: new Date()});
-            await AccountsCollection.updateOne(req.userData, {$inc: {WalletBalance: -plan.PriceAfterDiscount}});
-            res.send({success: true});
-        }catch{
-            res.send({error: 'something wrong happend!, try again later 500'});
         }
     }else{
         res.send({cannotAfford: true});

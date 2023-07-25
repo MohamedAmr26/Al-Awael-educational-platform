@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const {client, PlansCollection, Alweal_Users_Database, AccountsCollection, TokensCollection} = require('../../mongoDB');
+const {client, PlansCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const {TranslateGrade} = require('../../TranslateGrade');
+const {format, formatDistance, formatDistanceToNowStrict, formatRelative, addDays, parseISO} = require('date-fns');
 
 async function checkToken(req, res, next){
     try{
@@ -34,7 +35,8 @@ router.get('/wallet', checkToken, (req, res) => {
 })
 router.get('/plans', checkToken, async (req, res) => {
     const plansCards = (await PlansCollection.find().toArray()).filter((ele) => {return ele.Grades.includes(TranslateGrade(req.userData.Grade))});
-    res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
+    const currentPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+    res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
 })
 
 module.exports = router;
