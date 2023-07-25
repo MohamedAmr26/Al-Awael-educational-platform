@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const path = require('path');
-const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection} = require('../../mongoDB');
+const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
@@ -24,7 +24,12 @@ async function checkToken(req, res, next){
 
 router.get('/form/:_id', checkToken, async (req, res) =>{
     const {_id} = req.params;
-    const plan = await PlansCollection.findOne({_id: {$eq: new ID(_id.slice(1, _id.length))}});
+    let plan;
+    try{
+        plan = await PlansCollection.findOne({_id: {$eq: new ID(_id.slice(1, _id.length))}});
+    }catch{
+        res.sendFile(path.join(publicDirectory, "/404Page.html"));
+    }
     const {Grade, StudyingSection, LanguageSection} = req.userData;
 
     if (plan && plan.Grades.includes(TranslateGrade(Grade))){
@@ -36,6 +41,51 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
         }
     }else{
         res.sendFile(path.join(publicDirectory, "/404Page.html"));
+    }
+})
+
+router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
+    const {_id} = req.params;
+    let plan;
+    try{
+        plan = await PlansCollection.findOne({_id: {$eq: new ID(_id.slice(1, _id.length))}});
+    }catch{
+        res.send({error: 'we cannot find the plan you are looking for!'});
+    }
+    const {Grade, StudyingSection, LanguageSection, WalletBalance, phoneNumber} = req.userData;
+    const {Subjects} = req.body;
+
+    // check afford
+    if (WalletBalance >= plan.PriceAfterDiscount && plan.Grades.includes(TranslateGrade(Grade))){
+        // make new document in plansLectures, take money from the wallet
+        let newSubjects = {};
+        for (const ele of Subjects){
+            try{
+                const subjectCollection = Subjects_Database.collection(ele);
+                if (subjectCollection){
+                    const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < plan.SubjectsNumber});
+                    newSubjects[ele] = lectures;
+
+                    if (lectures.length < 8) {
+                        do
+                        newSubjects[ele].push('Upcoming');
+                        while(lectures.length < 8)
+                    }
+                }
+            }catch{
+                res.send({error: 'something wrong happend!, try again later 500'});
+            }
+        };    
+
+        try{
+            await PlansLecturesCollection.insertOne({phoneNumber, Subjects: newSubjects, SubscriptionDate: new Date()});
+            await AccountsCollection.updateOne(req.userData, {$inc: {WalletBalance: -plan.PriceAfterDiscount}});
+            res.send({success: true});
+        }catch{
+            res.send({error: 'something wrong happend!, try again later 500'});
+        }
+    }else{
+        res.send({cannotAfford: true});
     }
 })
 

@@ -32,11 +32,11 @@
       </div>
     </div>
 
-    <p class="mt-8 text-lg font-medium"><span class="mt-8 text-lg font-medium counter">0 - 8</span> المواد الدراسية</p>
+    <p class="mt-8 text-lg font-medium"><span class="mt-8 text-lg font-medium counter">0 - {{plan.SubjectsNumber}}</span> المواد الدراسية</p>
     <form class="mt-5 grid gap-6 overflow-y-scroll max-h-[500px]">
       {{#each subjects}}
         <div class="relative">
-          <input class="peer hidden" id="radio_{{@index}}" name="radio_{{@index}}" type="checkbox" onclick="peer(this)" />
+          <input class="peer hidden" id="radio_{{@index}}" name="{{@key}}" type="checkbox" onclick="peer(this)" />
           <span class="peer-checked:border-gray-700 absolute right-4 top-1/2 box-content block h-3 w-3 -translate-y-1/2 rounded-full border-8 border-gray-300 bg-white"></span>
           <label class="peer-checked:border-2 peer-checked:border-gray-700 peer-checked:bg-gray-50 flex cursor-pointer select-none rounded-lg border border-gray-300 p-4" for="radio_{{@index}}">
             <img class="w-14 object-contain" src="/Assets/SubjectsImages/{{this}}.jpg" alt="" />
@@ -55,19 +55,19 @@
       <div class="mt-6 border-t border-b py-2" dir="rtl">
         <div class="flex items-center justify-between">
           <p class="text-sm font-medium text-gray-900">السعر قبل الخصم</p>
-          <p class="font-semibold text-gray-900"><s>800</s> جنية</p>
+          <p class="font-semibold text-gray-900"><s>{{plan.PriceBeforeDiscount}}</s> جنية</p>
         </div>
         <div class="flex items-center justify-between">
           <p class="text-sm font-medium text-gray-900">السعر بعد الخصم</p>
-          <p class="font-semibold text-gray-900">640 جنية</p>
+          <p class="font-semibold text-gray-900">{{plan.PriceAfterDiscount}} جنية</p>
         </div>
       </div>
       <div class="mt-6 flex items-center justify-between">
         <p class="text-sm font-medium text-gray-900">المجموع</p>
-        <p class="text-2xl font-semibold text-gray-900">640 جنية</p>
+        <p class="text-2xl font-semibold text-gray-900">{{plan.PriceAfterDiscount}} جنية</p>
       </div>
     </div>
-    <button type="submit" class="mt-4 w-full rounded-md bg-gray-900 px-6 py-3 font-medium text-white">طلب الباقة</button>
+    <button type="submit" class="OrderButton mt-4 w-full rounded-md bg-gray-900 px-6 py-3 font-medium text-white">طلب الباقة</button>
     <p class="text-sm font-medium text-gray-900 text-right mb-4 mt-3">أوافق علي الشروط والأحكام</p>
   </div>
 </div>
@@ -75,6 +75,7 @@
 
 <script src="js/sweetAlert.js"></script>
 <script>
+  const SubjectsNumber = {{json plan.SubjectsNumber}};
   const counter = document.querySelector('.counter');
   const peers = document.querySelectorAll('.peer');
   let count = 0;
@@ -85,8 +86,8 @@
     }else{
       count-=1;
     }
-    counter.textContent = count + ' - ' + 8;
-    if (count === 8){
+    counter.textContent = count + ' - ' + {{plan.SubjectsNumber}};
+    if (count === {{json plan.SubjectsNumber}}){
       Array.from(peers).forEach((ele) => {
         if (ele.checked === false){
           ele.disabled = true;
@@ -98,5 +99,5 @@
       })
     }
   }
-
 </script>
+<script src="js/routes/Plans/PlanSubmit.js"></script>

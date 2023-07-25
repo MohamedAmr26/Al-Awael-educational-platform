@@ -58,16 +58,16 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
                     const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
                     if (doc){
                         Object.keys(doc.Subjects).forEach((ele, index) => {
-                            if (ele === SubjectID && Object.values(doc.Subjects)[index].includes(assign.LectureName) == true){
-                                ButtonSort.push("Got&"+ assign.LectureName);
-                            }else{
-                                if(index+1 === Object.keys(doc.Subjects).length){
+                            if (ele === SubjectID){
+                                if (Object.values(doc.Subjects)[index].includes(assign.LectureName) == true){
+                                    ButtonSort.push("Got&"+ assign.LectureName);
+                                }else{
                                     ButtonSort.push("Buy&"+ assign.LectureName);
                                 }
                             }
                         })
                     }else{
-                        res.status(404);
+                        ButtonSort.push("Buy&"+ assign.LectureName);
                     }
                 }catch(err){
                     res.status(500).send(err);

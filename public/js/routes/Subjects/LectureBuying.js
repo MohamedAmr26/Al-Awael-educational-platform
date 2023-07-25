@@ -216,6 +216,7 @@ async function BuyLecture(){
                         }
                     }
                 }
+
                 Array.from(BoughtButtons).forEach((boButton, index) => {
                     response.ButtonSort.forEach((ele, y) => {
                         if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
