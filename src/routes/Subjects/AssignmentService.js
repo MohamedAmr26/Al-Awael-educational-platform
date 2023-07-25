@@ -7,6 +7,7 @@ const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
 const cookieParser = require('cookie-parser');
+const {TranslateGrade} = require('../../TranslateGrade');
 
 async function checkToken(req, res, next){
     try{
@@ -19,28 +20,6 @@ async function checkToken(req, res, next){
         next();
     }catch{
         res.redirect('/mySubjects');
-    }
-}
-function TranslateGrade(Grade){
-    switch(Grade){
-        case "middleFirst":
-            return "1P";
-            break;
-        case "middleSecond":
-            return "2P";
-            break;
-        case "middleThird":
-            return "3P";
-            break;
-        case "secondaryOne":
-            return "1S";
-            break;
-        case "secondaryTwo":
-            return "2S";
-            break;
-        case "secondaryThree":
-            return "3S";
-            break;
     }
 }
 

@@ -15,6 +15,7 @@ const SubjectsRoute = require('./routes/Subjects/SubjectsService');
 const adminRoute = require('./routes/Admin/AdminService');
 const LectureRoute = require('./routes/Subjects/LectureService');
 const AssignmentRoute = require('./routes/Subjects/AssignmentService');
+const PlansRoute = require('./routes/Plans/PlansService');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 
 app.set('view engine', 'hbs');
@@ -78,6 +79,7 @@ app.use('/admin', adminRoute);
 app.use('/mySubjects', SubjectsRoute);
 app.use('/mySubjects/lecture', LectureRoute);
 app.use('/assignment', AssignmentRoute);
+app.use('/plans', PlansRoute)
 
 app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));

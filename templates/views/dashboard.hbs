@@ -137,54 +137,23 @@
             {{#if plans}}
             <div class="plansDisplay font-family-Cairo">
                 <div class="CardsHolder flex flex-row-reverse gap-x-10 my-8 flex-wrap justify-center">
-                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center bg-slate-400 rounded-xl">
-                        <div class="bg-gray-200 text-slate-500 rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
-                            <h1 class="text-2xl font-bold">باقة الأوائل الفضية</h1>
+                    {{#each plansCards}}
+                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center {{this.color1}} rounded-xl">
+                        <div class="bg-gray-200 {{this.color2}} rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
+                            <h1 class="text-2xl font-bold">{{this.PlanName}}</h1>
                         </div>
                         <div class="advantages text-right self-end mx-5 mt-5 space-y-5 text-white">
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك 4 مواد</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك {{this.SubjectsNumber}} مواد</h1>
                             <h1 class="beforeDot relative text-2xl font-bold mr-5">حصص لكل مادة 8</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">كل الصفوف الدراسية</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%تخفيض 20</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%25 نقاط زائدة</h1>
-                        </div>
-                        <div class="text-4xl font-bold mr-5 flex text-red-600 my-5">
-                            <s>800</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">640</span>
-                        </div>
-                        <button class="text-slate-600 text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-slate-700">أشتري الأن</button>
-                    </div>
-                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center bg-[#DBB42C] rounded-xl">
-                        <div class="bg-gray-200 text-orange-400 rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
-                            <h1 class="text-2xl font-bold">باقة الأوائل الذهبية</h1>
-                        </div>
-                        <div class="advantages text-right self-end mx-5 mt-5 space-y-5 text-white">
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك 8 مواد</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">حصص لكل مادة 8</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">كل الصفوف الدراسية</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%تخفيض 20</h1>
+                            <h1 class="beforeDot relative text-2xl font-bold mr-5">تخفيض %{{this.Discount}}</h1>
                             <h1 class="beforeDot relative text-2xl font-bold mr-5">%25 نقاط زائدة</h1>
                         </div>
                         <div class="text-4xl font-bold flex text-red-600 my-5">
-                            <s>1600</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">1280</span>
+                            <s>{{this.PriceBeforeDiscount}}</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">{{this.PriceAfterDiscount}}</span>
                         </div>
-                        <button class="text-[#DBB42C] text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]">أشتري الأن</button>
+                        <button class="{{this.color3}} text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]" onclick="location.href=`${location.origin}/plans/form/${{{this._id}}}`">أشتري الأن</button>
                     </div>
-                    <div class="plansCard min-w-[350px] md:min-w-[400px] lg:min-w-[400px] xl:min-w-[400px] min-h-fit my-8 pb-8 shadow-2xl flex flex-col items-center bg-[#91c7d3] rounded-xl">
-                        <div class="bg-gray-200 text-[#799197] rounded-xl shadow-xl p-5 py-10 text-center w-1/2 h-fit -translate-y-5 overflow-hidden stampAfter">
-                            <h1 class="text-2xl font-bold">باقة الأوائل الألماسية</h1>
-                        </div>
-                        <div class="advantages text-right self-end mx-5 mt-5 space-y-5 text-white">
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">أشتراك 10 مواد</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">حصص لكل مادة 8</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">الصف الأول الثانوي فقط</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%تخفيض 20</h1>
-                            <h1 class="beforeDot relative text-2xl font-bold mr-5">%25 نقاط زائدة</h1>
-                        </div>
-                        <div class="text-4xl font-bold flex text-red-600 my-5">
-                            <s>2000</s>&nbsp;<span>بدلاً من</span>&nbsp;<span class="text-green-300 drop-shadow-lg">1600</span>
-                        </div>
-                        <button class="text-[#91c7d3] text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]">أشتري الأن</button>
-                    </div>
+                    {{/each}}
                 </div>
                 <hr class="mx-auto w-4/5 bg-black h-0.5">
                 <div class="text-right w-4/5 my-10">

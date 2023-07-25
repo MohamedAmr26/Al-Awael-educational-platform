@@ -7,29 +7,7 @@ const cookieParser = require('cookie-parser');
 const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, PlansLecturesCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
-
-function TranslateGrade(Grade){
-    switch(Grade){
-        case "middleFirst":
-            return "1P";
-            break;
-        case "middleSecond":
-            return "2P";
-            break;
-        case "middleThird":
-            return "3P";
-            break;
-        case "secondaryOne":
-            return "1S";
-            break;
-        case "secondaryTwo":
-            return "2S";
-            break;
-        case "secondaryThree":
-            return "3S";
-            break;
-    }
-}
+const {TranslateGrade} = require('../../TranslateGrade');
 
 function checkToken(req, res, next){
     try{

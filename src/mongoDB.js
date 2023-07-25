@@ -15,6 +15,7 @@ const Subjects_Database = client.db('Subjects');
 
 const AccountsCollection = Alwael_Users_Database.collection('Accounts');
 const PlansLecturesCollection = Alwael_Users_Database.collection('PlansLectures');
+const PlansCollection = Alwael_Users_Database.collection('Plans');
 const TokensCollection = Alwael_Users_Database.collection('Tokens');
 const WalletRequestsCollection = Admins_Database.collection('WalletRequests');
 const AdminsAccountsCollection = Admins_Database.collection('Accounts');
@@ -37,5 +38,6 @@ module.exports = {
     TeachersCollection,
     BoughtLecturesCollection,
     AdminsAccountsCollection,
-    PlansLecturesCollection
+    PlansLecturesCollection,
+    PlansCollection
 };
