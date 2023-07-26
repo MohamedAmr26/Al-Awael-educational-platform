@@ -36,7 +36,11 @@ router.get('/wallet', checkToken, (req, res) => {
 router.get('/plans', checkToken, async (req, res) => {
     const plansCards = (await PlansCollection.find().toArray()).filter((ele) => {return ele.Grades.includes(TranslateGrade(req.userData.Grade))});
     const currentPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
-    res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
+    if (currentPlan && currentPlan.SubscriptionDate){
+        res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
+    }else{
+        res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
+    }
 })
 
 module.exports = router;

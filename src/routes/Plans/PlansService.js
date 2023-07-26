@@ -129,44 +129,45 @@ router.put('/updatePlanLectures/:SubjectID', checkToken, checkPlan, async (req, 
     // check that user has subjectID property the same in the params
     // update the whole array of the subject to the new lectures
     const {SubjectID} = req.params;
-
-    if (Number(String(formatDistanceToNowStrict(new Date(req.userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) < 30){
-        let newSubjects = {};
-        try{
-            const subjectCollection = Subjects_Database.collection(SubjectID);
-            if (subjectCollection){
-                const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
-                newSubjects[SubjectID] = lectures;
-    
-                if (lectures.length < 8) {
-                    do
-                    newSubjects[SubjectID].push('Upcoming');
-                    while(lectures.length < 8)
-                }
-
-                for (const ele of lectures) {
-                    const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
-                    if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
-                        newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
+    if (req.userPlan){
+        if (Number(String(formatDistanceToNowStrict(new Date(req.userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) < 30){
+            let newSubjects = {};
+            try{
+                const subjectCollection = Subjects_Database.collection(SubjectID);
+                if (subjectCollection){
+                    const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
+                    newSubjects[SubjectID] = lectures;
+        
+                    if (lectures.length < 8) {
+                        do
+                        newSubjects[SubjectID].push('Upcoming');
+                        while(lectures.length < 8)
                     }
+    
+                    for (const ele of lectures) {
+                        const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
+                        if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
+                            newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
+                        }
+                    }
+                    
+    
+                    // Update the array
+                    try{
+                        await PlansLecturesCollection.updateOne(req.userPlan, {$set: {Subjects: newSubjects}});
+                        res.send(newSubjects);
+                    }catch{
+                        res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
+                    }
+                }else{
+                    res.send({error: 'input error, try again later 404 [updatePlanLectures]'});
                 }
-                
-
-                // Update the array
-                try{
-                    await PlansLecturesCollection.updateOne(req.userPlan, {$set: {Subjects: newSubjects}});
-                    res.send(newSubjects);
-                }catch{
-                    res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
-                }
-            }else{
-                res.send({error: 'input error, try again later 404 [updatePlanLectures]'});
-            }
-        }catch{
-            res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
+            }catch{
+                res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
+            }    
+        }else{
+            res.send({error: 'cannot update plans lectures!'});
         }    
-    }else{
-        res.send({error: 'cannot update plans lectures!'});
     }
 })
 
