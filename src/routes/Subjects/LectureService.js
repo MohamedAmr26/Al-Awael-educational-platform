@@ -73,7 +73,7 @@ router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) 
                             }
                         })
                     }else{
-                        res.status(404);
+                        res.send({success: true});
                     }
                 }catch(err){
                     res.status(500).send(err);
@@ -85,7 +85,6 @@ router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) 
             res.status(404);
         }
     }catch(err){
-        console.log('yeah error 500')
         res.send(err).status(500);
     }
 })
@@ -143,6 +142,7 @@ async function checkPlan(req, res, next){
             })
         }else{
             req.normal = true;
+            next();
         }
     }catch(err){
         res.status(500).send(err);

@@ -92,17 +92,26 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
         if (pass == true){
             // make new document in plansLectures, take money from the wallet
             let newSubjects = {};
-            for (const ele of Subjects){
+
+            for (const SubjectID of Subjects){
                 try{
-                    const subjectCollection = Subjects_Database.collection(ele);
+                    const subjectCollection = Subjects_Database.collection(SubjectID);
                     if (subjectCollection){
                         const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
-                        newSubjects[ele] = lectures;
+                        newSubjects[SubjectID] = lectures;
 
-                        if (lectures.length < 8) {
+                        for (const ele of lectures) {
+                            const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
+                            
+                            if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
+                                newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
+                            }
+                        }
+
+                        if (newSubjects[SubjectID].length < 8) {
                             do
-                            newSubjects[ele].push('Upcoming');
-                            while(lectures.length < 8)
+                            newSubjects[SubjectID].push('Upcoming');
+                            while(newSubjects[SubjectID].length < 8)
                         }
                     }
                 }catch{
