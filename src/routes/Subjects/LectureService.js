@@ -51,7 +51,7 @@ async function checkLecture(req, res, next){
 
 router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) => {
     const {SubjectID, LectureName} = req.params;
-    const {WalletBalance} = req.userData;
+    const {WalletBalance, phoneNumber} = req.userData;
     const subjectCollection = Subjects_Database.collection(SubjectID);
 
     try{
@@ -59,15 +59,17 @@ router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) 
         if (lecture){
             if (WalletBalance >= lecture.LecturePrice){
                 try{
-                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
                     if (doc){
                         Object.keys(doc.Subjects).forEach((ele, index) => {
-                            if (ele === SubjectID && Object.values(doc.Subjects)[index].includes(LectureName) == true){
-                                res.send({lectureInPlan: true});
-                            }else{
-                                if(index+1 === Object.keys(doc.Subjects).length){
-                                    res.send({success: true});
-                                }
+                            if (ele === SubjectID){
+                                if (Object.values(doc.Subjects)[index].includes(LectureName) == true){
+                                    res.send({lectureInPlan: true});
+                                }else{
+                                    if(index+1 === Object.keys(doc.Subjects).length){
+                                        res.send({success: true});
+                                    }
+                                }    
                             }
                         })
                     }else{
@@ -83,6 +85,7 @@ router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) 
             res.status(404);
         }
     }catch(err){
+        console.log('yeah error 500')
         res.send(err).status(500);
     }
 })
@@ -94,7 +97,7 @@ router.get('/homeWorkReport', (req, res) => {
     res.render('HomeworkPageReport.hbs');
 })
 
-router.get('/loadRemainingTime', async (req, res) => {
+router.get('/loadRemainingTime', checkToken, async (req, res) => {
     const LectureName = Object.keys(req.query)[1];
     const phoneNumber = Object.keys(req.query)[0];
 
@@ -106,7 +109,7 @@ router.get('/loadRemainingTime', async (req, res) => {
     }
 })
 
-router.put('/', async (req, res) => {
+router.put('/', checkToken, async (req, res) => {
     // Save the remaining time
     const RemainingTime = req.body.RemainingTime;
     const phoneNumber = req.body.phoneNumber;
@@ -126,18 +129,20 @@ async function checkPlan(req, res, next){
         const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
         if (doc){
             Object.keys(doc.Subjects).forEach((ele, index) => {
-                if (ele === req.body.LectureCollection && Object.values(doc.Subjects)[index].includes(req.body.LectureName) == true){
-                    req.inPlan = true;
-                    next();
-                }else{
-                    if(index+1 === Object.keys(doc.Subjects).length){
-                        req.normal = true;
+                if (ele === req.body.LectureCollection){
+                    if (Object.values(doc.Subjects)[index].includes(req.body.LectureName) == true){
+                        req.inPlan = true;
                         next();
-                    }
+                    }else{
+                        if(index+1 === Object.keys(doc.Subjects).length){
+                            req.normal = true;
+                            next();
+                        }
+                    }    
                 }
             })
         }else{
-            res.status(404);
+            req.normal = true;
         }
     }catch(err){
         res.status(500).send(err);
@@ -145,38 +150,35 @@ async function checkPlan(req, res, next){
 }
 
 router.post('/', checkToken, checkPlan, async (req, res) => {
+    async function insertBoughtLecture(value){
+        await BoughtLecturesCollection.insertOne({
+            phoneNumber: req.body.phoneNumber,
+            LectureName: req.body.LectureName,
+            LecturePrice: Number(req.body.LecturePrice),
+            LectureCollection: req.body.LectureCollection,
+            LectureEstimatedTime: req.body.LectureEstimatedTime,
+            LectureRemainingTime: req.body.LectureEstimatedTime,
+            HomeworkFinished: false,
+            HomeworkScore: '',
+            PlanLecture: value
+        });
+    }
+
     try{
         // Withdraw from user balance
-        const UserData = await AccountsCollection.findOne({phoneNumber: {$eq: req.body.phoneNumber}});
-        if (UserData){
-            await BoughtLecturesCollection.insertOne({
-                phoneNumber: req.body.phoneNumber,
-                LectureName: req.body.LectureName,
-                LecturePrice: Number(req.body.LecturePrice),
-                LectureCollection: req.body.LectureCollection,
-                LectureEstimatedTime: req.body.LectureEstimatedTime,
-                LectureRemainingTime: req.body.LectureEstimatedTime,
-                HomeworkFinished: false,
-                HomeworkScore: ''
-            });
-            
-            if (req.normal){
-                AccountsCollection.updateOne(UserData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
-            }else{
-                try{
-                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
-                    if (doc){
-                        PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection}`]: {$eq: req.body.LectureName}}});
-                    }else{
-                        res.status(404);
-                    }
-                }catch(err){
-                    res.status(500).send(err);
-                }
-            }
+        if (req.normal){
+            await insertBoughtLecture(false);
+            AccountsCollection.updateOne(req.userData, {$inc:{WalletBalance: Number(-req.body.LecturePrice)}});
             res.send({success: true});
         }else{
-            res.status(500).send({err: 'error while finding the account!'});
+            const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+            if (doc){
+                await insertBoughtLecture(true);
+                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection}`]: {$eq: req.body.LectureName}}});
+                res.send({success: true});
+            }else{
+                res.status(404);
+            }
         }
     }catch(err){
         res.status(500).send(err);
@@ -239,25 +241,24 @@ router.put('/loadHomework', checkToken, async (req, res) => {
     }
 })
 
-router.get('/checkCurrentLecture', async (req, res) => {
-    const token = req.cookies.token;
-    const lectureName = req.query.LectureName;
-    const stringifiedToken = await getUserDataFromToken(token);
-    if (stringifiedToken.error) {return res.status(401).send(' ,refresh and try again!');}
-    const phoneNumber = String(stringifiedToken.phoneNumber);
+router.get('/checkCurrentLecture', checkToken, async (req, res) => {
+    const phoneNumber = req.decoded.phoneNumber;
 
     try{
         const billingLec = await BoughtLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
         if (billingLec){
+            // User has an ongoing lecture (unfinished homework)
             res.send({fail: true});
         }else{
+            // User is not in a lecture
             res.send({success: true});
         }
     }catch(err){
-        res.status(401).send(err+ ' , problem in searching for user bought lecture!');
+        res.status(404).send(err+ ' , problem in searching for user bought lecture!');
     }
-})
-router.get('/toHomework', async (req, res) => {
+});
+
+router.get('/toHomework', checkToken, async (req, res) => {
     const phoneNumber = req.query.phoneNumber;
     const LectureName = req.query.LectureName;
 

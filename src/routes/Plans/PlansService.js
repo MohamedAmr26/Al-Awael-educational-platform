@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const path = require('path');
-const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection} = require('../../mongoDB');
+const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
@@ -17,6 +17,14 @@ async function checkToken(req, res, next){
         // Optional (Get user data)
         req.userData = await AccountsCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
 
+        next();
+    }catch{
+        res.redirect('/');
+    }
+}
+async function checkPlan(req, res, next){
+    try{
+        req.userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
         next();
     }catch{
         res.redirect('/');
@@ -69,7 +77,7 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                         await PlansLecturesCollection.deleteOne(doc);
                         pass = true;
                     }catch{
-                        res.send({error: 'something wrong happend!, try again later 500'});
+                        res.send({error: 'something wrong happend!, try again later 500 [purchasePlan]'});
                     }
                 }else{
                     res.send({alreadyIn: true});
@@ -78,7 +86,7 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                 pass = true;
             }
         }catch(err){
-            res.send({error: 'something wrong happend!, try again later 500'});
+            res.send({error: 'something wrong happend!, try again later 500 [purchasePlan]'});
         }
 
         if (pass == true){
@@ -88,7 +96,7 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                 try{
                     const subjectCollection = Subjects_Database.collection(ele);
                     if (subjectCollection){
-                        const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < plan.SubjectsNumber});
+                        const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
                         newSubjects[ele] = lectures;
 
                         if (lectures.length < 8) {
@@ -98,20 +106,67 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                         }
                     }
                 }catch{
-                    res.send({error: 'something wrong happend!, try again later 500'});
+                    res.send({error: 'something wrong happend!, try again later 500 [purchasePlan]'});
                 }
-            };    
+            };
 
             try{
                 await PlansLecturesCollection.insertOne({phoneNumber, PlanName: plan.PlanName, Subjects: newSubjects, SubscriptionDate: new Date()});
                 await AccountsCollection.updateOne(req.userData, {$inc: {WalletBalance: -plan.PriceAfterDiscount}});
                 res.send({success: true});
             }catch{
-                res.send({error: 'something wrong happend!, try again later 500'});
+                res.send({error: 'something wrong happend!, try again later 500 [purchasePlan]'});
             }
         }
     }else{
         res.send({cannotAfford: true});
+    }
+})
+
+router.put('/updatePlanLectures/:SubjectID', checkToken, checkPlan, async (req, res) => {
+    // check that the user has plan DONE (req.userPlan)
+    // get the lectures from subjectID
+    // check that user has subjectID property the same in the params
+    // update the whole array of the subject to the new lectures
+    const {SubjectID} = req.params;
+
+    if (Number(String(formatDistanceToNowStrict(new Date(req.userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) < 30){
+        let newSubjects = {};
+        try{
+            const subjectCollection = Subjects_Database.collection(SubjectID);
+            if (subjectCollection){
+                const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
+                newSubjects[SubjectID] = lectures;
+    
+                if (lectures.length < 8) {
+                    do
+                    newSubjects[SubjectID].push('Upcoming');
+                    while(lectures.length < 8)
+                }
+
+                for (const ele of lectures) {
+                    const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
+                    if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
+                        newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
+                    }
+                }
+                
+
+                // Update the array
+                try{
+                    await PlansLecturesCollection.updateOne(req.userPlan, {$set: {Subjects: newSubjects}});
+                    res.send(newSubjects);
+                }catch{
+                    res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
+                }
+            }else{
+                res.send({error: 'input error, try again later 404 [updatePlanLectures]'});
+            }
+        }catch{
+            res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
+        }    
+    }else{
+        res.send({error: 'cannot update plans lectures!'});
     }
 })
 

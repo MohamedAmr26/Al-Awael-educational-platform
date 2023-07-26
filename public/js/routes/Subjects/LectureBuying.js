@@ -101,10 +101,10 @@ async function BuyLecture(){
     var SuccessCurrent = false;
 
     // Validate that the balance equals or bigger than the lecture price
-    await fetch(`${location.origin}/mySubjects/lecture/checkAfford/${location.href.split('/')[4]}/${encodeURIComponent(LectureNameInput)}`, {method:"GET"}).then(response => response.json()).then(async response =>{
+    await fetch(`${location.origin}/mySubjects/lecture/checkAfford/${location.href.split('/')[4]}/${LectureNameInput}`, {method:"GET"}).then(response => response.json()).then(async (response) =>{
         if (response.success){
             //Validate that the user don't have any current lecture
-            await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture`, {method:"GET"}).then(response => response.json()).then(response =>{
                 if (response.success){
                     SuccessCurrent = true;
                     continueProccessing();
@@ -120,11 +120,12 @@ async function BuyLecture(){
             })
         }else if (response.lectureInPlan){
             //Validate that the user don't have any current lecture
-            await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture?LectureName=${LectureNameInput}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            await fetch(`${location.origin}/mySubjects/lecture/checkCurrentLecture`, {method:"GET"}).then(response => response.json()).then((response) =>{
                 if (response.success){
                     console.log('Du bist in einem Plan!');
                     if (modal.classList.contains('hidden')){
                         SuccessCurrent = true;
+                        console.log('yeah')
                         continueProccessing();
                     }else{
                         SuccessCurrent = false;
@@ -144,7 +145,9 @@ async function BuyLecture(){
                         allowOutsideClick: true
                     })        
                 }
-            })            
+            }).catch((err) => {
+                console.log(err)
+            })
         }else{
             const ErrorMessage = document.querySelector('#ErrorMessage');
             ErrorMessage.classList.remove('hidden');
