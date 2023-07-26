@@ -154,7 +154,7 @@ router.put('/updatePlanLectures/:SubjectID', checkToken, checkPlan, async (req, 
     
                     // Update the array
                     try{
-                        await PlansLecturesCollection.updateOne(req.userPlan, {$set: {Subjects: newSubjects}});
+                        await PlansLecturesCollection.updateOne(req.userPlan, {$set: {[`Subjects.${SubjectID}`]: newSubjects[SubjectID]}});
                         res.send(newSubjects);
                     }catch{
                         res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});

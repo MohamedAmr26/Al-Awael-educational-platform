@@ -2,7 +2,7 @@ fetch(`${location.origin}/plans/updatePlanLectures/${location.pathname.split('/m
     if (response.error){
         console.error(response.error);
     }else{
-        console.log(response)
+        console.log('updated successfully')
     }
 }).catch(err => {
     console.log(err)
