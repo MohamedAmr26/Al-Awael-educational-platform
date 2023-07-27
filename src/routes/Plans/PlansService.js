@@ -105,6 +105,7 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                             
                             if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
                                 newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
+                                newSubjects[SubjectID].push('Upcoming');
                             }
                         }
 
@@ -140,34 +141,36 @@ router.put('/updatePlanLectures/:SubjectID', checkToken, checkPlan, async (req, 
     const {SubjectID} = req.params;
     if (req.userPlan){
         if (Number(String(formatDistanceToNowStrict(new Date(req.userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) < 30){
-            let newSubjects = {};
+            let newSubjects = [];
+            
             try{
                 const subjectCollection = Subjects_Database.collection(SubjectID);
                 if (subjectCollection){
                     const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
-                    newSubjects[SubjectID] = lectures;
-        
-                    if (lectures.length < 8) {
-                        do
-                        newSubjects[SubjectID].push('Upcoming');
-                        while(lectures.length < 8)
-                    }
-    
+                    newSubjects = lectures;
+                    let resultSubjects = lectures;
+
                     for (const ele of lectures) {
                         const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
-                        if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
-                            newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
+                        if (boughtPlansLectures && newSubjects.includes(boughtPlansLectures.LectureName) == true){
+                            newSubjects = newSubjects.filter(item => item !== boughtPlansLectures.LectureName);
                         }
                     }
                     
-    
-                    // Update the array
+                    req.userPlan.Subjects[SubjectID].forEach((ele, index) => {
+                        if (ele !== newSubjects[index] && ele !== "Upcoming"){
+                            resultSubjects.push(newSubjects[index]);
+                        }
+                    })
+
+                    res.send(resultSubjects);
+                    /* Update the array
                     try{
-                        await PlansLecturesCollection.updateOne(req.userPlan, {$set: {[`Subjects.${SubjectID}`]: newSubjects[SubjectID]}});
-                        res.send(newSubjects);
+                        await PlansLecturesCollection.updateOne(req.userPlan, {$set: {[`Subjects.${SubjectID}`]: newSubjects}});
+                        res.send({newSubjects});
                     }catch{
                         res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
-                    }
+                    }*/
                 }else{
                     res.send({error: 'input error, try again later 404 [updatePlanLectures]'});
                 }

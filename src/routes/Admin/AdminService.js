@@ -144,12 +144,23 @@ router.get('/walletRequestsARR', (req, res) => {
 router.post('/uploadLecture', async (req, res) => {
     const token = req.cookies.adminToken;
     const Lecture = req.body.NewLecture;
-    const Subject = req.body.Subject;
+    const SubjectID = req.body.Subject;
     
     try{
         const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
         try{
-            Subjects_Database.collection(Subject).insertOne(Lecture);
+            const plan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+            if (plan){
+                for (const ele of plan.Subjects[SubjectID]) {
+                    if (ele === "Upcoming"){
+                        plan.Subjects[SubjectID].pop(ele);
+                        plan.Subjects[SubjectID].push(Lecture.LectureName);
+                        break;
+                    }
+                }
+            }
+
+            await Subjects_Database.collection(SubjectID).insertOne(Lecture);
             res.send({success: true});
         }catch(err){
             res.send({error: `${err} ,error in uploading to database!`}).status(500);
@@ -166,7 +177,7 @@ router.post('/uploadAssignment', async (req, res) => {
     try{
         const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
         try{
-            Subjects_Database.collection(Subject).insertOne(Assignment);
+            await Subjects_Database.collection(Subject).insertOne(Assignment);
             res.send({success: true});
         }catch(err){
             res.send({error: `${err} ,error in uploading to database!`}).status(500);
@@ -179,8 +190,8 @@ router.post('/formatDate', (req, res) => {
     var date = new Date(req.body.CreationDate);
     res.send({text: format(date, 'MM/dd/yyyy')});
 })
-router.post('/walletRequests', (req, res) => {
-    WalletRequestsCollection.insertOne({
+router.post('/walletRequests', async (req, res) => {
+    await WalletRequestsCollection.insertOne({
         SendingPhoneNumber: req.body.SendingPhoneNumber,
         SenderPhoneNumber: req.body.SenderPhoneNumber,
         SenderPhoneNumber: req.body.SenderPhoneNumber,
