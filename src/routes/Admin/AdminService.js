@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
@@ -87,8 +87,8 @@ router.get('/lecturesFromSubject', async (req, res) => {
     try{
         const coll = Subjects_Database.collection(subject);
         try{
-            const lectures = await coll.find().toArray();
-            res.send(lectures);    
+            const lectures = (await coll.find().toArray()).filter((ele) => {return ele.LectureName});
+            res.send(lectures);
         }catch{
             res.send({ServerError: true});
         }
@@ -149,15 +149,24 @@ router.post('/uploadLecture', async (req, res) => {
     try{
         const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
         try{
-            const plan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+            const plan = await PlansLecturesCollection.find().toArray();
             if (plan){
-                for (const ele of plan.Subjects[SubjectID]) {
-                    if (ele === "Upcoming"){
-                        plan.Subjects[SubjectID].pop(ele);
-                        plan.Subjects[SubjectID].push(Lecture.LectureName);
-                        break;
+                plan.forEach(async (innerPlan) => {
+                    if (innerPlan.Subjects && innerPlan.Subjects[SubjectID]){
+                        for (let x = 0; x < innerPlan.Subjects[SubjectID].length; x++) {
+                            const ele = innerPlan.Subjects[SubjectID][x];
+                            if (ele === "Upcoming"){
+                                innerPlan.Subjects[SubjectID][x] = Lecture.LectureName;
+                                try{
+                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID}`]: innerPlan.Subjects[SubjectID]}});
+                                }catch{
+                                    res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
+                                }            
+                                break;
+                            }
+                        }
                     }
-                }
+                })
             }
 
             await Subjects_Database.collection(SubjectID).insertOne(Lecture);
@@ -237,10 +246,33 @@ router.delete('/walletRequests', (req, res) =>{
 })
 router.delete('/deleteLecture', async (req, res) =>{
     const ObjectIDClass = new ID(req.body._id);
-    const subject = req.body.subject;
+    const SubjectID = req.body.subject;
+    const coll = Subjects_Database.collection(SubjectID);
 
     try{
-        const coll = Subjects_Database.collection(subject);
+        const plan = await PlansLecturesCollection.find().toArray();
+        if (plan){
+            const deletedDoc = await coll.findOne({_id: {$eq: ObjectIDClass}});
+
+            plan.forEach(async (innerPlan) => {
+                if (innerPlan.Subjects && innerPlan.Subjects[SubjectID]){
+                    for (let x = 0; x < innerPlan.Subjects[SubjectID].length; x++) {
+                        const ele = innerPlan.Subjects[SubjectID][x];
+                        if (ele === deletedDoc.LectureName){
+                            //innerPlan.Subjects[SubjectID].splice(x, 1); removes it from the array
+                            innerPlan.Subjects[SubjectID][x] = "Upcoming"; // replaces it with Upcoming
+                            try{
+                                await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID}`]: innerPlan.Subjects[SubjectID]}});
+                            }catch{
+                                res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
+                            }
+                            break;
+                        }
+                    }
+                }
+            })
+        }
+        
         try{
             const deletedDoc = await coll.findOneAndDelete({_id: {$eq: ObjectIDClass}});
             res.send({Success: true})
@@ -259,6 +291,29 @@ router.put('/updateLecture', checkTokenRank, async (req, res) =>{
     try{
         const CurrentLecture = await Subjects_Database.collection(SubjectID).findOne({_id: {$eq: LectureID}});
         UpdatedLecture["LectureHomeworkImageURLs"] = CurrentLecture.LectureHomeworkImageURLs;
+
+        if (CurrentLecture.LectureName !== UpdatedLecture.LectureName){
+            const plan = await PlansLecturesCollection.find().toArray();
+            if (plan){    
+                plan.forEach(async (innerPlan) => {
+                    if (innerPlan.Subjects && innerPlan.Subjects[SubjectID]){
+                        for (let x = 0; x < innerPlan.Subjects[SubjectID].length; x++) {
+                            const ele = innerPlan.Subjects[SubjectID][x];
+                            if (ele === CurrentLecture.LectureName){
+                                innerPlan.Subjects[SubjectID][x] = UpdatedLecture.LectureName;
+                                try{
+                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID}`]: innerPlan.Subjects[SubjectID]}});
+                                }catch{
+                                    res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
+                                }
+                                break;
+                            }
+                        }
+                    }
+                })
+            }    
+        }
+
         await Subjects_Database.collection(SubjectID).findOneAndReplace({_id: {$eq: LectureID}}, UpdatedLecture, { projection: { LectureHomeworkImageURLs: 0 }});
         res.send({success: true});
     }catch(err){

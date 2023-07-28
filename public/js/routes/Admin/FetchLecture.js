@@ -40,6 +40,7 @@ form.onsubmit = async function(e){
     }
 
     await new Promise(async (resolve) => {
+        const ContentHolder = document.querySelector('.ContentHolder');
         for (let i = 0; i < ContentHolder.children.length; i++){
             Lecture.LectureContent[ContentHolder.children[i].children[0].value] = ContentHolder.children[i].children[2].value;
         }
