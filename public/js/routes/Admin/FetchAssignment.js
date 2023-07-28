@@ -3,7 +3,7 @@ const Grade = gradeSelect;
 const Subject = subjectsSelect;
 const LectureName = document.querySelector('#LectureName');
 const LecturePrice = lecturePrice;
-const LectureTeacher = document.querySelector('#AssignmentTeacher');
+const LectureTeacher = document.querySelector('#LectureTeacherSelect');
 const EstimatedTime = estimatedTimeInput;
 const form = document.querySelector('form');
 //QuestionsHolder

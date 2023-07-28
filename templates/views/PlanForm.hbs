@@ -27,7 +27,7 @@
         <div class="flex w-full flex-col px-4 py-4">
           <span class="font-semibold">{{plan.PlanName}}</span>
           <span class="float-right text-gray-400">{{plan.SubjectsNumber}} مواد دراسية</span>
-          <p class="text-lg font-bold">{{plan.PriceAfterDiscount}} جنية</p>
+          <p class="text-lg font-bold">{{plan.UserGradePrice}} جنية</p>
         </div>
       </div>
     </div>
@@ -55,16 +55,16 @@
       <div class="mt-6 border-t border-b py-2" dir="rtl">
         <div class="flex items-center justify-between">
           <p class="text-sm font-medium text-gray-900">السعر قبل الخصم</p>
-          <p class="font-semibold text-gray-900"><s>{{plan.PriceBeforeDiscount}}</s> جنية</p>
+          <p class="font-semibold text-gray-900"><s>{{plan.UserGradePriceBDiscount}}</s> جنية</p>
         </div>
         <div class="flex items-center justify-between">
           <p class="text-sm font-medium text-gray-900">السعر بعد الخصم</p>
-          <p class="font-semibold text-gray-900">{{plan.PriceAfterDiscount}} جنية</p>
+          <p class="font-semibold text-gray-900">{{plan.UserGradePrice}} جنية</p>
         </div>
       </div>
       <div class="mt-6 flex items-center justify-between">
         <p class="text-sm font-medium text-gray-900">المجموع</p>
-        <p class="text-2xl font-semibold text-gray-900">{{plan.PriceAfterDiscount}} جنية</p>
+        <p class="text-2xl font-semibold text-gray-900">{{plan.UserGradePrice}} <span>جنية</span></p>
       </div>
     </div>
     <button type="submit" class="OrderButton mt-4 w-full rounded-md bg-gray-900 px-6 py-3 font-medium text-white">طلب الباقة</button>

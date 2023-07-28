@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
@@ -101,6 +101,11 @@ router.get('/subjectsFromGrade', async (req, res) => {
     const grade = req.query.Grade;
     const gradeSubjects = await GradesCollection.find({Grade: {$eq: grade}}).toArray();
     res.send(gradeSubjects);
+})
+router.get('/teachersFromSubject/:subjectID', async (req, res) => {
+    const {subjectID} = req.params;
+    const teachers = (await TeachersCollection.find({}).toArray()).filter((ele) => {return ele.Subjects[subjectID]});
+    res.send(teachers);
 })
 
 router.post('/login', async (req, res) => {

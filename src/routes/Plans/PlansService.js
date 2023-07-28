@@ -41,9 +41,12 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
     }
     const {Grade, StudyingSection, LanguageSection} = req.userData;
 
-    if (plan && plan.Grades.includes(TranslateGrade(Grade))){
+    if (plan && plan.Grades[TranslateGrade(Grade)]){
         const subjects = await GradesCollection.findOne({Grade: {$eq: TranslateGrade(Grade)}, LanguageSection: {$eq: LanguageSection}, StudyingSection: {$eq: StudyingSection}});
         if (subjects){
+            plan.UserGradePrice = plan.Grades[TranslateGrade(req.userData.Grade)];
+            plan.UserGradePriceBDiscount = plan.UserGradePrice / (1 - (plan.Discount/100));
+        
             res.render('PlanForm.hbs', {plan, subjects: subjects.Subjects});    
         }else{
             res.sendFile(path.join(publicDirectory, "/404Page.html"));
@@ -130,56 +133,6 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
         }
     }else{
         res.send({cannotAfford: true});
-    }
-})
-
-router.put('/updatePlanLectures/:SubjectID', checkToken, checkPlan, async (req, res) => {
-    // check that the user has plan DONE (req.userPlan)
-    // get the lectures from subjectID
-    // check that user has subjectID property the same in the params
-    // update the whole array of the subject to the new lectures
-    const {SubjectID} = req.params;
-    if (req.userPlan){
-        if (Number(String(formatDistanceToNowStrict(new Date(req.userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) < 30){
-            let newSubjects = [];
-            
-            try{
-                const subjectCollection = Subjects_Database.collection(SubjectID);
-                if (subjectCollection){
-                    const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
-                    newSubjects = lectures;
-                    let resultSubjects = lectures;
-
-                    for (const ele of lectures) {
-                        const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
-                        if (boughtPlansLectures && newSubjects.includes(boughtPlansLectures.LectureName) == true){
-                            newSubjects = newSubjects.filter(item => item !== boughtPlansLectures.LectureName);
-                        }
-                    }
-                    
-                    req.userPlan.Subjects[SubjectID].forEach((ele, index) => {
-                        if (ele !== newSubjects[index] && ele !== "Upcoming"){
-                            resultSubjects.push(newSubjects[index]);
-                        }
-                    })
-
-                    res.send(resultSubjects);
-                    /* Update the array
-                    try{
-                        await PlansLecturesCollection.updateOne(req.userPlan, {$set: {[`Subjects.${SubjectID}`]: newSubjects}});
-                        res.send({newSubjects});
-                    }catch{
-                        res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
-                    }*/
-                }else{
-                    res.send({error: 'input error, try again later 404 [updatePlanLectures]'});
-                }
-            }catch{
-                res.send({error: 'something wrong happend!, try again later 500 [updatePlanLectures]'});
-            }    
-        }else{
-            res.send({error: 'cannot update plans lectures!'});
-        }    
     }
 })
 

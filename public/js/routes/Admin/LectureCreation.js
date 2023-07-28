@@ -2,6 +2,7 @@ const gradeSelect = document.querySelector('#Grade');
 const subjectsSelect = document.querySelector('#Subjects');
 const estimatedTimeInput = document.getElementById("EstimatedTime");
 const lecturePrice = document.getElementById("LecturePrice");
+const LectureTeacherSelect = document.getElementById("LectureTeacherSelect");
 
 function CreateOption(select, Option_Text , Option_Value){
     let newOption = new Option(Option_Text,Option_Value);
@@ -26,6 +27,7 @@ async function UpdateOptions(){
                 addedOptions = {};
             }
         });
+        UpdateOptionsTeachers();
     }).catch(error =>{
         // failed
         alert('please try again, error in fetching!')
@@ -34,6 +36,22 @@ async function UpdateOptions(){
 }
 
 UpdateOptions();
+
+async function UpdateOptionsTeachers(){
+    while (LectureTeacherSelect.options.length > 0) {
+        LectureTeacherSelect.remove(0);
+    }
+    await fetch(`${location.origin}/admin/teachersFromSubject/${subjectsSelect.value}`,{method:"GET", headers: {"Content-type": "application/json; charset=UTF-8"}}).then(response => response.json()).then(result =>{
+        result.forEach((current, index) => {
+            CreateOption(LectureTeacherSelect, current.Name, current.Name);    
+        });
+    }).catch(error =>{
+        // failed
+        alert('please try again, error in fetching!')
+        location.href = '/admin/panel';
+    })
+}
+
 // force the time input into a certain format
 // Add an event listener to the input field
 

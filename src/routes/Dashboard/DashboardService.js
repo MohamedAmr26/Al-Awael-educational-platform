@@ -34,8 +34,14 @@ router.get('/wallet', checkToken, (req, res) => {
     res.render('dashboard.hbs', {wallet: true, name: "المحفظة"});
 })
 router.get('/plans', checkToken, async (req, res) => {
-    const plansCards = (await PlansCollection.find().toArray()).filter((ele) => {return ele.Grades.includes(TranslateGrade(req.userData.Grade))});
+    let plansCards = (await PlansCollection.find().toArray()).filter((ele) => {return Object.keys(ele.Grades).includes(TranslateGrade(req.userData.Grade))});
     const currentPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+    plansCards.forEach((ele) => {
+        ele.UserGradePrice = ele.Grades[TranslateGrade(req.userData.Grade)];
+        ele.UserGradePriceBDiscount = ele.UserGradePrice / (1 - (ele.Discount/100));
+        // Original Price = Price After Discount / (1 - Discount Percentage)
+    });
+
     if (currentPlan && currentPlan.SubscriptionDate){
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
     }else{
