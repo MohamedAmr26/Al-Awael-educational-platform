@@ -1,13 +1,14 @@
 const express = require('express');
 const router = express.Router();
 const path = require('path');
-const {client, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('../../mongoDB');
+const {client, TeachersCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const {TranslateGrade} = require('../../TranslateGrade');
 const publicDirectory = path.join(__dirname, '../../../public');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
+const { promises } = require('dns');
 
 async function checkToken(req, res, next){
     try{
@@ -43,11 +44,27 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
 
     if (plan && plan.Grades[TranslateGrade(Grade)]){
         const subjects = await GradesCollection.findOne({Grade: {$eq: TranslateGrade(Grade)}, LanguageSection: {$eq: LanguageSection}, StudyingSection: {$eq: StudyingSection}});
+        let newSubjects = [];
+
+        try{
+            for (let i = 0; i < Object.keys(subjects.Subjects).length; i++) {
+                const ele = Object.keys(subjects.Subjects)[i];
+                const teachers = (await TeachersCollection.find({}).toArray()).filter((elem) => {return elem.Subjects[ele]});
+                if (teachers){
+                    teachers.forEach((teacher) => {
+                        newSubjects.push(Object.values(subjects.Subjects)[i] + " - " + teacher.Name);
+                    })
+                }
+            };
+        }catch{
+            res.sendFile(path.join(publicDirectory, "/404Page.html"));
+        }
+
         if (subjects){
             plan.UserGradePrice = plan.Grades[TranslateGrade(req.userData.Grade)];
             plan.UserGradePriceBDiscount = plan.UserGradePrice / (1 - (plan.Discount/100));
         
-            res.render('PlanForm.hbs', {plan, subjects: subjects.Subjects});    
+            res.render('PlanForm.hbs', {plan, subjects: newSubjects});    
         }else{
             res.sendFile(path.join(publicDirectory, "/404Page.html"));
         }

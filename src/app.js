@@ -49,6 +49,9 @@ hbs.registerHelper('filter', function(obj){
 hbs.registerHelper('count', function(obj){
     return Object.keys(obj).length;
 })
+hbs.registerHelper('cutTeacherName', function(obj){
+    return obj.split(" - ")[0];
+})
 hbs.registerHelper('if_eq', function (a, b, opts) {
     if (a === b) {
         return opts.fn(this);
