@@ -113,6 +113,7 @@
                                 {{#each (getObjectKey this.LectureContent)}}
                                     <h1 class="my-2 hidden">{{this}}</h1>
                                 {{/each}}
+                                <h1 class="my-2 hidden text-gray-600">معلم الحصة: <span class="font-normal text-red-600">محمد معاطي</span></h1>
                                 <h1 class="my-2 hidden text-gray-600">الواجب: <span class="font-normal text-red-600">{{count this.LectureHomework}} أسئلة</span></h1>
                                 <h1 class="my-2 hidden text-gray-600">مدة الحصة المتوقعة: <span class="font-normal text-red-600">{{this.EstimatedTime}}</span></h1>
                             </div>
@@ -131,6 +132,7 @@
                                 <button class="DoneAssignmentButton bg-gray-500 rounded-2xl hidden text-lg py-1.5 px-4 text-white transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="alertCannotBuy()">أشتريت مسبقاً</button>
                             </div>
                             <div class="AssignmentContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
+                                <h1 class="my-2 hidden font-bold text-gray-600">معلم الأمتحان: <span class="font-normal text-red-600">محمد معاطي</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">عدد الاسئلة: <span class="font-normal text-red-600">{{count this.AssignmentContent}} سؤال</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">مدة الامتحان: <span class="font-normal text-red-600">{{this.AssignmentLength}}</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">أقل تقييم: <span class="font-normal text-green-500">%50</span></h1>
