@@ -3,6 +3,7 @@ const Grade = gradeSelect;
 const Subject = subjectsSelect;
 const LectureName = document.querySelector('#LectureName');
 const LecturePrice = lecturePrice;
+const LectureTeacher = document.querySelector('#AssignmentTeacher');
 const EstimatedTime = estimatedTimeInput;
 const form = document.querySelector('form');
 //QuestionsHolder
@@ -30,10 +31,11 @@ form.addEventListener('keypress', function(e) {
 });
 form.onsubmit = async function(e){
     e.preventDefault();
-    const {AssignmentName, AssignmentPrice, AssignmentLength, AssignmentContent, AssignmentContentImageURLs, MinimumRate, LocalImages1} = await doIt(document.querySelector('.QuestionsHolder'), 1);
+    const {AssignmentName, AssignmentTeacher, AssignmentPrice, AssignmentLength, AssignmentContent, AssignmentContentImageURLs, MinimumRate, LocalImages1} = await doIt(document.querySelector('.QuestionsHolder'), 1);
     const AlterAssignment = await doIt(document.querySelector('.QuestionsHolder2'), 2);
     const ResultLecture = {
         AssignmentName,
+        AssignmentTeacher,
         AssignmentPrice,
         AssignmentLength,
         AssignmentContent,
@@ -84,6 +86,7 @@ form.onsubmit = async function(e){
         var Lecture = {
             AssignmentName: LectureName.value,
             AssignmentPrice: LecturePrice.value,
+            AssignmentTeacher: LectureTeacher.value,
             AssignmentLength: EstimatedTime.value,
             AssignmentContent: {},
             AssignmentContentImageURLs: [],

@@ -141,6 +141,7 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
                 await BoughtLecturesCollection.insertOne({
                     phoneNumber,
                     AssignmentName,
+                    AssignmentTeacher,
                     AssignmentPrice: assignmentDocument.AssignmentPrice,
                     AssignmentCollection: SubjectID,
                     AssignmentFinished: false,

@@ -31,6 +31,7 @@
                     <h3 class="text-center leading-4 mb-4 text-gray-900 text-2xl" id="modal-title">شراء الحصة</h3>
                     <div class="LectureDetails bg-gray-200 p-[10px] rounded-lg">
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">أسم الحصة : <span class="text-red-500 LectureNameModal"></span></h3>
+                        <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">معلم الحصة : <span class="text-red-500 LectureTeacherModal"></span></h3>
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">سعر الحصة : <span class="text-red-500 LecturePriceModal"></span></h3>
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">مدة الحصة المتوقعة: <span class="text-red-500 LectureEstimatedModal"></span></h3>
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">مدة الحصة المتبقي: <span class="text-red-500 LectureRemainingModal"></span></h3>
@@ -104,16 +105,16 @@
                             <h1 class="pt-1.5 ml-[30px] text-center lg:text-right xl:text-right">{{this.LectureName}}&nbsp;&nbsp;<i class="fa-solid fa-chalkboard-user text-xl"></i></h1>
                             <div class="self-end z-10">
                                 <button id="CaretButton" class="focus:outline-none rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 self-center h-10 w-10" onclick="OpenContent(this, {{@index}})"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
-                                <button class="BuyButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}')">شراء الحصة</button>
+                                <button class="BuyButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LectureTeacher}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}')">شراء الحصة</button>
                                 <button class="BoughtButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/mySubjects/lecture/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.LectureName}}`">أكمل الدراسة</button>
                                 <button class="HomeworkButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/mySubjects/lecture/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.LectureName}}`">أكمل الواجب</button>
-                                <button class="GotButton bg-orange-600 rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-orange-700 transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}', true);BuyLecture()">التسجيل للحصة</button>
+                                <button class="GotButton bg-orange-600 rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-orange-700 transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModal('{{this.LectureName}}', '{{this.LectureTeacher}}', '{{this.LecturePrice}}', '{{this.EstimatedTime}}', true);BuyLecture()">التسجيل للحصة</button>
                             </div>
                             <div class="LectureContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
                                 {{#each (getObjectKey this.LectureContent)}}
                                     <h1 class="my-2 hidden">{{this}}</h1>
                                 {{/each}}
-                                <h1 class="my-2 hidden text-gray-600">معلم الحصة: <span class="font-normal text-red-600">محمد معاطي</span></h1>
+                                <h1 class="my-2 hidden text-gray-600">معلم الحصة: <span class="font-normal text-red-600">{{this.LectureTeacher}}</span></h1>
                                 <h1 class="my-2 hidden text-gray-600">الواجب: <span class="font-normal text-red-600">{{count this.LectureHomework}} أسئلة</span></h1>
                                 <h1 class="my-2 hidden text-gray-600">مدة الحصة المتوقعة: <span class="font-normal text-red-600">{{this.EstimatedTime}}</span></h1>
                             </div>
@@ -132,7 +133,7 @@
                                 <button class="DoneAssignmentButton bg-gray-500 rounded-2xl hidden text-lg py-1.5 px-4 text-white transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="alertCannotBuy()">أشتريت مسبقاً</button>
                             </div>
                             <div class="AssignmentContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
-                                <h1 class="my-2 hidden font-bold text-gray-600">معلم الأمتحان: <span class="font-normal text-red-600">محمد معاطي</span></h1>
+                                <h1 class="my-2 hidden font-bold text-gray-600">معلم الأمتحان: <span class="font-normal text-red-600">{{this.AssignmentTeacher}}</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">عدد الاسئلة: <span class="font-normal text-red-600">{{count this.AssignmentContent}} سؤال</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">مدة الامتحان: <span class="font-normal text-red-600">{{this.AssignmentLength}}</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">أقل تقييم: <span class="font-normal text-green-500">%50</span></h1>

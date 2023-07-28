@@ -2,6 +2,7 @@
 const Grade = gradeSelect;
 const Subject = subjectsSelect;
 const LectureName = document.querySelector('#LectureName');
+const LectureTeacher = document.querySelector('#LectureTeacher');
 const LecturePrice = lecturePrice;
 const EstimatedTime = estimatedTimeInput;
 const form = document.querySelector('form');
@@ -32,6 +33,7 @@ form.onsubmit = async function(e){
     var LocalImages = [];
     var Lecture = {
         LectureName: LectureName.value,
+        LectureTeacher: LectureTeacher.value,
         LecturePrice: LecturePrice.value,
         EstimatedTime: EstimatedTime.value,
         LectureContent: {},

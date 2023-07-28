@@ -1,7 +1,8 @@
-function OpenBuyModal(Name, Price, EstimatedTime, val){
+function OpenBuyModal(Name, teacher, Price, EstimatedTime, val){
     const modal = document.querySelector('#modal');
     const LectureNameInput = document.querySelector('.LectureNameModal');
     const LecturePriceInput = document.querySelector('.LecturePriceModal');
+    const LectureTeacherInput = document.querySelector('.LectureTeacherModal');
     const EstimatedTimeInput = document.querySelector('.LectureEstimatedModal');
     const RemainingTimeInput = document.querySelector('.LectureRemainingModal');
 
@@ -11,6 +12,7 @@ function OpenBuyModal(Name, Price, EstimatedTime, val){
         }
         LectureNameInput.textContent = Name;
         LecturePriceInput.textContent = Price + ' جنية';
+        LectureTeacherInput.textContent = teacher;
         EstimatedTimeInput.textContent = EstimatedTime;
         RemainingTimeInput.textContent = EstimatedTime;
     }else{
@@ -96,6 +98,7 @@ async function BuyLecture(){
     Debounce = true;
     const modal = document.querySelector('#modal');
     const LectureNameInput = document.querySelector('.LectureNameModal').textContent;
+    const LectureTeacherInput = document.querySelector('.LectureTeacherModal').textContent;
     const LecturePriceInput = document.querySelector('.LecturePriceModal').textContent;
     const EstimatedTimeInput = document.querySelector('.LectureEstimatedModal').textContent;
     var SuccessCurrent = false;
@@ -176,6 +179,7 @@ async function BuyLecture(){
                     // Request body
                     phoneNumber: UserData.phoneNumber,
                     LectureName: LectureNameInput,
+                    LectureTeacher: LectureTeacherInput,
                     LecturePrice: LecturePriceInput.split(' ')[0],
                     LectureEstimatedTime: EstimatedTimeInput,
                     LectureCollection: String(location.pathname).split('/mySubjects/')[1].split("&")[0].replace('/', '')

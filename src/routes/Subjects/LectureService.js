@@ -154,6 +154,7 @@ router.post('/', checkToken, checkPlan, async (req, res) => {
         await BoughtLecturesCollection.insertOne({
             phoneNumber: req.body.phoneNumber,
             LectureName: req.body.LectureName,
+            LectureTeacher: req.body.LectureTeacher,
             LecturePrice: Number(req.body.LecturePrice),
             LectureCollection: req.body.LectureCollection,
             LectureEstimatedTime: req.body.LectureEstimatedTime,
