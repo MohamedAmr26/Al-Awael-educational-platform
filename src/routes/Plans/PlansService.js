@@ -44,7 +44,7 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
 
     if (plan && plan.Grades[TranslateGrade(Grade)]){
         const subjects = await GradesCollection.findOne({Grade: {$eq: TranslateGrade(Grade)}, LanguageSection: {$eq: LanguageSection}, StudyingSection: {$eq: StudyingSection}});
-        let newSubjects = [];
+        let newSubjects = {};
 
         try{
             for (let i = 0; i < Object.keys(subjects.Subjects).length; i++) {
@@ -52,7 +52,7 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
                 const teachers = (await TeachersCollection.find({}).toArray()).filter((elem) => {return elem.Subjects[ele]});
                 if (teachers){
                     teachers.forEach((teacher) => {
-                        newSubjects.push(Object.values(subjects.Subjects)[i] + " - " + teacher.Name);
+                        newSubjects[ele] = Object.values(subjects.Subjects)[i] + " - " + teacher.Name;
                     })
                 }
             };
@@ -63,8 +63,8 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
         if (subjects){
             plan.UserGradePrice = plan.Grades[TranslateGrade(req.userData.Grade)];
             plan.UserGradePriceBDiscount = plan.UserGradePrice / (1 - (plan.Discount/100));
-        
-            res.render('PlanForm.hbs', {plan, subjects: newSubjects});    
+            
+            res.render('PlanForm.hbs', {plan, subjects: newSubjects});
         }else{
             res.sendFile(path.join(publicDirectory, "/404Page.html"));
         }
@@ -81,12 +81,13 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
     }catch{
         res.send({error: 'we cannot find the plan you are looking for!'});
     }
+    plan.UserGradePrice = plan.Grades[TranslateGrade(req.userData.Grade)];
     const {Grade, StudyingSection, LanguageSection, WalletBalance, phoneNumber} = req.userData;
-    const {Subjects} = req.body;
+    const {Subjects, Teachers} = req.body;
     let pass = false;
-
+    
     // check afford
-    if (WalletBalance >= plan.PriceAfterDiscount && plan.Grades.includes(TranslateGrade(Grade))){
+    if (WalletBalance >= plan.UserGradePrice && plan.Grades[TranslateGrade(Grade)]){
         // check that user isn't in on another plan (alreadyIn)
         try{
             const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
@@ -112,27 +113,49 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
         if (pass == true){
             // make new document in plansLectures, take money from the wallet
             let newSubjects = {};
-
-            for (const SubjectID of Subjects){
+            
+            for (let x=0; x < Subjects.length; x++){
+                const SubjectID = Subjects[x];
                 try{
                     const subjectCollection = Subjects_Database.collection(SubjectID);
                     if (subjectCollection){
-                        const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureName}).map((ele) => {return ele.LectureName}).filter((ele, index) => {return index < 8});
-                        newSubjects[SubjectID] = lectures;
+                        const lectures = await subjectCollection.find({}).toArray();
+                        let boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID}).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
+                        
+                        if (boughtlectureUser.length !== 0){
+                            // get the last bought lecture
+                            const lastBoughtLecture = boughtlectureUser[boughtlectureUser.length-1];
+                            const lastBoughtLectureName = lastBoughtLecture?.LectureName || lastBoughtLecture?.AssignmentName;
+                            for (let i = 0; i < lectures.length; i++){
+                                const lecture = lectures[i];
+                                const lectureName = lectures[i]?.LectureName || lectures[i]?.AssignmentName;
+                                
+                                if (lecture && lastBoughtLectureName === lectureName){
+                                    function getLecture(val){
+                                        let result;
+                                        let valu = val+1;
+                                        const startingLecture = lectures[i+valu];
+                                        if (startingLecture){
+                                            const startingLectureName = startingLecture?.LectureName || startingLecture?.AssignmentName;
+                                            result = startingLectureName;
+                                        }else{
+                                            result = "Upcoming";
+                                        }
+                                        return result;
+                                    }
 
-                        for (const ele of lectures) {
-                            const boughtPlansLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: ele}, PlanLecture: {$eq: true}});
-                            
-                            if (boughtPlansLectures && newSubjects[SubjectID].includes(boughtPlansLectures.LectureName) == true){
-                                newSubjects[SubjectID] = newSubjects[SubjectID].filter(item => item !== boughtPlansLectures.LectureName);
-                                newSubjects[SubjectID].push('Upcoming');
+                                    newSubjects[SubjectID  + " - " + Teachers[x]] = [getLecture(0), getLecture(1), getLecture(2), getLecture(3), getLecture(4), getLecture(5), getLecture(6), getLecture(7)]
+                                    break;
+                                }
                             }
-                        }
+                        }else{                            
+                            function getLecture(i){
+                                const lecture = lectures[i];
+                                const lectureName = lectures[i]?.LectureName || lectures[i]?.AssignmentName || "Upcoming";
+                                return lectureName;
+                            }
 
-                        if (newSubjects[SubjectID].length < 8) {
-                            do
-                            newSubjects[SubjectID].push('Upcoming');
-                            while(newSubjects[SubjectID].length < 8)
+                            newSubjects[SubjectID + " - " + Teachers[x]] = [getLecture(0), getLecture(1), getLecture(2), getLecture(3), getLecture(4), getLecture(5), getLecture(6), getLecture(7)]
                         }
                     }
                 }catch{
@@ -142,7 +165,7 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
 
             try{
                 await PlansLecturesCollection.insertOne({phoneNumber, PlanName: plan.PlanName, Subjects: newSubjects, SubscriptionDate: new Date()});
-                await AccountsCollection.updateOne(req.userData, {$inc: {WalletBalance: -plan.PriceAfterDiscount}});
+                await AccountsCollection.updateOne(req.userData, {$inc: {WalletBalance: -plan.UserGradePrice}});
                 res.send({success: true});
             }catch{
                 res.send({error: 'something wrong happend!, try again later 500 [purchasePlan]'});

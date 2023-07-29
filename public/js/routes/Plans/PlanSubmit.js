@@ -7,12 +7,14 @@ document.querySelector('.OrderButton').onclick = function(){
         const peers = document.querySelectorAll('.peer');
         let count = 0;
         let Subjects = [];
-        Array.from(peers).forEach((ele) => {
+        let Teachers = [];
+        for (const ele of Array.from(peers)){
             if (ele.checked === true){
                 count+=1;
                 Subjects.push(ele.name);
+                Teachers.push(ele.getAttribute('teacherName'));
             }
-        });
+        }
         if (SubjectsNumber === count){
             validate +=1;
         }
@@ -21,9 +23,9 @@ document.querySelector('.OrderButton').onclick = function(){
             Debounce = false;
         }, 5000);
         if (validate != 1){return};
-
         let data = {
-            Subjects
+            Subjects,
+            Teachers
         }
 
         fetch(`${location.origin}/plans/purchasePlan/${location.href.split('/')[5]}`, {method:"POST", headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{

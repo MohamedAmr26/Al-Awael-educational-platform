@@ -128,36 +128,33 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
     const {AssignmentName, SubjectID} = req.body;
     const {phoneNumber} = req.decoded;
     const subjectCollection = Subjects_Database.collection(SubjectID);
-
+    
     // get the assignment document
     try{
         const assignmentDocument = await subjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
-
+        
         if (assignmentDocument !== null){
             // decrease wallet balance
             AccountsCollection.updateOne(req.userData, {$inc:{WalletBalance: parseInt(-assignmentDocument.AssignmentPrice)}});
 
-            try{
-                await BoughtLecturesCollection.insertOne({
-                    phoneNumber,
-                    AssignmentName,
-                    AssignmentTeacher,
-                    AssignmentPrice: assignmentDocument.AssignmentPrice,
-                    AssignmentCollection: SubjectID,
-                    AssignmentFinished: false,
-                    AssignmentScore: "0/0",
-                    TriesNumber: 0,
-                    MinimumRate: assignmentDocument.MinimumRate,
-                    AlterAssignmentScore: "0/0"
-                })
-                res.send({success: true});
-            }catch(err){
-                res.send(err).status(500);
-            }
+            await BoughtLecturesCollection.insertOne({
+                phoneNumber,
+                AssignmentName,
+                AssignmentTeacher: assignmentDocument.AssignmentTeacher,
+                AssignmentPrice: assignmentDocument.AssignmentPrice,
+                AssignmentCollection: SubjectID,
+                AssignmentFinished: false,
+                AssignmentScore: "0/0",
+                TriesNumber: 0,
+                MinimumRate: assignmentDocument.MinimumRate,
+                AlterAssignmentScore: "0/0"
+            })
 
+            res.send({success: true});
         }else{res.send(err).status(404);}
     }catch(err){
         res.send(err).status(500);
+        console.log('yeah')
     }
 })
 router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req, res) => {
