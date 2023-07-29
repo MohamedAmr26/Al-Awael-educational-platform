@@ -19,17 +19,21 @@ function OpenBuyModal(Name, teacher, Price, EstimatedTime, val){
         modal.classList.add('hidden');
     }
 }
-function OpenBuyModalAssignment(Name, Price, EstimatedTime){
+function OpenBuyModalAssignment(Name, Teacher, Price, EstimatedTime, val){
     const modal = document.querySelector('#AssignmentModal');
     const LectureNameInput = document.querySelector('.AssignmentNameModal');
     const LecturePriceInput = document.querySelector('.AssignmentPriceModal');
+    const TeacherInput = document.querySelector('.AssignmentTeacherModal');
     const EstimatedTimeInput = document.querySelector('.AssignmentLengthModal');
 
     if (modal.classList.contains('hidden')){
-        modal.classList.remove('hidden');
+        if (!val){
+            modal.classList.remove('hidden');
+        }
         LectureNameInput.textContent = Name;
         LecturePriceInput.textContent = Price + ' جنية';
         EstimatedTimeInput.textContent = EstimatedTime;
+        TeacherInput.textContent = Teacher;
     }else{
         modal.classList.add('hidden');
     }
@@ -52,7 +56,7 @@ async function BuyAssignment(){
                 if (response.success){
                     location.href = `${location.origin}/assignment/${location.href.split('/')[4]}/${AssignmentNameInput}`;
                 }else{
-                    console.log('Computing Error!')
+                    console.error('Computing Error!')
                 }
             }).catch(err => {
                 console.log(err)
@@ -128,7 +132,6 @@ async function BuyLecture(){
                     console.log('Du bist in einem Plan!');
                     if (modal.classList.contains('hidden')){
                         SuccessCurrent = true;
-                        console.log('yeah')
                         continueProccessing();
                     }else{
                         SuccessCurrent = false;
@@ -251,6 +254,7 @@ async function BuyLecture(){
                 const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');
                 const DoneButtons = document.getElementsByClassName('DoneAssignmentButton');
                 const BuyButtons = document.getElementsByClassName('BuyAssignmentButton');
+                const GotButtons = document.getElementsByClassName('GotButtonAssign');
 
                 function DeleteAll(buttons){
                     for (let z = 0; z < buttons.length; z++){
@@ -259,6 +263,7 @@ async function BuyLecture(){
                         }
                     }
                 }
+
                 Array.from(BoughtButtons).forEach((boButton, index) => {
                     response.ButtonSort.forEach((ele, y) => {
                         if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
@@ -267,11 +272,15 @@ async function BuyLecture(){
                             BoughtButtons[index].classList.remove('hidden');
                         }else if (response.ButtonSort[y].split('&')[0] == "Done" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
                             DoneButtons[index].classList.remove('hidden');
+                        }else if (response.ButtonSort[y].split('&')[0] == "Got" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
+                            GotButtons[index].classList.remove('hidden');
                         }
                     })
                 })
                 DeleteAll(BuyButtons);
                 DeleteAll(BoughtButtons);
+                DeleteAll(DoneButtons);
+                DeleteAll(GotButtons);
             }
         }).catch(err => {
             console.log(err)

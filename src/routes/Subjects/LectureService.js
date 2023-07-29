@@ -57,29 +57,15 @@ router.get('/checkAfford/:SubjectID/:LectureName', checkToken, async (req, res) 
     try{
         const lecture = await subjectCollection.findOne({LectureName: {$eq: LectureName}});
         if (lecture){
-            if (WalletBalance >= lecture.LecturePrice){
-                try{
-                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
-                    if (doc){
-                        Object.keys(doc.Subjects).forEach((ele, index) => {
-                            if (ele === SubjectID){
-                                if (Object.values(doc.Subjects)[index].includes(LectureName) == true){
-                                    res.send({lectureInPlan: true});
-                                }else{
-                                    if(index+1 === Object.keys(doc.Subjects).length){
-                                        res.send({success: true});
-                                    }
-                                }    
-                            }
-                        })
-                    }else{
-                        res.send({success: true});
-                    }
-                }catch(err){
-                    res.status(500).send(err);
-                }
+            const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+            if (doc && doc.Subjects[SubjectID + ' - ' + lecture.LectureTeacher] && doc.Subjects[SubjectID + ' - ' + lecture.LectureTeacher].includes(LectureName) === true){
+                res.send({lectureInPlan: true});
             }else{
-                res.send({fail: true})
+                if (WalletBalance >= lecture.LecturePrice){
+                    res.send({success: true});
+                }else{
+                    res.send({fail: true})
+                }    
             }
         }else{
             res.status(404);
@@ -126,20 +112,9 @@ router.put('/', checkToken, async (req, res) => {
 async function checkPlan(req, res, next){
     try{
         const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
-        if (doc){
-            Object.keys(doc.Subjects).forEach((ele, index) => {
-                if (ele === req.body.LectureCollection){
-                    if (Object.values(doc.Subjects)[index].includes(req.body.LectureName) == true){
-                        req.inPlan = true;
-                        next();
-                    }else{
-                        if(index+1 === Object.keys(doc.Subjects).length){
-                            req.normal = true;
-                            next();
-                        }
-                    }    
-                }
-            })
+        if (doc && doc.Subjects[req.body.LectureCollection + ' - ' + req.body.LectureTeacher] && doc.Subjects[req.body.LectureCollection + ' - ' + req.body.LectureTeacher].includes(req.body.LectureName) === true){
+            req.inplan = true;
+            next();
         }else{
             req.normal = true;
             next();
@@ -175,7 +150,7 @@ router.post('/', checkToken, checkPlan, async (req, res) => {
             const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
             if (doc){
                 await insertBoughtLecture(true);
-                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection}`]: {$eq: req.body.LectureName}}});
+                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection + " - " + req.body.LectureTeacher}`]: {$eq: req.body.LectureName}}});
                 res.send({success: true});
             }else{
                 res.status(404);

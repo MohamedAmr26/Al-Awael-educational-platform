@@ -62,6 +62,7 @@
                     <h3 class="text-center leading-4 mb-4 text-gray-900 text-2xl" id="modal-title">شراء الحصة</h3>
                     <div class="AssignmentDetails bg-gray-200 p-[10px] rounded-lg">
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">أسم الأمتحان : <span class="text-red-500 AssignmentNameModal"></span></h3>
+                        <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">معلم الأمتحان : <span class="text-red-500 AssignmentTeacherModal"></span></h3>
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">سعر الأمتحان : <span class="text-red-500 AssignmentPriceModal"></span></h3>
                         <h3 class="text-right font-semibold leading-4 mb-4 text-gray-900 text-lg">مدة الأمتحان: <span class="text-red-500 AssignmentLengthModal"></span></h3>
                     </div>
@@ -128,9 +129,10 @@
                             <span class="hidden AssignmentName">{{this.AssignmentName}}</span>
                             <div class="self-end z-10">
                                 <button id="CaretButton" class="focus:outline-none rounded-full mx-2 bg-white px-3.5 mb-2 lg:mb-0 xl:mb-0 self-center h-10 w-10" onclick="OpenContent(this, {{@index}}, true)"><i class="text-gray-500 fa-solid fa-caret-down"></i></button>
-                                <button class="BuyAssignmentButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModalAssignment('{{this.AssignmentName}}', '{{this.AssignmentPrice}}', '{{this.AssignmentLength}}')">شراء الأمتحان</button>
+                                <button class="BuyAssignmentButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModalAssignment('{{this.AssignmentName}}', '{{this.AssignmentTeacher}}', '{{this.AssignmentPrice}}', '{{this.AssignmentLength}}')">شراء الأمتحان</button>
                                 <button class="BoughtAssignmentButton bg-[#44AF69] rounded-2xl hidden text-lg py-1.5 px-4 text-white hover:bg-[#378452] transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="location.href=`${location.origin}/assignment/${location.pathname.split('/mySubjects/')[1].split('&')[0].replace('/', '')}/{{this.AssignmentName}}`">أكمل الامتحان</button>
                                 <button class="DoneAssignmentButton bg-gray-500 rounded-2xl hidden text-lg py-1.5 px-4 text-white transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="alertCannotBuy()">أشتريت مسبقاً</button>
+                                <button class="GotButtonAssign hidden bg-orange-600 rounded-2xl text-lg py-1.5 px-4 text-white hover:bg-orange-700 transition w-fit self-center my-2 lg:my-0 xl:my-0" onclick="OpenBuyModalAssignment('{{this.AssignmentName}}', '{{this.AssignmentTeacher}}', '{{this.AssignmentPrice}}', '{{this.AssignmentLength}}', true);BuyAssignment()">التسجيل للأمتحان</button>
                             </div>
                             <div class="AssignmentContent bg-gray-200 text-right text-lg w-full h-fit p-4 hidden absolute top-full left-1/2 -translate-x-1/2">
                                 <h1 class="my-2 hidden font-bold text-gray-600">معلم الأمتحان: <span class="font-normal text-red-600">{{this.AssignmentTeacher}}</span></h1>

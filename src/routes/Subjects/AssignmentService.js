@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const datefns = require('date-fns');
 const path = require('path');
 const publicDirectory = path.join(__dirname, '../../../public');
-const {AccountsCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
+const {AccountsCollection, PlansLecturesCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
 const cookieParser = require('cookie-parser');
 const {TranslateGrade} = require('../../TranslateGrade');
@@ -93,17 +93,21 @@ router.get('/checkAfford/:SubjectID/:AssignmentName', checkToken, async (req, re
     try{
         const assignment = await subjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
         if (assignment){
-            if (assignment.AssignmentPrice <= WalletBalance){
-                const BoughtAssignment = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
-                if (BoughtAssignment){
-                    res.send({alreadyBought: true})
-                }else{
-                    CheckAlreadyIn();
-                }
+            const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+            if (doc && doc.Subjects[SubjectID + ' - ' + assignment.AssignmentTeacher] && doc.Subjects[SubjectID + ' - ' + assignment.AssignmentTeacher].includes(AssignmentName) === true){
+                CheckAlreadyIn();
             }else{
-                res.send({noBalance: true})
+                if (assignment.AssignmentPrice <= WalletBalance){
+                    const BoughtAssignment = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
+                    if (BoughtAssignment){
+                        res.send({alreadyBought: true})
+                    }else{
+                        CheckAlreadyIn();
+                    }
+                }else{
+                    res.send({noBalance: true})
+                }    
             }
-
         }else{
             res.status(404);
         }
@@ -134,8 +138,13 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
         const assignmentDocument = await subjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
         
         if (assignmentDocument !== null){
-            // decrease wallet balance
-            AccountsCollection.updateOne(req.userData, {$inc:{WalletBalance: parseInt(-assignmentDocument.AssignmentPrice)}});
+            const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+            if (doc && doc.Subjects[SubjectID + ' - ' + assignmentDocument.AssignmentTeacher] && doc.Subjects[SubjectID + ' - ' + assignmentDocument.AssignmentTeacher].includes(AssignmentName) === true){
+                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${SubjectID + ' - ' + assignmentDocument.AssignmentTeacher}`]: {$eq: AssignmentName}}});
+            }else{
+                // decrease wallet balance
+                AccountsCollection.updateOne(req.userData, {$inc:{WalletBalance: parseInt(-assignmentDocument.AssignmentPrice)}});
+            }
 
             await BoughtLecturesCollection.insertOne({
                 phoneNumber,
@@ -197,7 +206,27 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
             }else{
                 const boughtOrNot = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: assign.AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
                 if (!boughtOrNot){
-                    ButtonSort.push("Buy&"+ assign.AssignmentName);
+                    try{
+                        const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+                        if (doc){
+                            Object.keys(doc.Subjects).forEach((data, index) => {
+                                const ele = data.split(" - ")[0];
+                                const teacher = data.split(" - ")[1];
+                                if (ele === SubjectID){
+                                    if (Object.values(doc.Subjects)[index].includes(assign.AssignmentName) == true && assign.AssignmentTeacher === teacher){
+                                        ButtonSort.push("Got&"+ assign.AssignmentName);
+                                    }else{
+                                        ButtonSort.push("Buy&"+ assign.AssignmentName);
+                                    }
+                                }
+                            })
+                        }else{
+                            ButtonSort.push("Buy&"+ assign.AssignmentName);
+                        }
+                    }catch(err){
+                        console.log(err)
+                        res.status(500).send(err);
+                    }
                 }else{
                     ButtonSort.push("Done&"+ assign.AssignmentName);
                 }

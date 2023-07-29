@@ -57,9 +57,11 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
                 try{
                     const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
                     if (doc){
-                        Object.keys(doc.Subjects).forEach((ele, index) => {
+                        Object.keys(doc.Subjects).forEach((data, index) => {
+                            const ele = data.split(" - ")[0];
+                            const teacher = data.split(" - ")[1];
                             if (ele === SubjectID){
-                                if (Object.values(doc.Subjects)[index].includes(assign.LectureName) == true){
+                                if (Object.values(doc.Subjects)[index].includes(assign.LectureName) == true && assign.LectureTeacher === teacher){
                                     ButtonSort.push("Got&"+ assign.LectureName);
                                 }else{
                                     ButtonSort.push("Buy&"+ assign.LectureName);
