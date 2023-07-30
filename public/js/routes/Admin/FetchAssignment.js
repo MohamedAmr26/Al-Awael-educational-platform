@@ -84,7 +84,7 @@ form.onsubmit = async function(e){
     async function doIt(QuestionsHolder, sorting){
         var LocalImages = [];
         var Lecture = {
-            AssignmentName: LectureName.value,
+            AssignmentName: LectureName.value.trim().replace(/-/g, 'v'),
             AssignmentPrice: LecturePrice.value,
             AssignmentTeacher: LectureTeacher.value,
             AssignmentLength: EstimatedTime.value,

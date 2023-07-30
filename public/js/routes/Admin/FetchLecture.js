@@ -32,7 +32,7 @@ form.onsubmit = async function(e){
     e.preventDefault();
     var LocalImages = [];
     var Lecture = {
-        LectureName: LectureName.value,
+        LectureName: LectureName.value.trim().replace(/-/g, 'v'),
         LectureTeacher: LectureTeacher.value,
         LecturePrice: LecturePrice.value,
         EstimatedTime: EstimatedTime.value,

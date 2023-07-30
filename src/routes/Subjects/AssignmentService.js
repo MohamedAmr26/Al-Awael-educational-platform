@@ -92,6 +92,7 @@ router.get('/checkAfford/:SubjectID/:AssignmentName', checkToken, async (req, re
 
     try{
         const assignment = await subjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
+        console.log(AssignmentName)
         if (assignment){
             const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
             if (doc && doc.Subjects[SubjectID + ' - ' + assignment.AssignmentTeacher] && doc.Subjects[SubjectID + ' - ' + assignment.AssignmentTeacher].includes(AssignmentName) === true){
