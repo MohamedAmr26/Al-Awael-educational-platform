@@ -5,6 +5,7 @@ let obj = {};
 
 const LectureName = document.querySelector('#LectureName');
 const LecturePrice = document.querySelector('#LecturePrice');
+const LectureTeacherSelect = document.querySelector('#LectureTeacherSelect');
 const EstimatedTime = document.querySelector('#EstimatedTime');
 const ContentVideo = document.querySelector('#ContentVideo');
 const ContentHolder = document.querySelector('.ContentHolder');
@@ -20,6 +21,7 @@ function UpdateOptions(){
     LectureName.value = '';
     LecturePrice.value = '';
     EstimatedTime.value = '';
+    LectureTeacherSelect.value = '';
     clearInputs()
     const Grade = gradeSelect.value;
     while (subjectsSelect.options.length > 0) {
@@ -84,6 +86,8 @@ function ShowDetails(obj){
     LectureName.value = obj.LectureName;
     LecturePrice.value = obj.LecturePrice;
     EstimatedTime.value = obj.EstimatedTime;
+    LectureTeacherSelect.value = obj.LectureTeacher;
+    console.log(obj.LectureTeacher, obj)
 
     for (let index = 0; index < Object.keys(obj.LectureHomework).length; index++){
         const cloneQuestion = Question.cloneNode(true);

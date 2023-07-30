@@ -17,7 +17,9 @@ function getAllChildElements(element) {
 function UnlockHolders(){
     getAllChildElements(document.body).forEach((ele) => {
         if (ele.classList){
-            ele.removeAttribute('disabled');
+            if (ele.id !== "LectureTeacherSelect"){
+                ele.removeAttribute('disabled');
+            }
             if (ele.classList.contains('hidden')){
                 ele.remove();
             }
@@ -124,7 +126,8 @@ document.forms[0].onsubmit = async function(e){
         LecturePrice: LecturePrice.value,
         EstimatedTime: EstimatedTime.value,
         LectureContent: {},
-        LectureHomework: {}
+        LectureHomework: {},
+        LectureTeacher: LectureTeacherSelect.value
     }
 
     for (let i = 0; i < ContentHolder.children.length; i++){
