@@ -104,9 +104,15 @@ router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, r
                     if (Object.keys(RequiredSubjects.Subjects)[i] === subjectID){
                         const SubjectCollection = Subjects_Database.collection(subjectID);
                         const Teachers = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
-                        const Lectures = (await SubjectCollection.find({}).toArray()).map((ele, index) => {return ele.AssignmentName? index : ele });
+                        let Lectures = (await SubjectCollection.find({}).toArray()).map((ele, index) => {return ele.AssignmentName? index : ele });
                         const Assignments = (await SubjectCollection.find({}).toArray()).filter((ele) => {return !ele.LectureName});
                         const WalletBalance = UserData.WalletBalance;
+
+                        for (const ele of Lectures){
+                            const num = await BoughtLecturesCollection.find({phoneNumber: {$eq: req.decoded.phoneNumber}, HomeworkFinished: {$eq: true}, LectureName: {$eq: ele.LectureName}}).toArray();
+                            console.log(num.length)
+                            ele.PurchesesNumber = num.length;
+                        }
 
                         res.render('SubjectPage.hbs', {
                                 SubjectName: Object.values(RequiredSubjects.Subjects)[i],
