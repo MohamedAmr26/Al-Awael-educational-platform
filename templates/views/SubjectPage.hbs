@@ -84,13 +84,15 @@
     <div class="Holder relative flex w-full p-10 flex-col xl:flex-row-reverse lg:flex-row-reverse font-family-Cairo justify-evenly self-auto md:self-center">
         <div class="VideoAndCard flex flex-col md:flex-row lg:flex-col xl:flex-col gap-10">
             <div class="video relative bg-transparent rounded-lg h-[193px] w-[380px] lg:h-[268px] lg:w-[465px] xl:h-[268px] xl:w-[465px] self-center md:self-start"><iframe src="https://iframe.mediadelivery.net/embed/125836/{{videoID}}?autoplay=false&loop=false&muted=false&preload=true" loading="lazy" style="border:none;position:absolute;top:0;left:0;height:100%;width:100%;border-radius:15px" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;" allowfullscreen="true"></iframe></div>
-            <div class="TeacherCard flex flex-col items-end">
-                <div class="TeacherPhoto rounded-full bg-red-600 w-[265px] h-[265px] mr-5 mt-5" style="background-image: url('/Assets/TeachersPhotos/{{TeacherName}}.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat"></div>
-                <div class="TeacherText text-center pt-11 leading-9 text-2xl font-bold rounded-tr-full rounded-tl-full rounded-br-full w-[227px] h-[160px] bg-white -translate-y-20 -translate-x-[7rem] lg:-translate-x-44 xl:-translate-x-44">
-                    <h1 class="TeacherName">{{TeacherName}}</h1>
-                    <h1 class="TeacherJob text-xl">{{TeacherDescription}}</h1>
+            {{#each Teachers}}
+                <div class="TeacherCard flex flex-col items-end">
+                    <div class="TeacherPhoto rounded-full bg-red-600 w-[265px] h-[265px] mr-5 mt-5" style="background-image: url('/Assets/TeachersPhotos/{{this.Name}}.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat"></div>
+                    <div class="TeacherText text-center pt-11 leading-9 text-2xl font-bold rounded-tr-full rounded-tl-full rounded-br-full w-[227px] h-[160px] bg-white -translate-y-20 -translate-x-[7rem] lg:-translate-x-44 xl:-translate-x-44">
+                        <h1 class="TeacherName">{{this.Name}}</h1>
+                        <h1 class="TeacherJob text-xl">{{this.JobDescription}}</h1>
+                    </div>
                 </div>
-            </div>
+            {{/each}}
         </div>
         <span class="w-[4px] h-[60vh] bg-[#797979] mt-24 mr-36 hidden lg:block xl:block"></span>
         <div class="SubjectHolder flex flex-col gap-10 lg:mt-10 xl:mt-10 max-h-[70vh]">

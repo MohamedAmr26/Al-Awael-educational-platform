@@ -218,6 +218,10 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
                                     }else{
                                         ButtonSort.push("Buy&"+ assign.AssignmentName);
                                     }
+                                }else{
+                                    if (index+1 === Object.keys(doc.Subjects).length){
+                                        ButtonSort.push("Buy&"+ assign.AssignmentName);
+                                    }
                                 }
                             })
                         }else{

@@ -66,6 +66,10 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
                                 }else{
                                     ButtonSort.push("Buy&"+ assign.LectureName);
                                 }
+                            }else{
+                                if (index+1 === Object.keys(doc.Subjects).length){
+                                    ButtonSort.push("Buy&"+ assign.LectureName);
+                                }
                             }
                         })
                     }else{
@@ -99,15 +103,14 @@ router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, r
                 for (let i = 0; i < Object.values(RequiredSubjects.Subjects).length; i++){
                     if (Object.keys(RequiredSubjects.Subjects)[i] === subjectID){
                         const SubjectCollection = Subjects_Database.collection(subjectID);
-                        const TeacherObject = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
+                        const Teachers = await TeachersCollection.find({[`Subjects.${subjectID}`]: {$exists: true}}).toArray();
                         const Lectures = (await SubjectCollection.find({}).toArray()).map((ele, index) => {return ele.AssignmentName? index : ele });
                         const Assignments = (await SubjectCollection.find({}).toArray()).filter((ele) => {return !ele.LectureName});
                         const WalletBalance = UserData.WalletBalance;
 
                         res.render('SubjectPage.hbs', {
                                 SubjectName: Object.values(RequiredSubjects.Subjects)[i],
-                                TeacherName: TeacherObject[0].Name,
-                                TeacherDescription: TeacherObject[0].JobDescription,
+                                Teachers,
                                 Lectures,
                                 Assignments,
                                 WalletBalance,
