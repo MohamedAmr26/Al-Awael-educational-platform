@@ -18,7 +18,7 @@ document.querySelector('.OrderButton').onclick = function(){
         if (SubjectsNumber === count){
             validate +=1;
         }
-
+        
         setTimeout(() => {
             Debounce = false;
         }, 5000);

@@ -51,9 +51,9 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
                 const ele = Object.keys(subjects.Subjects)[i];
                 const teachers = (await TeachersCollection.find({}).toArray()).filter((elem) => {return elem.Subjects[ele]});
                 if (teachers){
-                    teachers.forEach((teacher) => {
-                        newSubjects[ele] = Object.values(subjects.Subjects)[i] + " - " + teacher.Name;
-                    })
+                    for (const teacher of teachers){
+                        newSubjects[Object.values(subjects.Subjects)[i] + " - " + teacher.Name] = ele;
+                    }
                 }
             };
         }catch{
@@ -63,7 +63,6 @@ router.get('/form/:_id', checkToken, async (req, res) =>{
         if (subjects){
             plan.UserGradePrice = plan.Grades[TranslateGrade(req.userData.Grade)];
             plan.UserGradePriceBDiscount = plan.UserGradePrice / (1 - (plan.Discount/100));
-            
             res.render('PlanForm.hbs', {plan, subjects: newSubjects});
         }else{
             res.sendFile(path.join(publicDirectory, "/404Page.html"));
@@ -119,8 +118,8 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                 try{
                     const subjectCollection = Subjects_Database.collection(SubjectID);
                     if (subjectCollection){
-                        const lectures = await subjectCollection.find({}).toArray();
-                        let boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID}).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
+                        const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
+                        let boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID});
                         
                         if (boughtlectureUser.length !== 0){
                             // get the last bought lecture
