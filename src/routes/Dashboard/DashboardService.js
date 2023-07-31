@@ -42,27 +42,27 @@ router.get('/plans', checkToken, async (req, res) => {
         ele.UserGradePriceBDiscount = ele.UserGradePrice / (1 - (ele.Discount/100));
         // Original Price = Price After Discount / (1 - Discount Percentage)
         
-        if (ele.PlanName === currentPlan.PlanName){
+        if (currentPlan && currentPlan.PlanName && ele.PlanName === currentPlan.PlanName){
             color1 = ele.color1;
         }
     };
-    let fontawesome = "";
-    switch (currentPlan.PlanName){
-        case "باقة الأوائل الفضية":
-            fontawesome = "fa-ring"
-            break
-        case "باقة الأوائل الذهبية":
-            fontawesome = "fa-coins"
-            break
-        case "باقة الأوائل الألماسية":
-            fontawesome = "fa-diamond"
-            break
-        default:
-            fontawesome = "fa-circle-question"
-            break;
-    }
-
-    if (currentPlan && currentPlan !== null && currentPlan.SubscriptionDate){
+    if (currentPlan && currentPlan.SubscriptionDate){
+        let fontawesome = "";
+        switch (currentPlan.PlanName){
+            case "باقة الأوائل الفضية":
+                fontawesome = "fa-ring"
+                break
+            case "باقة الأوائل الذهبية":
+                fontawesome = "fa-coins"
+                break
+            case "باقة الأوائل الألماسية":
+                fontawesome = "fa-diamond"
+                break
+            default:
+                fontawesome = "fa-circle-question"
+                break;
+        }
+    
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, fontawesome, color1, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
     }else{
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
