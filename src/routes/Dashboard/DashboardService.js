@@ -35,15 +35,35 @@ router.get('/wallet', checkToken, (req, res) => {
 })
 router.get('/plans', checkToken, async (req, res) => {
     let plansCards = (await PlansCollection.find().toArray()).filter((ele) => {return Object.keys(ele.Grades).includes(TranslateGrade(req.userData.Grade))});
-    const currentPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
-    plansCards.forEach((ele) => {
+    let currentPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+    let color1 = "";
+    for (const ele of plansCards){
         ele.UserGradePrice = ele.Grades[TranslateGrade(req.userData.Grade)];
         ele.UserGradePriceBDiscount = ele.UserGradePrice / (1 - (ele.Discount/100));
         // Original Price = Price After Discount / (1 - Discount Percentage)
-    });
+        
+        if (ele.PlanName === currentPlan.PlanName){
+            color1 = ele.color1;
+        }
+    };
+    let fontawesome = "";
+    switch (currentPlan.PlanName){
+        case "باقة الأوائل الفضية":
+            fontawesome = "fa-ring"
+            break
+        case "باقة الأوائل الذهبية":
+            fontawesome = "fa-coins"
+            break
+        case "باقة الأوائل الألماسية":
+            fontawesome = "fa-diamond"
+            break
+        default:
+            fontawesome = "fa-circle-question"
+            break;
+    }
 
     if (currentPlan && currentPlan.SubscriptionDate){
-        res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
+        res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, fontawesome, color1, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
     }else{
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
     }

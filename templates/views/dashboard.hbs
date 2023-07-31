@@ -158,10 +158,10 @@
                 <hr class="mx-auto w-4/5 bg-black h-0.5">
                 {{#if currentPlan}}
                     <div class="text-right w-4/5 my-10">
-                    <h1 class="beforeDotblack relative text-2xl font-bold mr-5">باقتك الحالية : <span>{{currentPlan.PlanName}}</span></h1>
-                    <div class="planCard hidden relative w-72 h-24 py-4 px-4 bg-gradient-to-r from-[--GoldenPlanColor] ml-10 my-5 lg:ml-[60%] xl:ml-[60%] from-40% to-[#948D75] to-100%">
-                        <h1 id="planName" class="mt-2 text-white font-bold text-center text-2xl drop-shadow-md">باقة الاوائل الذهبية</h1>
-                        <i class="fa-solid fa-gem text-white text-4xl"></i>
+                    <h1 class="beforeDotblack relative text-2xl font-bold mr-5">باقتك الحالية</h1>
+                    <div class="planCard relative w-72 h-24 py-4 px-4 {{color1}} ml-10 my-5 lg:ml-[60%] xl:ml-[60%]">
+                        <h1 id="planName" class="mt-2 text-white font-bold text-center text-2xl drop-shadow-md">{{currentPlan.PlanName}}</h1>
+                        <i class="fa-solid {{fontawesome}} text-white text-4xl"></i>
                     </div>
                     <h1 class="beforeDotblack relative text-2xl font-bold mr-5">الباقة سارية حتي : <span>{{formatDate SubscriptionDate}}</span></h1>
                     </div>
@@ -169,10 +169,6 @@
                 {{#unless currentPlan}}
                     <div class="text-right w-4/5 my-10">
                     <h1 class="beforeDotblack relative text-2xl font-bold mr-5">باقتك الحالية : <span>لا يوجد</span></h1>
-                    <div class="planCard hidden relative w-72 h-24 py-4 px-4 bg-gradient-to-r from-[--GoldenPlanColor] ml-10 my-5 lg:ml-[60%] xl:ml-[60%] from-40% to-[#948D75] to-100%">
-                        <h1 id="planName" class="mt-2 text-white font-bold text-center text-2xl drop-shadow-md">باقة الاوائل الذهبية</h1>
-                        <i class="fa-solid fa-gem text-white text-4xl"></i>
-                    </div>
                     <h1 class="beforeDotblack relative text-2xl font-bold mr-5">الباقة سارية حتي : <span>غير معروف</span></h1>
                     </div>
                 {{/unless}}
