@@ -169,18 +169,9 @@ async function BuyLecture(){
         if (SuccessCurrent === true){
             modal.classList.add('hidden');
 
-            new Promise((resolve, reject) =>{
-                if (GotToken == false) {reject("There's no token, cannot load account data!")};
-                setInterval(() => {
-                    if (FetchUserData != undefined){
-                        resolve(FetchUserData);
-                    }
-                }, 100);
-            }).then(UserData => {
                 // Fetch to buy the lecture
                 axios.post(`${location.origin}/mySubjects/lecture`, {
                     // Request body
-                    phoneNumber: UserData.phoneNumber,
                     LectureName: LectureNameInput,
                     LectureTeacher: LectureTeacherInput,
                     LecturePrice: LecturePriceInput.split(' ')[0],
@@ -194,7 +185,6 @@ async function BuyLecture(){
                 }).catch(err => {
                     modal.classList.add('hidden');
                 })
-            })
         }
     }
 
@@ -203,17 +193,9 @@ async function BuyLecture(){
     }, 4000);
 }
 
-//window.onload = function(){
-    new Promise((resolve, reject) =>{
-        if (GotToken == false) {reject("There's no token, cannot load account data!")};
-        setInterval(() => {
-            if (FetchUserData != undefined){
-                resolve(FetchUserData);
-            }
-        }, 100);
-    }).then(UserData => {
-        fetch(`${location.origin}/mySubjects/getButtonSort?subjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
-            if (response.ButtonSort){
+fetch(`${location.origin}/mySubjects/getButtonSort?subjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
+    if (response.ButtonSort){
+            console.log(response.ButtonSort)
                 const BoughtButtons = document.getElementsByClassName('BoughtButton');
                 const HMButtons = document.getElementsByClassName('HomeworkButton');
                 const BuyButtons = document.getElementsByClassName('BuyButton');
@@ -244,13 +226,13 @@ async function BuyLecture(){
                 DeleteAll(BoughtButtons);
                 DeleteAll(HMButtons);
                 DeleteAll(GotButtons);
-            }
-        }).catch(err => {
+    }
+}).catch(err => {
             console.log(err)
             //location.href = "/mySubjects";
-        })
-        fetch(`${location.origin}/assignment/getButtonSort?SubjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
-            if (response.ButtonSort){
+})
+fetch(`${location.origin}/assignment/getButtonSort?SubjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
+    if (response.ButtonSort){
                 const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');
                 const DoneButtons = document.getElementsByClassName('DoneAssignmentButton');
                 const BuyButtons = document.getElementsByClassName('BuyAssignmentButton');
@@ -281,12 +263,8 @@ async function BuyLecture(){
                 DeleteAll(BoughtButtons);
                 DeleteAll(DoneButtons);
                 DeleteAll(GotButtons);
-            }
-        }).catch(err => {
+    }
+}).catch(err => {
             console.log(err)
             //location.href = "/mySubjects";
-        })
-    }).catch(() => {
-        location.href = "/mySubjects";
-    })    
-//}
+})

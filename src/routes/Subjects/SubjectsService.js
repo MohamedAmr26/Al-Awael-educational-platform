@@ -47,7 +47,7 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
     const SubjectCollection = Subjects_Database.collection(req.query.subjectID);
     const Lectures = await SubjectCollection.find({}).toArray();
     const phoneNumber = req.decoded.phoneNumber;
-
+    
     await Promise.all(
         Lectures.map(async (assign, i) => {
             const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: assign.LectureName}, phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
@@ -64,11 +64,9 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
                                 if (Object.values(doc.Subjects)[index].includes(assign.LectureName) == true && assign.LectureTeacher === teacher){
                                     ButtonSort.push("Got&"+ assign.LectureName);
                                 }else{
-                                    ButtonSort.push("Buy&"+ assign.LectureName);
-                                }
-                            }else{
-                                if (index+1 === Object.keys(doc.Subjects).length){
-                                    ButtonSort.push("Buy&"+ assign.LectureName);
+                                    if (assign.LectureName){
+                                        ButtonSort.push("Buy&"+ assign.LectureName);
+                                    }
                                 }
                             }
                         })
@@ -81,8 +79,7 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
             }
         })
     );
-
-
+    
     res.send({ButtonSort});
 })
 router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, res) => {
@@ -110,7 +107,6 @@ router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, r
 
                         for (const ele of Lectures){
                             const num = await BoughtLecturesCollection.find({phoneNumber: {$eq: req.decoded.phoneNumber}, HomeworkFinished: {$eq: true}, LectureName: {$eq: ele.LectureName}}).toArray();
-                            console.log(num.length)
                             ele.PurchesesNumber = num.length;
                         }
 

@@ -217,11 +217,9 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
                                     if (Object.values(doc.Subjects)[index].includes(assign.AssignmentName) == true && assign.AssignmentTeacher === teacher){
                                         ButtonSort.push("Got&"+ assign.AssignmentName);
                                     }else{
-                                        ButtonSort.push("Buy&"+ assign.AssignmentName);
-                                    }
-                                }else{
-                                    if (index+1 === Object.keys(doc.Subjects).length){
-                                        ButtonSort.push("Buy&"+ assign.AssignmentName);
+                                        if (assign.AssignmentName){
+                                            ButtonSort.push("Buy&"+ assign.AssignmentName);
+                                        }
                                     }
                                 }
                             })

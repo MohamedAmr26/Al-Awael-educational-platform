@@ -127,7 +127,7 @@ async function checkPlan(req, res, next){
 router.post('/', checkToken, checkPlan, async (req, res) => {
     async function insertBoughtLecture(value){
         await BoughtLecturesCollection.insertOne({
-            phoneNumber: req.body.phoneNumber,
+            phoneNumber: req.userData.phoneNumber,
             LectureName: req.body.LectureName,
             LectureTeacher: req.body.LectureTeacher,
             LecturePrice: Number(req.body.LecturePrice),
