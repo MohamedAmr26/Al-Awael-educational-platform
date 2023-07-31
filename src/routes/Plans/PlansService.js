@@ -119,11 +119,34 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                     const subjectCollection = Subjects_Database.collection(SubjectID);
                     if (subjectCollection){
                         const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
-                        let boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID});
+                        let boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID}).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
                         
+                        async function getlastBoughtLecture(boughtlecturesUser, subjectCollection){
+                            const lecturesAssignments = await subjectCollection.find({}).toArray();
+                            let index = 0;
+                            function func(lectureName){
+                                for(const lec of boughtlecturesUser){
+                                    const lastBoughtLectureName = lec?.LectureName || lec?.AssignmentName;
+                                    if (lectureName === lastBoughtLectureName){
+                                        return true;
+                                    }
+                                }
+                            }
+                            for (let i =0; i < lecturesAssignments.length; i++){
+                                const lectureName = lectures[i]?.LectureName || lectures[i]?.AssignmentName;
+
+                                if (func(lectureName) === true){
+                                    if (index > i){
+                                        index = i;
+                                    }
+                                }
+                            }
+                            return boughtlecturesUser[index+1];
+                        }
+
                         if (boughtlectureUser.length !== 0){
                             // get the last bought lecture
-                            const lastBoughtLecture = boughtlectureUser[boughtlectureUser.length-1];
+                            const lastBoughtLecture = await getlastBoughtLecture(boughtlectureUser, subjectCollection);
                             const lastBoughtLectureName = lastBoughtLecture?.LectureName || lastBoughtLecture?.AssignmentName;
                             for (let i = 0; i < lectures.length; i++){
                                 const lecture = lectures[i];
@@ -147,6 +170,7 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                                     break;
                                 }
                             }
+
                         }else{                            
                             function getLecture(i){
                                 const lecture = lectures[i];

@@ -49,7 +49,7 @@ document.querySelector('.OrderButton').onclick = function(){
                     allowOutsideClick: false                    
                 }).then((result) => {
                     if (result.isConfirmed === true){
-                        location.href = '/';
+                        location.href = '/dashboard/plans';
                     }
                 })
             }else if(response.error){
