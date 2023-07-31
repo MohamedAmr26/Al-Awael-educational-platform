@@ -1,4 +1,10 @@
-    <nav class="fixed w-full z-50 " dir="rtl" style="background-color: {{BGcolor}};">
+    <nav class="fixed w-full z-50 top-0" dir="rtl" style="background-color: {{BGcolor}};">
+      {{#if planExpired}}
+        <nav class="w-full z-50 bg-orange-500 flex font-family-Cairo py-1 justify-center" dir="rtl">
+          <h1>باقتك انتهت , يرجي تجديد الباقة أو ايقافها من هنا</h1>&nbsp;
+          <a href="/dashboard/plans" class="bg-blue-400 px-2 rounded-lg text-white">للتجديد</a>
+        </nav>
+      {{/if}}
         <div class="mx-auto max-w-8xl px-2 sm:px-6 lg:px-8 max-h-27 h-24">
         <div class="relative flex h-16 items-center">
             <div class="absolute inset-y-0 left-0 flex items-center justify-items-end sm:hidden">

@@ -68,5 +68,8 @@ router.get('/plans', checkToken, async (req, res) => {
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
     }
 })
+router.get("/planSubjects", checkToken, (req, res) => {
+    res.render('dashboard.hbs', {planSubjects: true, name: "المواد الدراسية"});
+})
 
 module.exports = router;

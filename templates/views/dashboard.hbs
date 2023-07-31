@@ -21,7 +21,7 @@
             <a class="locked" class="notselected">الجدول</a>
             <a href="/dashboard/wallet" class="notselected">المحفظة</a>
             <a href="/dashboard/plans" class="notselected">الباقات</a>
-            <a href="#" class="notselected">المواد الدراسية</a>
+            <a href="/dashboard/planSubjects" class="notselected">المواد الدراسية</a>
         {{/colorSelected}}
     </div>
     <div class="mobileMenu fixed top-0 left-0 z-50 h-fit bg-white w-full flex flex-row-reverse items-start lg:hidden xl:hidden text-4xl p-2 shadow-md rounded-lg">
@@ -35,15 +35,12 @@
         <a class="locked" class="my-2">الجدول</a><hr>
         <a href="/dashboard/wallet" class="my-2">المحفظة</a><hr>
         <a href="/dashboard/plans" class="my-2">الباقات</a><hr>
-        <a href="#" class="my-2">المواد الدراسية</a>
+        <a href="/dashboard/planSubjects" class="my-2">المواد الدراسية</a>
     </div>
     <div class="fixed background"></div>
     <div class="main flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around mt-[5rem]">
     <div class="display min-w-[90%] mt-[1em] mb-4">
         {{#if wallet}}
-            <div class="planCard noOutline relative w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] mt-10 ml-10 from-10% to-[#948D75] to-100%">
-                <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance"></span></h1>
-            </div>
             <div class="flex flex-col items-center mt-4">
                 <h1 class="font-family-Cairo font-bold title2">إيداع المحفظة (فودافون كاش)</h1>
                 <form id="depositForm" action="/admin/walletRequests" class="font-family-Cairo mt-10" method="post">
@@ -88,10 +85,6 @@
         {{/if}}
         {{#if accountData}}
             <div class="accountDataDisplay font-family-Cairo">
-                <div class="planCard relative w-72 h-24 py-4 px-4 bg-gradient-to-r from-[--GoldenPlanColor] mt-10 ml-10 from-40% to-[#948D75] to-100%">
-                    <h1 id="planName" class="mt-2 text-white font-bold text-center text-2xl drop-shadow-md">باقة الاوائل الذهبية</h1>
-                    <a href="#" class="absolute text-[#445CAF] hover:text-[#1F2539]"><i class="fa-solid fa-caret-left"></i> للتغيير</a>
-                </div>
                 <div class="cardsHolder flex flex-row-reverse flex-wrap mt-4 w-[94%] ml-[3%] justify-between md:justify-center xl:justify-between lg:justify-between gap-4">
                 <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الاسم الرباعي: </span> <span id="Name"></span></h1>
@@ -123,7 +116,7 @@
                     <h1 class="text-2xl"><span class="text-white font-bold">الصورة <i class="fa-solid fa-image-portrait"></i> : </span> <img src="https://gcdnb.pbrd.co/images/1lR7uhWrttwT.png?o=1" class=" w-60" id="PersonalImage"></h1>
                 </div>
             </div>
-                    <button id="logoutButton" class="bg-red-500 hover:bg-red-700 w-fit ml-2 mt-2 mb-2 rounded-md px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">تسجيل خروج</button>
+            <button id="logoutButton" class="bg-red-500 hover:bg-red-700 w-fit ml-2 mt-2 mb-2 rounded-md px-3 py-1.5 text-sm font-semibold leading-6 text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">تسجيل خروج</button>
             </div>
             <style>
                 .menu a:not(.menu a:nth-child(1)){
@@ -178,6 +171,9 @@
                     <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
                 </div>
             </div>
+            {{/if}}
+            {{#if planSubjects}}
+                soon!
             {{/if}}
     </div>
     </div>
