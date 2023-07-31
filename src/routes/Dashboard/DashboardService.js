@@ -62,7 +62,7 @@ router.get('/plans', checkToken, async (req, res) => {
             break;
     }
 
-    if (currentPlan && currentPlan.SubscriptionDate){
+    if (currentPlan && currentPlan !== null && currentPlan.SubscriptionDate){
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, fontawesome, color1, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
     }else{
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
