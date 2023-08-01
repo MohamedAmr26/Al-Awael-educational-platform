@@ -41,6 +41,9 @@
     <div class="main flex flex-col lg:flex-row-reverse xl:flex-row-reverse justify-around mt-[5rem]">
     <div class="display min-w-[90%] mt-[1em] mb-4">
         {{#if wallet}}
+            <div class="planCard noOutline translate-y-[18px] w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] ml-10 from-10% to-[#948D75] to-100% rounded-2xl">
+        <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance">{{WalletBalance}}</span></h1>
+    </div>
             <div class="flex flex-col items-center mt-4">
                 <h1 class="font-family-Cairo font-bold title2">إيداع المحفظة (فودافون كاش)</h1>
                 <form id="depositForm" action="/admin/walletRequests" class="font-family-Cairo mt-10" method="post">
