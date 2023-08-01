@@ -18,7 +18,7 @@
             <a href="/" class="notselected"><i class="fa-solid fa-house text-[2.5rem]"></i></a>
             <a href="/dashboard/accountData" class="notselected">بيانات الحساب</a>
             <a href="/dashboard/latestActivity" class="notselected">النشاط مؤخراً</a>
-            <a class="locked" class="notselected">الجدول</a>
+            <a class="locked notselected hidden">الجدول</a>
             <a href="/dashboard/wallet" class="notselected">المحفظة</a>
             <a href="/dashboard/plans" class="notselected">الباقات</a>
             <a href="/dashboard/planSubjects" class="notselected">المواد الدراسية</a>
@@ -32,7 +32,7 @@
         <a href="/" class="my-2">الصفحة الرئيسية</a><hr>
         <a href="/dashboard/accountData" class="my-2">بيانات الحساب</a><hr>
         <a href="/dashboard/latestActivity" class="my-2">النشاط مؤخراً</a><hr>
-        <a class="locked" class="my-2">الجدول</a><hr>
+        <a class="locked hidden" class="my-2">الجدول</a><hr>
         <a href="/dashboard/wallet" class="my-2">المحفظة</a><hr>
         <a href="/dashboard/plans" class="my-2">الباقات</a><hr>
         <a href="/dashboard/planSubjects" class="my-2">المواد الدراسية</a>
@@ -42,8 +42,8 @@
     <div class="display min-w-[90%] mt-[1em] mb-4">
         {{#if wallet}}
             <div class="planCard noOutline translate-y-[18px] w-64 h-24 py-4 px-4 bg-gradient-to-r from-[--PrimaryColor] ml-10 from-10% to-[#948D75] to-100% rounded-2xl">
-        <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance">{{WalletBalance}}</span></h1>
-    </div>
+                <h1 id="planName" class="-mt-1 text-white font-bold text-left text-[3em] drop-shadow-md"><i class="fa-solid fa-wallet">&nbsp;&nbsp;&nbsp;</i><span id="WalletBalance">{{WalletBalance}}</span></h1>
+            </div>
             <div class="flex flex-col items-center mt-4">
                 <h1 class="font-family-Cairo font-bold title2">إيداع المحفظة (فودافون كاش)</h1>
                 <form id="depositForm" action="/admin/walletRequests" class="font-family-Cairo mt-10" method="post">
@@ -87,7 +87,7 @@
             </style>
         {{/if}}
         {{#if accountData}}
-            <div class="accountDataDisplay font-family-Cairo">
+            <div class="accountDataDisplay font-family-Cairo py-7">
                 <div class="cardsHolder flex flex-row-reverse flex-wrap mt-4 w-[94%] ml-[3%] justify-between md:justify-center xl:justify-between lg:justify-between gap-4">
                 <div class="card bg-[#D3534B] bg-opacity-70 px-6 py-8 min-w-[90%] lg:min-w-[40%] xl:min-w-[40%] w-fit font-family-Cairo rounded-lg">
                     <h1 class="text-2xl"><span class="text-white font-bold">الاسم الرباعي: </span> <span id="Name"></span></h1>

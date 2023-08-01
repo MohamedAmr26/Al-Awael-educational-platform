@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
-    <link rel="stylesheet" href="css/Homesheet.css">
+    <link rel="stylesheet" href="css/Homesheet.css"> 
     <script src="js/eventListeners.js"></script>
     <title>منصة الأوائل التعليمية</title>
     <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/LoadingCSS.css">
+        <link rel="stylesheet" href="css/swiper.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet">
 </head>
 <body class="PrimaryColor">
   <span class="hidden bg-[#DBB42C] text-slate-500 bg-slate-400 text-slate-600 text-orange-400 text-[#DBB42C] bg-[#91c7d3] text-[#799197] text-[#91c7d3]"></span>
@@ -90,26 +92,39 @@
       </section>
 
       <section id="Fourth-Section" data-aos="fade-up">
-        <div class="w-full overflow-hidden flex flex-col items-center font-family-Cairo">
-          <h1 class="font-bold text-white font-family-Cairo my-4 xl:my-8 lg:my-8 text-3xl xl:text-5xl lg:text-5xl">فريقنا</h1>
-          <h1 class="SectionTitle font-normal text-white font-family-Cairo text-lg xl:text-3xl lg:text-3xl text-center">مع نخبة من كبار المعلمين والمشرفين علي المنصة</h1>
+        <div class="swiper-container">
+  <div class="swiper-wrapper">
+    <!--First item-->
+    <div class="swiper-slide">
+      <img
+        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(15).jpg"
+        class="block w-full"
+        alt="Slide 1"
+      />
+    </div>
+    <!--Second item-->
+    <div class="swiper-slide">
+      <img
+        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(22).jpg"
+        class="block w-full"
+        alt="Slide 2"
+      />
+    </div>
+    <!--Third item-->
+    <div class="swiper-slide">
+      <img
+        src="https://tecdn.b-cdn.net/img/Photos/Slides/img%20(23).jpg"
+        class="block w-full"
+        alt="Slide 3"
+      />
+    </div>
+  </div>
 
-          <div class="CardsHolder paginationCardHolder flex flex-row gap-x-10 mt-8 flex-wrap justify-center">
-            {{#each Teachers}}
-              <div class="card paginationCard w-[300px] bg-white my-8 pb-8 shadow-2xl">
-                <div class="relative CardImageHolder bg-cyan-500 w-full h-[210px] rounded-b-full" style="background-image: url('Assets/TeachersPhotos/{{this.Name}}.jpg');"></div>
-                <h3 class="font-semibold text-center pt-4 text-2xl">أ/ {{this.Name}}</h3>
-                <p class="pb-8 pt-1 text-center font-light text-gray-950 text-xl">
-                  {{this.JobDescription}}
-                </p>
-                <a href="#" class="relative left-[25%] rounded-full px-6 py-1 text-lg font-bold text-black border-[3px] border-black bg-white RoundedBlackButtonHover">أعرف المزيد</a>
-              </div>
-            {{/each}}
-          </div>
-
-          <nav class="Pagination justify-center flex-wrap isolate inline-flex -space-x-px gap-x-5 mb-2 rounded-md shadow-sm" aria-label="Pagination">            
-          </nav>
-        </div>
+  <!-- Add the pagination and navigation buttons -->
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
       </section>
 
       <section id="Fifth-Section" data-aos="fade-up">
@@ -132,13 +147,33 @@
 
       {{>footer}}
       <script src="js/Loading.js"></script>
-      <script src="js/pagination.js"></script>
       <!-- temp -->
       <script> 
         if (localStorage.getItem('token')){
           localStorage.removeItem('token');
         }
       </script>
+      <script src="js/swiper.js"></script>
+
+    <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    new Swiper(".swiper-container", {
+      loop: true,
+      autoplay: {
+        delay: 5000, // Adjust the delay between slides (in milliseconds)
+      },
+      pagination: {
+        el: ".swiper-pagination",
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+  });
+
+</script>
+
 </body>
 </html>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

@@ -1143,10 +1143,6 @@ video {
   height: 8rem;
 }
 
-.h-4 {
-  height: 1rem;
-}
-
 .h-6 {
   height: 1.5rem;
 }
@@ -1328,10 +1324,6 @@ video {
 
 .w-36 {
   width: 9rem;
-}
-
-.w-4 {
-  width: 1rem;
 }
 
 .w-4\/5 {
@@ -2162,12 +2154,6 @@ video {
   row-gap: 15px;
 }
 
-.-space-x-px > :not([hidden]) ~ :not([hidden]) {
-  --tw-space-x-reverse: 0;
-  margin-right: calc(-1px * var(--tw-space-x-reverse));
-  margin-left: calc(-1px * calc(1 - var(--tw-space-x-reverse)));
-}
-
 .space-x-4 > :not([hidden]) ~ :not([hidden]) {
   --tw-space-x-reverse: 0;
   margin-right: calc(1rem * var(--tw-space-x-reverse));
@@ -2952,12 +2938,6 @@ video {
   background-image: linear-gradient(to right, var(--tw-gradient-stops));
 }
 
-.from-\[--GoldenPlanColor\] {
-  --tw-gradient-from: var(--GoldenPlanColor) var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
 .from-\[--PrimaryColor\] {
   --tw-gradient-from: var(--PrimaryColor) var(--tw-gradient-from-position);
   --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
@@ -2966,10 +2946,6 @@ video {
 
 .from-10\% {
   --tw-gradient-from-position: 10%;
-}
-
-.from-40\% {
-  --tw-gradient-from-position: 40%;
 }
 
 .to-\[\#948D75\] {
@@ -3286,6 +3262,11 @@ video {
   padding-bottom: 1.5rem;
 }
 
+.py-7 {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+
 .py-8 {
   padding-top: 2rem;
   padding-bottom: 2rem;
@@ -3354,10 +3335,6 @@ video {
 
 .pt-32 {
   padding-top: 8rem;
-}
-
-.pt-4 {
-  padding-top: 1rem;
 }
 
 .pt-5 {
@@ -3646,11 +3623,6 @@ video {
 
 .tracking-tight {
   letter-spacing: -0.025em;
-}
-
-.text-\[\#445CAF\] {
-  --tw-text-opacity: 1;
-  color: rgb(68 92 175 / var(--tw-text-opacity));
 }
 
 .text-\[\#799197\] {
@@ -4253,11 +4225,6 @@ video {
 .hover\:bg-slate-400:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(148 163 184 / var(--tw-bg-opacity));
-}
-
-.hover\:text-\[\#1F2539\]:hover {
-  --tw-text-opacity: 1;
-  color: rgb(31 37 57 / var(--tw-text-opacity));
 }
 
 .hover\:text-\[\#a48d37\]:hover {
