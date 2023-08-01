@@ -8,6 +8,7 @@ const publicDirectory = path.join(__dirname, '../../../public');
 const {AccountsCollection, PlansLecturesCollection, GradesCollection, Subjects_Database, TeachersCollection, BoughtLecturesCollection} = require('../../mongoDB');
 require('dotenv').config();
 const {TranslateGrade} = require('../../TranslateGrade');
+const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 
 function checkToken(req, res, next){
     try{
@@ -34,11 +35,29 @@ async function getCurrentLectureAssignment(req, res, next){
         }    
     }
 }
+async function checkPlanExpired(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        req.decoded = stringifiedToken;
+        req.phoneNumber = stringifiedToken.phoneNumber;
 
-router.get('/', checkToken, getCurrentLectureAssignment, (req, res) =>{
+        const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.phoneNumber}});
+        if (userPlan && Number(String(formatDistanceToNowStrict(new Date(userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30){
+            req.planExpired = true;
+            next();
+        }else{
+            next();
+        }
+    }catch{
+        res.send({error: "error in checkPlanExpired"})
+    }
+}
+
+router.get('/', checkPlanExpired, checkToken, getCurrentLectureAssignment, (req, res) =>{
     res.render('MySubjects.hbs', {
         currentLectureAssignmentStatus: '',
-        currentLectureAssignmentLink: !req.currentLectureAssignment === null? req.currentLectureAssignment : null
+        currentLectureAssignmentLink: !req.currentLectureAssignment === null? req.currentLectureAssignment : null,
+        planExpired: req.planExpired
     });
 })
 router.get('/getButtonSort', checkToken, async (req, res) => {
@@ -82,7 +101,7 @@ router.get('/getButtonSort', checkToken, async (req, res) => {
     
     res.send({ButtonSort});
 })
-router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, res) => {
+router.get('/:subjectID', checkPlanExpired, checkToken, getCurrentLectureAssignment, async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
     const token = req.cookies.token;
     const subjectID = req.params.subjectID;
@@ -118,7 +137,8 @@ router.get('/:subjectID', checkToken, getCurrentLectureAssignment, async (req, r
                                 WalletBalance,
                                 videoID: '73ae9335-d071-491e-91f4-e35f4e7af970',
                                 currentLectureAssignmentStatus: '',
-                                currentLectureAssignmentLink: req.currentLectureAssignment
+                                currentLectureAssignmentLink: req.currentLectureAssignment,
+                                planExpired: req.planExpired
                             });
                         break;
                     }else if(Object.keys(RequiredSubjects.Subjects)[i] !== subjectID && i+1 === Object.values(RequiredSubjects.Subjects).length){

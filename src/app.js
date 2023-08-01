@@ -6,7 +6,7 @@ const path = require('path');
 const publicDirectory = path.join(__dirname, '../public');
 const viewsDirectory = path.join(__dirname, '../templates/views');
 const partialsDirectory = path.join(__dirname, '../templates/partials');
-const {TeachersCollection} = require('./mongoDB');
+const {TeachersCollection, PlansLecturesCollection} = require('./mongoDB');
 const cookieParser = require('cookie-parser');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
@@ -17,6 +17,7 @@ const LectureRoute = require('./routes/Subjects/LectureService');
 const AssignmentRoute = require('./routes/Subjects/AssignmentService');
 const PlansRoute = require('./routes/Plans/PlansService');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
+const jwt = require('jsonwebtoken');
 
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
@@ -31,9 +32,31 @@ app.use(express.json());
 // Access .env
 require('dotenv').config();
 
-app.get('', async(req, res) =>{
+async function checkPlanExpired(req, res, next){
+    try{
+        const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
+        req.decoded = stringifiedToken;
+        req.phoneNumber = stringifiedToken.phoneNumber;
+
+        const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.phoneNumber}});
+        if (userPlan && Number(String(formatDistanceToNowStrict(new Date(userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30){
+            req.planExpired = true;
+            next();
+        }else{
+            next();
+        }
+    }catch{
+        res.send({error: "error in checkPlanExpired"})
+    }
+}
+
+app.get('', checkPlanExpired, async(req, res) =>{
     let Teachers = await TeachersCollection.find().toArray();
-    res.render('HomePage.hbs', {Teachers});
+    if (req.planExpired){
+        res.render('HomePage.hbs', {Teachers, planExpired: req.planExpired});
+    }else{
+        res.render('HomePage.hbs', {Teachers});
+    }
 })
 
 hbs.registerHelper('formatDate', function(date) {
