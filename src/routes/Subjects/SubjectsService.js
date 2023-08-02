@@ -36,6 +36,7 @@ async function getCurrentLectureAssignment(req, res, next){
     }
 }
 async function checkPlanExpired(req, res, next){
+    if (!req.cookies.token) {return next()}
     try{
         const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
         req.decoded = stringifiedToken;

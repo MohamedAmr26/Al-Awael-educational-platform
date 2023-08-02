@@ -16,8 +16,8 @@ const adminRoute = require('./routes/Admin/AdminService');
 const LectureRoute = require('./routes/Subjects/LectureService');
 const AssignmentRoute = require('./routes/Subjects/AssignmentService');
 const PlansRoute = require('./routes/Plans/PlansService');
-const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const jwt = require('jsonwebtoken');
+const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
@@ -33,20 +33,18 @@ app.use(express.json());
 require('dotenv').config();
 
 async function checkPlanExpired(req, res, next){
+    if (!req.cookies.token) {return next()}
     try{
         const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
         req.decoded = stringifiedToken;
-        req.phoneNumber = stringifiedToken.phoneNumber;
 
-        const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.phoneNumber}});
+        const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: stringifiedToken.phoneNumber}});
         if (userPlan && Number(String(formatDistanceToNowStrict(new Date(userPlan.SubscriptionDate), {includeSeconds: false, unit: 'day'})).split(" ")[0]) >= 30){
             req.planExpired = true;
-            next();
-        }else{
-            next();
         }
-    }catch{
-        res.send({error: "error in checkPlanExpired"})
+        next();
+    }catch (err){
+        res.send({error: "error in checkPlanExpired", desc: err})
     }
 }
 
