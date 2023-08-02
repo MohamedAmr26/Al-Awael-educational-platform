@@ -118,67 +118,81 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                 try{
                     const subjectCollection = Subjects_Database.collection(SubjectID);
                     if (subjectCollection){
-                        const lectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
+                        const lectures = (await subjectCollection.find({}).toArray());
+                        const filteredLectures = (await subjectCollection.find({}).toArray()).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
                         let boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID}).filter((ele) => {return ele.LectureTeacher === Teachers[x]|| ele.AssignmentTeacher === Teachers[x]});
-                        
-                        async function getlastBoughtLecture(boughtlecturesUser, subjectCollection){
-                            const lecturesAssignments = await subjectCollection.find({}).toArray();
-                            let index = 0;
-                            function func(lectureName){
-                                for(const lec of boughtlecturesUser){
-                                    const lastBoughtLectureName = lec?.LectureName || lec?.AssignmentName;
-                                    if (lectureName === lastBoughtLectureName){
-                                        return true;
-                                    }
-                                }
-                            }
-                            for (let i =0; i < lecturesAssignments.length; i++){
-                                const lectureName = lectures[i]?.LectureName || lectures[i]?.AssignmentName;
+                        let nonfiltered_boughtlectureUser = (await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray()).filter((ele) => {return ele.LectureCollection === SubjectID || ele.AssignmentCollection === SubjectID});
 
-                                if (func(lectureName) === true){
-                                    if (index > i){
+                        async function getlastBoughtLecture(){
+                            let index = 0;
+                            for (let i = 0; i < lectures.length; i++){
+                                const lectureName = await lectures[i]?.LectureName || await lectures[i]?.AssignmentName;
+                                for (const boughtLec of nonfiltered_boughtlectureUser){
+                                    const boughtLecName = await boughtLec?.LectureName || await boughtLec?.AssignmentName;
+                                    if (lectureName === boughtLecName && i > index){
                                         index = i;
                                     }
                                 }
                             }
-                            return boughtlecturesUser[index+1];
+                            return {lastBoughtLecture: lectures[index], index}
                         }
 
                         if (boughtlectureUser.length !== 0){
                             // get the last bought lecture
-                            const lastBoughtLecture = await getlastBoughtLecture(boughtlectureUser, subjectCollection);
-                            const lastBoughtLectureName = lastBoughtLecture?.LectureName || lastBoughtLecture?.AssignmentName;
-                            for (let i = 0; i < lectures.length; i++){
-                                const lecture = lectures[i];
-                                const lectureName = lectures[i]?.LectureName || lectures[i]?.AssignmentName;
-                                
-                                if (lecture && lastBoughtLectureName === lectureName){
-                                    function getLecture(val){
-                                        let result;
-                                        let valu = val+1;
-                                        const startingLecture = lectures[i+valu];
-                                        if (startingLecture){
-                                            const startingLectureName = startingLecture?.LectureName || startingLecture?.AssignmentName;
-                                            result = startingLectureName;
-                                        }else{
-                                            result = "Upcoming";
-                                        }
-                                        return result;
+                            const {lastBoughtLecture, index} = await getlastBoughtLecture();
+                            const lastBoughtLectureName = await lastBoughtLecture?.LectureName || await lastBoughtLecture?.AssignmentName;
+                            let UpIndex = index+1;
+                            async function search(indexx) {
+                                const lectureNames = [];
+                                let lecturesFound = 0;
+                            
+                                for (let z = indexx; z < lectures.length && lecturesFound < 8; z++) {
+                                    if ((lectures[z].LectureTeacher && lectures[z].LectureTeacher === Teachers[x]) ||
+                                        (lectures[z].AssignmentTeacher && lectures[z].AssignmentTeacher === Teachers[x])) {
+                                        const lecName = await lectures[z]?.LectureName || await lectures[z]?.AssignmentName;
+                                        lectureNames.push(lecName);
+                                        lecturesFound++;
                                     }
-
-                                    newSubjects[SubjectID  + " - " + Teachers[x]] = [getLecture(0), getLecture(1), getLecture(2), getLecture(3), getLecture(4), getLecture(5), getLecture(6), getLecture(7)]
-                                    break;
                                 }
+                            
+                                while (lectureNames.length < 8) {
+                                    lectureNames.push("Upcoming");
+                                }
+                            
+                                return lectureNames;
                             }
-
-                        }else{                            
-                            function getLecture(i){
-                                const lecture = lectures[i];
-                                const lectureName = lectures[i]?.LectureName || lectures[i]?.AssignmentName || "Upcoming";
-                                return lectureName;
+                            
+                            const indexes = [UpIndex, UpIndex+1, UpIndex+2, UpIndex+3, UpIndex+4, UpIndex+5, UpIndex+6, UpIndex+7];
+                            const promises = indexes.map((idx) => search(idx));
+                            const lecturesArrays = await Promise.all(promises);
+                            
+                            newSubjects[SubjectID + " - " + Teachers[x]] = lecturesArrays[0];
+                        }else{
+                            async function search(indexx) {
+                                const lectureNames = [];
+                                let lecturesFound = 0;
+                            
+                                for (let z = indexx; z < lectures.length && lecturesFound < 8; z++) {
+                                    if ((lectures[z].LectureTeacher && lectures[z].LectureTeacher === Teachers[x]) ||
+                                        (lectures[z].AssignmentTeacher && lectures[z].AssignmentTeacher === Teachers[x])) {
+                                        const lecName = await lectures[z]?.LectureName || await lectures[z]?.AssignmentName;
+                                        lectureNames.push(lecName);
+                                        lecturesFound++;
+                                    }
+                                }
+                            
+                                while (lectureNames.length < 8) {
+                                    lectureNames.push("Upcoming");
+                                }
+                            
+                                return lectureNames;
                             }
-
-                            newSubjects[SubjectID + " - " + Teachers[x]] = [getLecture(0), getLecture(1), getLecture(2), getLecture(3), getLecture(4), getLecture(5), getLecture(6), getLecture(7)]
+                            
+                            const indexes = [0, 1, 2, 3, 4, 5, 6, 7];
+                            const promises = indexes.map((idx) => search(idx));
+                            const lecturesArrays = await Promise.all(promises);
+                            
+                            newSubjects[SubjectID + " - " + Teachers[x]] = lecturesArrays[0];
                         }
                     }
                 }catch{
