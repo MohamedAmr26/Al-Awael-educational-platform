@@ -1,0 +1,23 @@
+[
+  {
+    "_id": "649451fb95d45b002b2e0293",
+    "LectureName": "الدرس الاول - التكاثر",
+    "LecturePrice": "20",
+    "EstimatedTime": "01:00:00",
+    "LectureContent": {
+      "الدرس الاول - جيولوجيا - المعادن": "02019644-498c-4ac0-b73a-fb82e9587d88"
+    },
+    "LectureHomework": {
+      "ما معنى كلمة تكاثر ": {
+        "choice 1": false,
+        "choice 2": false,
+        "choice 3": true,
+        "choice 4": false
+      }
+    },
+    "LectureHomeworkImageURLs": [
+      "https://alawael.b-cdn.net/QuestionsImages/3c870560-59c2-42cb-a8fa-bc385e555702.jpeg"
+    ],
+    "LectureTeacher": "اسماعيل بكر"
+  }
+]

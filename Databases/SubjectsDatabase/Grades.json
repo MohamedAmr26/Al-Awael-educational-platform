@@ -1,0 +1,306 @@
+[
+  {
+    "_id": "646e8c7bffa505cb2a1507c1",
+    "Grade": "1P",
+    "LanguageSection": "Arabic",
+    "Subjects": {
+      "1PArabic1T": "اللغة العربية",
+      "1PEnglish1T": "اللغة الانجليزية",
+      "1PSocialStudies1T": "الدراسات الاجتماعية",
+      "1PMathmatics1TAR": "الرياضيات",
+      "1PScience1TAR": "العلوم"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8d1fffa505cb2a1507c3",
+    "Grade": "1P",
+    "LanguageSection": "English",
+    "Subjects": {
+      "1PArabic1T": "اللغة العربية",
+      "1PEnglish1T": "اللغة الانجليزية",
+      "1PSocialStudies1T": "الدراسات الاجتماعية",
+      "1PMathmatics1TEN": "Mathmatics",
+      "1PScience1TEN": "Science"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8d4effa505cb2a1507c4",
+    "Grade": "2P",
+    "LanguageSection": "English",
+    "Subjects": {
+      "2PArabic1T": "اللغة العربية",
+      "2PEnglish1T": "اللغة الانجليزية",
+      "2PScience1TEN": "Science",
+      "2PMathmatics1TEN": "Mathmatics",
+      "2PSocialStudies1T": "الدراسات الاجتماعية"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8d8dffa505cb2a1507c5",
+    "Grade": "2P",
+    "LanguageSection": "Arabic",
+    "Subjects": {
+      "2PArabic1T": "اللغة العربية",
+      "2PEnglish1T": "اللغة الانجليزية",
+      "2PScience1TAR": "العلوم",
+      "2PMathmatics1TAR": "الرياضيات",
+      "2PSocialStudies1T": "الدراسات الاجتماعية"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8da9ffa505cb2a1507c6",
+    "Grade": "3P",
+    "LanguageSection": "English",
+    "Subjects": {
+      "3PArabic1T": "اللغة العربية",
+      "3PEnglish1T": "اللغة الانجليزية",
+      "3PScience1TEN": "Science",
+      "3PMathmatics1TEN": "Mathmatics",
+      "3PSocialStudies1T": "الدراسات الاجتماعية"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8dbcffa505cb2a1507c7",
+    "Grade": "3P",
+    "LanguageSection": "Arabic",
+    "Subjects": {
+      "3PArabic1T": "اللغة العربية",
+      "3PEnglish1T": "اللغة الانجليزية",
+      "3PScience1TAR": "العلوم",
+      "3PMathmatics1TAR": "الرياضيات",
+      "3PSocialStudies1T": "الدراسات الاجتماعية"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8e4fffa505cb2a1507c8",
+    "Grade": "1S",
+    "LanguageSection": "Arabic",
+    "Subjects": {
+      "1SArabic1T": "اللغة العربية",
+      "1SFrench1T": "اللغة الفرنسية",
+      "1SGerman1T": "اللغة الألمانية",
+      "1SEnglish1T": "اللغة الانجليزية",
+      "1SHistory1T": "التاريخ",
+      "1SBiology1TAR": "الاحياء",
+      "1SGeography1T": "الجغرافيا",
+      "1SPhysics1TAR": "الفيزياء",
+      "1SPhilosophy1T": "الفلسفة",
+      "1SChemistry1TAR": "الكيمياء",
+      "1SMathmatics1TAR": "الرياضيات"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e8f0bffa505cb2a1507c9",
+    "Grade": "1S",
+    "LanguageSection": "English",
+    "Subjects": {
+      "1SArabic1T": "اللغة العربية",
+      "1SFrench1T": "اللغة الفرنسية",
+      "1SGerman1T": "اللغة الألمانية",
+      "1SEnglish1T": "اللغة الانجليزية",
+      "1SHistory1T": "التاريخ",
+      "1SBiology1TEN": "Biology",
+      "1SGeography1T": "الجغرافيا",
+      "1SPhysics1TEN": "Physics",
+      "1SPhilosophy1T": "الفلسفة",
+      "1SChemistry1TEN": "Chemistry",
+      "1SMathmatics1TEN": "Mathmatics"
+    },
+    "StudyingSection": "General",
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e9014ffa505cb2a1507cd",
+    "Grade": "2S",
+    "LanguageSection": "English",
+    "StudyingSection": "Scientific",
+    "Subjects": {
+      "2SArabic1T": "اللغة العربية",
+      "2SFrench1T": "اللغة الفرنسية",
+      "2SGerman1T": "اللغة الألمانية",
+      "2SEnglish1T": "اللغة الانجليزية",
+      "2SBiology1TEN": "Biology",
+      "2SPhysics1TEN": "Physics",
+      "2SChemistry1TEN": "Chemistry",
+      "2SPureMathmatics1TEN": "Pure Mathmatics",
+      "2SAppliedMathmatics1TEN": "Applied Mathmatics"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e9053ffa505cb2a1507ce",
+    "Grade": "2S",
+    "LanguageSection": "Arabic",
+    "StudyingSection": "Scientific",
+    "Subjects": {
+      "2SArabic1T": "اللغة العربية",
+      "2SFrench1T": "اللغة الفرنسية",
+      "2SGerman1T": "اللغة الألمانية",
+      "2SEnglish1T": "اللغة الانجليزية",
+      "2SBiology1TAR": "الاحياء",
+      "2SPhysics1TAR": "الفيزياء",
+      "2SChemistry1TAR": "الكيمياء",
+      "2SPureMathmatics1TAR": "الرياضيات البحتة",
+      "2SAppliedMathmatics1TAR": "الرياضيات التطبيقية"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e922bffa505cb2a1507cf",
+    "Grade": "2S",
+    "LanguageSection": "Arabic",
+    "StudyingSection": "Cultural",
+    "Subjects": {
+      "2SArabic1T": "اللغة العربية",
+      "2SEnglish1T": "اللغة الانجليزية",
+      "2SFrench1T": "اللغة الفرنسية",
+      "2SGerman1T": "اللغة الألمانية",
+      "2SPhilosophy1T": "الفلسفة",
+      "2SSociology1T": "علم النفس والاجتماع",
+      "2SHistory1T": "التاريخ",
+      "2SGeography1T": "الجغرافيا",
+      "2SPureMathmatics1TAR": "الرياضيات البحتة"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "646e9244ffa505cb2a1507d0",
+    "Grade": "2S",
+    "LanguageSection": "English",
+    "StudyingSection": "Cultural",
+    "Subjects": {
+      "2SArabic1T": "اللغة العربية",
+      "2SEnglish1T": "اللغة الانجليزية",
+      "2SFrench1T": "اللغة الفرنسية",
+      "2SGerman1T": "اللغة الألمانية",
+      "2SPhilosophy1T": "الفلسفة",
+      "2SSociology1T": "علم النفس والاجتماع",
+      "2SHistory1T": "التاريخ",
+      "2SGeography1T": "الجغرافيا",
+      "2SPureMathmatics1TAR": "Pure Mathmatics"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "649b359f2614000833daf813",
+    "Grade": "3S",
+    "LanguageSection": "Arabic",
+    "StudyingSection": "Scientific_Mathmatics",
+    "Subjects": {
+      "3SArabic1T": "اللغة العربية",
+      "3SEnglish1T": "اللغة الانجليزية",
+      "3SFrench1T": "اللغة الفرنسية",
+      "3SGerman1T": "اللغة الألمانية",
+      "3SEconomy1T": "الاقتصاد",
+      "3SPhysics1TAR": "الفيزياء",
+      "3SChemistry1TAR": "الكيمياء",
+      "3SPureMathmatics1TAR": "الرياضيات البحتة",
+      "3SAppliedMathmatics1TAR": "الرياضيات التطبيقية"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "649b36292614000833daf814",
+    "Grade": "3S",
+    "LanguageSection": "English",
+    "StudyingSection": "Scientific_Mathmatics",
+    "Subjects": {
+      "3SArabic1T": "اللغة العربية",
+      "3SEnglish1T": "اللغة الانجليزية",
+      "3SFrench1T": "اللغة الفرنسية",
+      "3SGerman1T": "اللغة الألمانية",
+      "3SEconomy1T": "الاقتصاد",
+      "3SPureMathmaticsCalculus1TEN": "Pure Mathmatics",
+      "3SAppliedMathmaticsDynamics1TEN": "Applied Mathmatics",
+      "3SPhysics1TEN": "Physics",
+      "3SChemistry1TEN": "Chemistry"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "649b38d12614000833daf815",
+    "Grade": "3S",
+    "LanguageSection": "Arabic",
+    "StudyingSection": "Scientific_Science",
+    "Subjects": {
+      "3SArabic1T": "اللغة العربية",
+      "3SEnglish1T": "اللغة الانجليزية",
+      "3SFrench1T": "اللغة الفرنسية",
+      "3SGerman1T": "اللغة الألمانية",
+      "3SEconomy1T": "الاقتصاد",
+      "3SPhysics1TAR": "الفيزياء",
+      "3SChemistry1TAR": "الكيمياء",
+      "3SBiology1TAR": "الاحياء",
+      "3SGeology1T": "الجيولوجيا"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "649b393e2614000833daf816",
+    "Grade": "3S",
+    "LanguageSection": "English",
+    "StudyingSection": "Scientific_Science",
+    "Subjects": {
+      "3SArabic1T": "اللغة العربية",
+      "3SEnglish1T": "اللغة الانجليزية",
+      "3SFrench1T": "اللغة الفرنسية",
+      "3SGerman1T": "اللغة الألمانية",
+      "3SEconomy1T": "الاقتصاد",
+      "3SPhysics1TEN": "Physics",
+      "3SChemistry1TEN": "Chemistry",
+      "3SBiology1TEN": "Biology",
+      "3SGeology1T": "الجيولوجيا"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "649b3a202614000833daf817",
+    "Grade": "3S",
+    "LanguageSection": "Arabic",
+    "StudyingSection": "Cultural",
+    "Subjects": {
+      "3SArabic1T": "اللغة العربية",
+      "3SEnglish1T": "اللغة الانجليزية",
+      "3SFrench1T": "اللغة الفرنسية",
+      "3SGerman1T": "اللغة الألمانية",
+      "3SEconomy1T": "الاقتصاد",
+      "3SSociology1T": "علم النفس والاجتماع",
+      "3SPhilosophy1T": "الفلسفة",
+      "3SGeography1T": "الجغرافيا",
+      "3SHistory1T": "التاريخ"
+    },
+    "LectureTeacher": "طارق سليمان"
+  },
+  {
+    "_id": "649b3a282614000833daf818",
+    "Grade": "3S",
+    "LanguageSection": "English",
+    "StudyingSection": "Cultural",
+    "Subjects": {
+      "3SArabic1T": "اللغة العربية",
+      "3SEnglish1T": "اللغة الانجليزية",
+      "3SFrench1T": "اللغة الفرنسية",
+      "3SGerman1T": "اللغة الألمانية",
+      "3SEconomy1T": "الاقتصاد",
+      "3SSociology1T": "علم النفس والاجتماع",
+      "3SPhilosophy1T": "الفلسفة",
+      "3SGeography1T": "الجغرافيا",
+      "3SHistory1T": "التاريخ"
+    },
+    "LectureTeacher": "طارق سليمان"
+  }
+]

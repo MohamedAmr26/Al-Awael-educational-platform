@@ -2,11 +2,12 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
 require('dotenv').config();
+//const fs = require('fs-extra')
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){
@@ -382,9 +383,71 @@ const authToken = process.env.TWILIO_AUTH_TOKEN;
 const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER;
 const twilioClient = require('twilio')(accountSid, authToken);
 
-router.get('/sms', (req, res) =>{
+router.get('/sms', async(req, res) =>{
+    /*async function add(name){
+        await Subjects_Database.createCollection(name)
+    }
+    await add("3SEconomy1T")
+    await add("3SAppliedMathmatics1TAR")
+    await add("3SAppliedMathmatics1TEN")
+    await add("3SPureMathmatics1TEN")
+    await add("3SPureMathmatics1TAR")
+    await add("3SChemistry1TAR")
+    await add("3SChemistry1TEN")
+    await add("3SPhysics1TAR")
+    await add("3SPhysics1TEN")
+    await add("3SGerman1T")
+    await add("3SFrench1T")
+    await add("3SEnglish1T")
+    await add("3SArabic1T")
+    await add("3SGeology1T")
+    await add("3SBiology1TAR")
+    await add("3SBiology1TEN")
+    await add("3SSociology1T")
+    await add("3SPhilosophy1T")
+    await add("3SGeography1T")
+    await add("3SHistory1T")*/
+
+// Destination folder to save the JSON files
+/*const destinationFolder = './Databases/Admins'; // Change this to your desired folder path
+
+// Connect to MongoDB and export collections
+async function exportMongoCollections() {
+  try {
+    const db = Admins_Database;
+
+    // Get all collection names
+    const collectionNames = await db.listCollections().toArray();
+
+    // Ensure the destination folder exists
+    await fs.ensureDir(destinationFolder);
+
+    // Export each collection to JSON
+    for (const collection of collectionNames) {
+      const collectionName = collection.name;
+      const data = await db.collection(collectionName).find().toArray();
+      const filePath = `${destinationFolder}/${collectionName}.json`;
+
+      // Write data to JSON file
+      await fs.writeJson(filePath, data, { spaces: 2 });
+      console.log(`Collection "${collectionName}" exported to ${filePath}`);
+    }
+
+    console.log('All collections exported successfully.');
+
+    // Close the MongoDB connection
+    client.close();
+  } catch (error) {
+    console.error('Error occurred:', error);
+  }
+}
+
+// Run the exportMongoCollections function
+exportMongoCollections();*/
+
     res.render('sms.hbs');
 })
+
 router.post('/sms', async (req, res) =>{
     try{
         const formattedPhoneNumber = await twilioClient.lookups.v2.phoneNumbers(req.body.phoneInput).fetch();

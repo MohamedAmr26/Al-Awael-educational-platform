@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "64bd2b0632346103dadcfe20",
+    "PlanName": "باقة الأوائل الفضية",
+    "SubjectsNumber": 4,
+    "Grades": {
+      "1S": 512,
+      "2S": 640,
+      "3S": 768
+    },
+    "Discount": 20,
+    "color1": "bg-slate-400",
+    "color2": "text-slate-500",
+    "color3": "text-slate-600"
+  },
+  {
+    "_id": "64c44265c96d0f4e458125c6",
+    "PlanName": "باقة الأوائل الذهبية",
+    "SubjectsNumber": 8,
+    "Grades": {
+      "1S": 1024,
+      "2S": 1280,
+      "3S": 1536
+    },
+    "Discount": 20,
+    "color1": "bg-[#DBB42C]",
+    "color2": "text-orange-400",
+    "color3": "text-[#DBB42C]"
+  },
+  {
+    "_id": "64c442a4c96d0f4e458125c7",
+    "PlanName": "باقة الأوائل الألماسية",
+    "SubjectsNumber": 10,
+    "Grades": {
+      "1S": 1280
+    },
+    "Discount": 20,
+    "color1": "bg-[#91c7d3]",
+    "color2": "text-[#799197]",
+    "color3": "text-[#91c7d3]"
+  }
+]

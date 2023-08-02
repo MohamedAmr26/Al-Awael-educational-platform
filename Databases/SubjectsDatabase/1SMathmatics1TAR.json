@@ -1,0 +1,82 @@
+[
+  {
+    "_id": "6483a62a846a3ca57a27db0a",
+    "LectureName": "الوحدة الثانية: حصة تجريبية",
+    "LecturePrice": 15,
+    "EstimatedTime": "00:40:00",
+    "LectureContent": {
+      "المقطع الأول: تجريبي واحد": "87e8a1b6-d163-4156-bc1b-1952b85634fa",
+      "المقطع الثاني: تجريبي اثنين": "8bfd057a-bea4-4b55-8eb1-a48f428eda31",
+      "المقطع الثالث: تجريبي ثلاثة": "4f57e56a-5d02-41cf-b79d-089e0b2b0a5c"
+    },
+    "LectureHomework": {
+      "جسم كتلتة 5 كيلو جرام, يحمل علي وزن 15 نيوتن, ما قيمة الكثافة؟": {
+        "154 نيوتن": false,
+        "15 نيوتن": false,
+        "900 نيوتن": false,
+        "720 نيوتن": true
+      },
+      "جسم كتلتة 5 كيلو جرام, اوجد حجمة؟": {
+        "154 سم": false,
+        "35 متر": true,
+        "900 متر": false,
+        "420 ملي سم": false
+      }
+    },
+    "LectureHomeworkImageURLs": [
+      "https://gcdnb.pbrd.co/images/mNM5KOMisQpV.png?o=1",
+      "None"
+    ],
+    "LectureTeacher": "محمد معاطي"
+  },
+  {
+    "_id": "64c5b89a604733683d3f86f1",
+    "AssignmentName": "FGHRGFHTRHRT",
+    "AssignmentTeacher": "محمد معاطي",
+    "AssignmentPrice": "24",
+    "AssignmentLength": "01:00:00",
+    "AssignmentContent": {
+      "I'm very happy _____ in India. I really miss being there.": {
+        "to live": false,
+        "to have lived": true,
+        "to be lived": false,
+        "to be living": false
+      },
+      "They didn't reach an agreement ______ their differences.": {
+        "on account of": false,
+        "due": false,
+        "because": false,
+        "owing": false
+      },
+      "I wish I _____ those words. But now it's too late.": {
+        "not having said": false,
+        "have never said": false,
+        "never said": false,
+        "had never said": true
+      }
+    },
+    "AssignmentContentImageURLs": [],
+    "MinimumRate": 42,
+    "AlterAssignmentContent": {
+      "I'm very happy _____ in India. I really miss being there.": {
+        "to live": false,
+        "to have lived": true,
+        "to be lived": false,
+        "to be living": false
+      },
+      "They didn't reach an agreement ______ their differences.": {
+        "on account of": true,
+        "due": false,
+        "because": false,
+        "owing": false
+      },
+      "I wish I _____ those words. But now it's too late.": {
+        "not having said": false,
+        "have never said": false,
+        "never said": false,
+        "had never said": true
+      }
+    },
+    "AlterAssignmentContentImagesURLs": []
+  }
+]
