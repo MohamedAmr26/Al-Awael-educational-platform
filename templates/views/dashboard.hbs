@@ -164,7 +164,7 @@
                     <div class="buttonsHolder my-10 flex gap-5 justify-center mx-auto flex-wrap">
                         <button class="bg-red-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-red-600">ايقاف الباقة</button>
                         <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-green-600" onclick="RenewPlan()">تجديد الباقة يدوياً</button>
-                        <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
+                        <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100 renewButton" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
                     </div>
                 {{/if}}
                 {{#unless currentPlan}}
@@ -204,11 +204,27 @@
             button.textContent='تجديد الباقة التلقائي : غير مفعل';
             button.classList.remove('bg-green-500');
             button.classList.add('bg-red-500');
+            localStorage.setItem("AutomaticRenewPlan", false);
         }else{
             button.classList.remove('unactivated');
             button.textContent='تجديد الباقة التلقائي : مفعل';
             button.classList.add('bg-green-500');
             button.classList.remove('bg-red-500');
+            localStorage.setItem("AutomaticRenewPlan", true);
         }
     }
+    function loadButton(button){
+        if (localStorage.getItem("AutomaticRenewPlan") == "true"){
+            button.classList.remove('unactivated');
+            button.textContent='تجديد الباقة التلقائي : مفعل';
+            button.classList.add('bg-green-500');
+            button.classList.remove('bg-red-500');
+        }else{
+            button.classList.add('unactivated');
+            button.textContent='تجديد الباقة التلقائي : غير مفعل';
+            button.classList.remove('bg-green-500');
+            button.classList.add('bg-red-500');
+        }
+    }
+    loadButton(document.querySelector(".renewButton"))
 </script>

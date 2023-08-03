@@ -1,6 +1,6 @@
     <nav class="fixed w-full z-50 top-0" dir="rtl" style="background-color: {{BGcolor}};">
       {{#if planExpired}}
-        <nav class="w-full z-50 bg-orange-500 flex font-family-Cairo py-1 justify-center" dir="rtl">
+        <nav class="w-full z-50 bg-orange-500 flex font-family-Cairo py-1 justify-center planExpired" dir="rtl">
           <h1>باقتك انتهت , يرجي تجديد الباقة أو ايقافها من هنا</h1>&nbsp;
           <a href="/dashboard/plans" class="bg-blue-400 px-2 rounded-lg text-white">للتجديد</a>
           <button onclick="this.parentElement.classList.add('hidden')" class="rounded-lg font-bold absolute right-5">X</button>
@@ -61,6 +61,7 @@
           </div>
         </div>
   </nav>
-
+  
+    <script src="js/sweetAlert.js"></script>
   <script src="js/GetUserDataFromToken.js" type="text/javascript"></script>
   <script src="js/headerEffects.js" type="text/javascript"></script>

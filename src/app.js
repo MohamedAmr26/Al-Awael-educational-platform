@@ -6,7 +6,6 @@ const path = require('path');
 const publicDirectory = path.join(__dirname, '../public');
 const viewsDirectory = path.join(__dirname, '../templates/views');
 const partialsDirectory = path.join(__dirname, '../templates/partials');
-const {TeachersCollection, PlansLecturesCollection} = require('./mongoDB');
 const cookieParser = require('cookie-parser');
 const loginRoute = require('./routes/Login/LoginService');
 const registerRoute = require('./routes/Register/RegisterService');
@@ -17,7 +16,8 @@ const LectureRoute = require('./routes/Subjects/LectureService');
 const AssignmentRoute = require('./routes/Subjects/AssignmentService');
 const PlansRoute = require('./routes/Plans/PlansService');
 const jwt = require('jsonwebtoken');
-const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
+const {format, formatDistance, differenceInDays, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
+const {client, TeachersCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('./mongoDB');
 
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
@@ -111,6 +111,6 @@ app.use('/plans', PlansRoute)
 app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
-app.listen(process.env.PORT || 3000, () =>{
+app.listen(process.env.PORT || 3000, async () =>{
     console.log('Server is running!');
 })

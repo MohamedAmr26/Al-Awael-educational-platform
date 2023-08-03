@@ -70,3 +70,30 @@ if (document.getElementById('mobile-menu-button')){
         }
     });
 }
+
+if (!localStorage.getItem("AutomaticRenewPlan")){
+    localStorage.setItem("AutomaticRenewPlan", true);
+}else{
+    if (localStorage.getItem("AutomaticRenewPlan") === "true"){
+        fetch(`${location.origin}/plans/renewPlan`, {method:"PUT", headers:{"Content-type": "application/json"}}).then(response => response.json()).then(response =>{
+            if (response.success){
+                if (document.querySelector('.planExpired')){
+                    document.querySelector('.planExpired').classList.add("hidden");
+                }
+                Swal.fire({
+                    title: '<strong>!تم تجديد باقتك تلقائيا بنجاح</strong>',
+                    icon: 'success',
+                    html: `<b>يمكنك الأن الاستمتاع بباقتك في منصة الأوائل التعليمية</b>`,
+                    showCloseButton: false,
+                    showCancelButton: false,
+                    focusConfirm: false,
+                    allowOutsideClick: false                    
+                })
+            }else if(response.err){
+                console.log(response.err + ", error in automatic renewPlan")
+            }
+        }).catch(err => {
+            console.log(err)
+        })
+    }
+}
