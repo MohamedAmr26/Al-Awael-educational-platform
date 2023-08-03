@@ -61,7 +61,7 @@ router.get('/deleteLecture', checkTokenRank, (req, res) => {
     }
 })
 
-router.get('/getAPIInformation', async (req, res) => {
+router.get('/getAPIInformation', checkTokenRank, async (req, res) => {
     const token = req.query.token;
 
     try{
@@ -141,13 +141,13 @@ router.get('/walletRequests', checkTokenRank, (req, res) => {
     }
 })
 
-router.get('/walletRequestsARR', (req, res) => {
+router.get('/updateWalletRequests', checkTokenRank, (req, res) => {
     WalletRequestsCollection.find({}).toArray().then(response => {
-        res.send({response});
-    }).catch(err => res.send(err));
+        res.render('WalletRequests.hbs', {response});
+    }).catch(err => res.send(err));            
 })
 
-router.post('/uploadLecture', async (req, res) => {
+router.post('/uploadLecture', checkTokenRank, async (req, res) => {
     const token = req.cookies.adminToken;
     const Lecture = req.body.NewLecture;
     const SubjectID = req.body.Subject;

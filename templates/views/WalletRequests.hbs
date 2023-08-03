@@ -14,30 +14,47 @@
 <body>
     <div id="Locker" class="hidden w-[100vw] h-[100vh] fixed z-50 bg-red-200 top-0 right-0 bg-opacity-25"><span style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size: 2em; font-weight: bold; color:red;">Loading</span></div>
     <div class="Holder flex flex-row-reverse flex-wrap justify-center items-center gap-4 mt-10">
-        <div class="z-[100] hidden tempCard px-4 py-2 rounded-md w-fit bg-[--PrimaryColor] font-bold font-family-Cairo text-right text-[1.5em]">
-            <h1>أسم الطالب: <span id="Username"></span></h1><br>
-            <h1>رقم فودافون كاش المنصة: <span id="SendingNumber"></span></h1><br>
-            <h1>الرقم المرْسل: <span id="SenderNumber"></span></h1><br>
-            <h1>المبلغ: <span id="Amount"></span></h1><br>
-            <h1 id="phoneNumber" class="hidden"></h1>
-            <h1 id="ObjectId" class="hidden"></h1>
-            <h1>تاريخ الطلب: <span id="CreationDate"></span></h1><br>
-            <button onclick="DepositButtonClick(this)" class="DepositButton mb-2 bg-white hover:bg-gray-300 flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">ايداع</button>
-            <button onclick="RejectButtonClick(this)" class="RejectButton bg-white hover:bg-gray-300 flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">رفض</button>
-        </div>
-
         {{#each response}}
-        <div class="z-[100] card px-4 py-2 rounded-md w-fit bg-[--PrimaryColor] font-bold font-family-Cairo text-right text-[1.5em]">
-            <h1>أسم الطالب: <span id="Username">{{this.Username}}</span></h1><br>
-            <h1>رقم فودافون كاش المنصة: <span id="SendingNumber">{{this.SendingPhoneNumber}}</span></h1><br>
-            <h1>الرقم المرْسل: <span id="SenderNumber">{{this.SenderPhoneNumber}}</span></h1><br>
-            <h1>المبلغ: <span id="Amount">{{this.Amount}}</span></h1><br>
-            <h1 id="phoneNumber" class="hidden">{{this.phoneNumber}}</h1>
-            <h1 id="ObjectId" class="hidden">{{this._id}}</h1>
-            <h1>تاريخ الطلب: <span id="CreationDate">{{formatDate this.CreationDate}}</span></h1><br>
-            <button onclick="DepositButtonClick(this)" class="DepositButton mb-2 bg-white hover:bg-gray-300 flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">ايداع</button>
-            <button onclick="RejectButtonClick(this)" class="RejectButton bg-white hover:bg-gray-300 flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 text-black shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">رفض</button>
-        </div>
+            <div class="border-2 border-solid border-black shadow-lg z-[100] card px-4 py-2 rounded-md w-fit bg-slate-400 font-bold font-family-Cairo text-right text-[1.5em] text-white" dir="rtl">
+                <h1 class="text-center mb-5">طلب للمحفظة</h1>
+                <h1>أسم الطالب: <span id="Username" class="text-black">{{this.Username}}</span></h1><br>
+                <h1>رقم فودافون كاش المنصة: <span id="SendingNumber" class="text-red-500">{{this.SendingPhoneNumber}}</span></h1><br>
+                <h1>الرقم المرْسل: <span id="SenderNumber" class="text-red-500">{{this.SenderPhoneNumber}}</span></h1><br>
+                <h1>المبلغ: <span id="Amount" class="text-red-500">{{this.Amount}}</span></h1><br>
+                <h1 id="phoneNumber" class="hidden">{{this.phoneNumber}}</h1>
+                <h1 id="ObjectId" class="hidden">{{this._id}}</h1>
+                <h1>تاريخ الطلب: <span id="CreationDate">{{formatDate this.CreationDate}}</span></h1><br>
+                <button onclick='
+                const targetElement = this;
+                        const data = getData(targetElement.parentElement);
+        targetElement.parentElement.remove();
+        fetch(`${location.origin}/admin/walletRequests`, {method:"PUT", headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response => {
+            if (response.CardDelete){
+                // notification the admin that its accepted
+                notification("تم ايداع الرصيد للمحفظة بنجاح", {body: `رقم هاتف الحساب: ${data.phoneNumber}`, icon: "https://cdn2.iconfinder.com/data/icons/flat-money/114/money-add-512.png"});
+                location.reload();
+            }
+        }).catch(err => {
+            alert(err);
+            location.reload();
+        })
+                ' class="DepositButton text-white mb-2 bg-green-500 hover:bg-green-600 transition-all flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">ايداع</button>
+                <button onclick='
+                const targetElement = this;
+                        const data = getData(targetElement.parentElement);
+        targetElement.parentElement.remove();
+        fetch(`${location.origin}/admin/walletRequests`, {method:"DELETE", headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response => {
+            if (response.CardDelete){
+                // notification the admin that its accepted
+                notification("تم رفض عملية الايداع بنجاح", {body: `رقم هاتف الحساب: ${data.phoneNumber}`, icon: "https://img.freepik.com/free-icon/x-button_318-391115.jpg"});
+                location.reload();
+            }
+        }).catch(err => {
+            alert(err);
+            location.reload();
+        })
+                ' class="RejectButton text-white bg-red-500 hover:bg-red-600 transition-all flex w-full justify-center rounded-md px-14 py-3 text-2xl font-semibold leading-6 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">رفض</button>
+            </div>
         {{/each}}
         {{#unless response}}
             <h1 class="text-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">لا يوجد اي طلبات للمحفظة</h1>

@@ -1,18 +1,9 @@
-if (document.querySelector('#Amount')){
-    const Button = document.getElementsByClassName('DepositButton');
-    const RejectButton = document.getElementsByClassName('RejectButton');
-    const Locker = document.querySelector('#Locker');
-
     function getData(parent){
         return {
             phoneNumber: parent.querySelector('#phoneNumber').textContent,
             Amount: parent.querySelector('#Amount').textContent,
             ObjectId: parent.querySelector('#ObjectId').textContent
         }
-    }
-
-    function LockThePage(card){
-        card.remove();
     }
 
     function notification(notificationText, obj){
@@ -29,23 +20,23 @@ if (document.querySelector('#Amount')){
         }
     }
 
-    function DepositButtonClick(targetElement){
+    /*async function DepositButtonClick(targetElement){
         const data = getData(targetElement.parentElement);
-        LockThePage(targetElement.parentElement);
-        fetch(`${location.origin}/admin/walletRequests`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response => {
+        targetElement.parentElement.remove();
+        await fetch(`${location.origin}/admin/walletRequests`, {method:'PUT', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response => {
             if (response.CardDelete){
                 // notification the admin that its accepted
                 notification("تم ايداع الرصيد للمحفظة بنجاح", {body: `رقم هاتف الحساب: ${data.phoneNumber}`, icon: "https://cdn2.iconfinder.com/data/icons/flat-money/114/money-add-512.png"});
-            }   
+            }
         }).catch(err => {
             alert(err);
             location.reload();
         })
-    }
-    function RejectButtonClick(targetElement){
+    }*/
+    /*async function RejectButtonClick(targetElement){
         const data = getData(targetElement.parentElement);
-        LockThePage(targetElement.parentElement);
-        fetch(`${location.origin}/admin/walletRequests`, {method:'DELETE', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response => {
+        targetElement.parentElement.remove();
+        await fetch(`${location.origin}/admin/walletRequests`, {method:'DELETE', headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response => {
             if (response.CardDelete){
                 // notification the admin that its accepted
                 notification("تم رفض عملية الايداع بنجاح", {body: `رقم هاتف الحساب: ${data.phoneNumber}`, icon: "https://img.freepik.com/free-icon/x-button_318-391115.jpg"});
@@ -54,5 +45,4 @@ if (document.querySelector('#Amount')){
             alert(err);
             location.reload();
         })
-    }
-}
+    }*/
