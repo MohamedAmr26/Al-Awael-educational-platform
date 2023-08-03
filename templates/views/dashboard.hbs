@@ -161,6 +161,11 @@
                     </div>
                     <h1 class="beforeDotblack relative text-2xl font-bold mr-5">الباقة سارية حتي : <span>{{formatDate SubscriptionDate}}</span></h1>
                     </div>
+                    <div class="buttonsHolder my-10 flex gap-5 justify-center mx-auto flex-wrap">
+                        <button class="bg-red-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-red-600">ايقاف الباقة</button>
+                        <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-green-600" onclick="RenewPlan()">تجديد الباقة يدوياً</button>
+                        <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
+                    </div>
                 {{/if}}
                 {{#unless currentPlan}}
                     <div class="text-right w-4/5 my-10">
@@ -168,11 +173,6 @@
                     <h1 class="beforeDotblack relative text-2xl font-bold mr-5">الباقة سارية حتي : <span>غير معروف</span></h1>
                     </div>
                 {{/unless}}
-                <div class="buttonsHolder my-10 flex gap-5 justify-center mx-auto flex-wrap">
-                    <button class="bg-red-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-red-600">ايقاف الباقة</button>
-                    <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-green-600">تجديد الباقة يدوياً</button>
-                    <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
-                </div>
             </div>
             {{/if}}
             {{#if planSubjects}}
@@ -186,6 +186,7 @@
 <script src="js/routes/Dashboard/AccountData.js"></script>
 <script src="js/routes/Dashboard/Logout.js"></script>
 <script src="js/routes/Dashboard/DepositFormValidation.js"></script>
+<script src="js/routes/Plans/PlanButtons.js"></script>
 <script src="js/sweetAlert.js"></script>
 <script>
     function onMenuClick(){
