@@ -32,7 +32,6 @@
             if (response.CardDelete){
                 // notification the admin that its accepted
                 notification("تم ايداع الرصيد للمحفظة بنجاح", {body: `رقم هاتف الحساب: ${data.phoneNumber}`, icon: "https://cdn2.iconfinder.com/data/icons/flat-money/114/money-add-512.png"});
-                location.reload();
             }
         }).catch(err => {
             alert(err);
@@ -47,7 +46,6 @@
             if (response.CardDelete){
                 // notification the admin that its accepted
                 notification("تم رفض عملية الايداع بنجاح", {body: `رقم هاتف الحساب: ${data.phoneNumber}`, icon: "https://img.freepik.com/free-icon/x-button_318-391115.jpg"});
-                location.reload();
             }
         }).catch(err => {
             alert(err);

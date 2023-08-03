@@ -28,7 +28,13 @@ document.querySelector('.OrderButton').onclick = function(){
             Teachers
         }
 
+        Swal.fire({
+            title: 'يرجي الأنتظار',
+            allowOutsideClick: false
+        });
+        Swal.showLoading();    
         fetch(`${location.origin}/plans/purchasePlan/${location.href.split('/')[5]}`, {method:"POST", headers:{"Content-type": "application/json"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
+            Swal.close();
             if (response.cannotAfford){
                 Swal.fire({
                     title: 'لا يمكنك شراء الباقة',
