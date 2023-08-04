@@ -162,7 +162,7 @@
                     <h1 class="beforeDotblack relative text-2xl font-bold mr-5">الباقة سارية حتي : <span>{{formatDate SubscriptionDate}}</span></h1>
                     </div>
                     <div class="buttonsHolder my-10 flex gap-5 justify-center mx-auto flex-wrap">
-                        <button class="bg-red-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-red-600">ايقاف الباقة</button>
+                        <button class="bg-red-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-red-600" onclick="CancelPlan()">ايقاف الباقة</button>
                         <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-300 transition-all hover:bg-green-600" onclick="RenewPlan()">تجديد الباقة يدوياً</button>
                         <button class="bg-green-500 text-xl rounded-lg py-4 px-14 text-white hover:text-gray-100 renewButton" onclick="changeButton(this)">تجديد الباقة التلقائي : مفعل</button>
                     </div>
@@ -214,6 +214,7 @@
         }
     }
     function loadButton(button){
+        if (!button) {return}
         if (localStorage.getItem("AutomaticRenewPlan") == "true"){
             button.classList.remove('unactivated');
             button.textContent='تجديد الباقة التلقائي : مفعل';

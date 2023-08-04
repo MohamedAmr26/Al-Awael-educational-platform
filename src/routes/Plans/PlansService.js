@@ -192,6 +192,21 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
         res.send({cannotAfford: true});
     }
 })
+router.delete('/cancelPlan', checkToken, checkPlan, async (req, res) =>{
+    if (req.userPlan){
+        try{
+            const plan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+            if (plan){
+                await PlansLecturesCollection.deleteOne(plan);
+                res.send({success: true});
+            }else{
+                res.send({err: "cannot find the plan to delete!"});
+            }
+        }catch(err){
+            res.send({err});
+        }
+    }
+})
 router.put('/renewPlan', checkToken, checkPlan, async (req, res) =>{
     // check that user has a plan
     if (req.userPlan){
