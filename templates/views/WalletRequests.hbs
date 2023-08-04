@@ -12,6 +12,10 @@
     <link rel="stylesheet" href="css/DefaultFramework.css">
 </head>
 <body>
+    <div class="flex justify-end gap-5 p-2">
+        <button class="bg-green-500 hover:bg-green-600 px-7 py-2 rounded-lg text-white text-2xl">ايداع الكل</button>
+        <button class="bg-red-500 hover:bg-red-600 px-7 py-2 rounded-lg text-white text-2xl">رفض الكل</button>
+    </div>
     <div id="Locker" class="hidden w-[100vw] h-[100vh] fixed z-50 bg-red-200 top-0 right-0 bg-opacity-25"><span style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size: 2em; font-weight: bold; color:red;">Loading</span></div>
     <div class="Holder flex flex-row-reverse flex-wrap justify-center items-center gap-4 mt-10">
         {{#each response}}
