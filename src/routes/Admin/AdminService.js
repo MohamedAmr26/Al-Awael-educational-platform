@@ -259,17 +259,21 @@ router.put('/walletRequests', (req, res) =>{
         }
     }).catch(err => res.send(err));
 })
-router.delete('/walletRequests', (req, res) =>{
+router.delete('/walletRequests', async (req, res) =>{
     const ObjectIDClass = new ID(req.body.ObjectId);
-    WalletRequestsCollection.findOne({_id: {$in: [ObjectIDClass]}}).then(coll => {
+    try{
+        const coll = await WalletRequestsCollection.findOne({_id: {$in: [ObjectIDClass]}});
+
         if (coll){
             WalletRequestsCollection.deleteOne(coll);
             res.send({CardDelete: true});
-        }else{
-            res.send({CardDelete: true});
         }
-    }).catch(err => res.send({CardDelete: true}));
+        res.send({CardDelete: true});
+    }catch(err){
+        res.send({CardDelete: true})
+    }
 })
+
 router.delete('/deleteLecture', async (req, res) =>{
     const ObjectIDClass = new ID(req.body._id);
     const SubjectID = req.body.subject;
