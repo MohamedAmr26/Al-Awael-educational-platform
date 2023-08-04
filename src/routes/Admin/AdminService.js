@@ -445,6 +445,14 @@ async function exportMongoCollections() {
 // Run the exportMongoCollections function
 exportMongoCollections();*/
 
+    /*const colls = await Subjects_Database.listCollections().toArray();
+    for (const coll of colls){
+        const collectionName = coll.name;
+        const docs = await Subjects_Database.collection(collectionName).find({}).toArray();
+        for (const doc of docs){
+            await Subjects_Database.collection(collectionName).updateOne(doc, {$set: {CreationDate: new Date()}});
+        }
+    }*/
     res.render('sms.hbs');
 })
 

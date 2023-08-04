@@ -121,6 +121,7 @@
                                 <h1 class="my-2 hidden text-gray-600">الواجب: <span class="font-normal text-red-600">{{count this.LectureHomework}} أسئلة</span></h1>
                                 <h1 class="my-2 hidden text-gray-600">مدة الحصة المتوقعة: <span class="font-normal text-red-600">{{this.EstimatedTime}}</span></h1>
                                 <h1 class="my-2 hidden text-gray-600">عدد مرات الشراء: <span class="font-normal text-red-600">{{this.PurchesesNumber}}</span></h1>
+                                <h1 class="my-2 hidden text-gray-600">تاريخ الأنشاء: <span class="font-normal text-red-600">{{formatDate this.CreationDate}}</span></h1>
                             </div>
                         </div>
                     {{/each}}
@@ -143,6 +144,7 @@
                                 <h1 class="my-2 hidden font-bold text-gray-600">مدة الامتحان: <span class="font-normal text-red-600">{{this.AssignmentLength}}</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">أقل تقييم: <span class="font-normal text-green-500">%{{this.MinimumRate}}</span></h1>
                                 <h1 class="my-2 hidden font-bold text-gray-600">عدد المحاولات: <span class="font-normal text-green-500">1</span></h1>
+                                <h1 class="my-2 hidden text-gray-600">تاريخ الأنشاء: <span class="font-normal text-red-600">{{formatDate this.CreationDate}}</span></h1>
                             </div>
                         </div>
                     {{/each}}

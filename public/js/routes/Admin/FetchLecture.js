@@ -38,7 +38,8 @@ form.onsubmit = async function(e){
         EstimatedTime: EstimatedTime.value,
         LectureContent: {},
         LectureHomework: {},
-        LectureHomeworkImageURLs: []
+        LectureHomeworkImageURLs: [],
+        CreationDate: new Date()
     }
 
     await new Promise(async (resolve) => {

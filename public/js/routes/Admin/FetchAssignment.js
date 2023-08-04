@@ -42,7 +42,8 @@ form.onsubmit = async function(e){
         AssignmentContentImageURLs,
         MinimumRate: parseInt(MinimumRate),
         AlterAssignmentContent: AlterAssignment.AssignmentContent,
-        AlterAssignmentContentImagesURLs: AlterAssignment.AssignmentContentImageURLs
+        AlterAssignmentContentImagesURLs: AlterAssignment.AssignmentContentImageURLs,
+        CreationDate: new Date()
     }
 
     uploadImages(LocalImages1, AlterAssignment.LocalImages2, ResultLecture).then(NewLecture => {
