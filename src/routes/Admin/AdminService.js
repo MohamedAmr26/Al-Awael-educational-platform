@@ -266,7 +266,6 @@ router.delete('/walletRequests', async (req, res) =>{
 
         if (coll){
             WalletRequestsCollection.deleteOne(coll);
-            res.send({CardDelete: true});
         }
         res.send({CardDelete: true});
     }catch(err){
