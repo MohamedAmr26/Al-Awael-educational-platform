@@ -284,12 +284,13 @@ router.put('/renewPlan', checkToken, checkPlan, async (req, res) =>{
                             let index;
                             // getting the index of lastSubjectLecture
                             for (let i = 0; i < lectures.length; i++){
-                                if (lastSubjectLecture === lectures[i]){
+                                const lecName = await lectures[i]?.LectureName || await lectures[i]?.AssignmentName;
+                                if (lastSubjectLecture === lecName){
                                     index = i+1;
                                     break;
                                 }
                             }
-                            if (!index){
+                            if (index == undefined){
                                 index = "Upcoming";
                             }
                             const lecturesArray = await search(index);
