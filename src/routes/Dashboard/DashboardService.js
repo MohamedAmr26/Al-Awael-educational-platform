@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const {client, PlansCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansLecturesCollection} = require('../../mongoDB');
+const {client, PlansCollection, Alweal_Users_Database, AccountsCollection, GradesCollection, TokensCollection, PlansLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
@@ -68,8 +68,21 @@ router.get('/plans', checkToken, async (req, res) => {
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
     }
 })
-router.get("/planSubjects", checkToken, (req, res) => {
-    res.render('dashboard.hbs', {planSubjects: true, name: "المواد الدراسية"});
+router.get("/planSubjects", checkToken, async (req, res) => {
+    let currentPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+    if (currentPlan && currentPlan.Subjects){
+        let newSubjects = [];
+        const subjects = await GradesCollection.findOne({Grade: {$eq: TranslateGrade(req.userData.Grade)}, LanguageSection: {$eq: req.userData.LanguageSection}, StudyingSection: {$eq: req.userData.StudyingSection}});
+        for (let i =0; i < Object.keys(currentPlan.Subjects).length; i++){
+            let subject = Object.keys(currentPlan.Subjects)[i];
+            if (Object.keys(subjects.Subjects).includes(subject.split(" - ")[0]) === true){
+                newSubjects.push(Object.values(subjects.Subjects)[i] + " - " + subject.split(" - ")[1])
+            }
+        }
+        res.render('dashboard.hbs', {planSubjects: true, name: "المواد الدراسية", currentPlan, subjects: newSubjects});
+    }else{
+        res.render('dashboard.hbs', {planSubjects: true, name: "المواد الدراسية"});
+    }
 })
 
 module.exports = router;

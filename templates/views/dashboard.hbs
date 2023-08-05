@@ -176,7 +176,27 @@
             </div>
             {{/if}}
             {{#if planSubjects}}
-                soon!
+                {{#unless currentPlan}}
+                    <h1 class="relative text-2xl font-bold mr-5 text-center my-5">باقتك الحالية : <span>لا يوجد</span></h1>
+                {{/unless}}
+                {{#if currentPlan}}
+                    <h1 class="relative text-2xl font-bold mr-5 text-center mt-5">باقتك الحالية : <span>{{currentPlan.PlanName}}</span></h1>
+                    <div class="w-[70%] flex mx-auto my-10 flex-col gap-y-5">
+                        {{#each subjects}}
+                            <div class="relative w-full">
+                                <input class="peer hidden" disabled="true" id="radio_{{@index}}" name="{{@this}}" teacherName="{{getTeacherName @this}}" type="checkbox" checked="true"/>
+                                <span class="peer-checked:border-gray-700 absolute right-4 top-1/2 box-content block h-3 w-3 -translate-y-1/2 rounded-full border-8 border-gray-300 bg-white"></span>
+                                <label class="peer-checked:border-2 peer-checked:border-gray-700 peer-checked:bg-gray-50 flex cursor-pointer select-none rounded-lg border border-gray-300 p-4" for="radio_{{@index}}">
+                                    <img class="w-14 object-contain" src="/Assets/SubjectsImages/{{cutTeacherName @this}}.jpg" alt="" />
+                                    <div class="ml-5">
+                                        <span class="mt-2 font-semibold">{{@this}}</span>
+                                        <p class="text-slate-500 text-sm leading-6">8 حصص</p>
+                                    </div>
+                                </label>
+                            </div>
+                        {{/each}}
+                    </div>
+                {{/if}}
             {{/if}}
     </div>
     </div>
