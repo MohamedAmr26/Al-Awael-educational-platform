@@ -3485,6 +3485,10 @@ video {
   font-size: 2em;
 }
 
+.text-\[2rem\] {
+  font-size: 2rem;
+}
+
 .text-\[3em\] {
   font-size: 3em;
 }

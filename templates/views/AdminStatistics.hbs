@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - Statistics</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+    <style>
+        figcaption {
+	font: 600 1.6rem consolas;
+	text-transform: uppercase;
+	margin-top: 7px;
+	text-align: center;
+	text-shadow: 1px 1px #000;
+}
+
+.success {
+	color: #00cc74;
+}
+@-webkit-keyframes f {
+	0% {
+		background-position: 40px 0;
+	}
+
+	to {
+		background-position: 0 0;
+	}
+}
+
+@keyframes f {
+	0% {
+		background-position: 40px 0;
+	}
+
+	to {
+		background-position: 0 0;
+	}
+}
+
+.progress {
+	overflow: hidden;
+	margin-top: 2em;
+	height: 30px;
+	border-radius: 4px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+	height: 100%;
+	box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+
+.progress-bar-striped,
+.progress-striped .progress-bar {
+	background-image: linear-gradient(
+		45deg,
+		hsla(0, 0%, 95%, 0.8) 25%,
+		transparent 0,
+		transparent 50%,
+		hsla(0, 0%, 95%, 0.8) 0,
+		hsla(0, 0%, 95%, 0.8) 75%,
+		transparent 0,
+		transparent
+	);
+	background-size: 40px 40px;
+}
+
+.progress-bar.active,
+.progress.active .progress-bar {
+	-webkit-animation: f 2s linear infinite;
+	animation: f 2s linear infinite;
+}
+
+.progress-bar-success {
+	background-color: #00cc74;
+}
+
+.progress-striped .progress-bar-success {
+	background-image: linear-gradient(
+		45deg,
+		hsla(0, 0%, 100%, 0.15) 25%,
+		transparent 0,
+		transparent 50%,
+		hsla(0, 0%, 100%, 0.15) 0,
+		hsla(0, 0%, 100%, 0.15) 75%,
+		transparent 0,
+		transparent
+	);
+}
+    </style>
+</head>
+<body class="my-5">
+    <div class="progress_bar income_bar w-[70%] mx-auto">
+        <h1 class="text-[2rem] font-bold">Total income: {{totalIncome}} EGP</h1>
+        <canvas id="myChart"></canvas>
+    </div>
+    <div class="progress_bar income_bar w-[70%] mx-auto">
+        <h1 class="text-[2rem] font-bold">Bandwidth Used: {{totalBandwidth}} GB, {{bandwidthPriceUSD}} USD, {{bandwidthPriceEGP}} EGP</h1>
+        <canvas id="myChart2"></canvas>
+    </div>
+    <div class="progress_bar vps_bar">
+        <figure class="w-[70%] mx-auto">
+            <h1 class="text-[2rem] font-bold">VPS Price</h1>
+	        <div class="progress bg-gray-300">
+	            <div class="progress-bar progress-bar-success progress-bar-striped active" style="width: calc(({{VPS_Income}}*100%)/{{VPS_Price}});">
+                </div>
+	        </div>
+	        <figcaption class="success">{{VPS_Income}} EGP / {{VPS_Price}} EGP</figcaption>
+        </figure>
+    </div>
+</body>
+<script src="js/sweetAlert.js"></script>
+<script src="js/chart.js"></script>
+<script>{{{chartData}}}</script>
+<script>{{{bandwidthUsedChart}}}</script>
