@@ -97,7 +97,13 @@ hbs.registerHelper('colorSelected', function (obj) {
 });
 hbs.registerHelper('json',function(obj) {
     return new hbs.SafeString(JSON.stringify(obj))
-}) 
+})
+hbs.registerHelper('removeRepeat', function(inputArray){
+    return Array.from(new Set(inputArray.map(item => item.TeacherName)))
+})
+hbs.registerHelper('countProfit', function(subscriptionsNumber, price){
+    return subscriptionsNumber * price;
+});
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);

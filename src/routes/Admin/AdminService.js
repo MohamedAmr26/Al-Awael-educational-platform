@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, LecturesStatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
@@ -244,6 +244,7 @@ router.put('/walletRequests', async (req, res) =>{
         if (response){
             AccountsCollection.updateOne(response, {$inc:{WalletBalance: Number(req.body.Amount)}});
             StatisticsCollection.updateOne((await StatisticsCollection.findOne({})), {$inc:{TotalIncome: Number(req.body.Amount)}});
+            StatisticsCollection.updateOne((await StatisticsCollection.findOne({})), {$inc:{TotalIncomeEver: Number(req.body.Amount)}});
             const statsDoc = (await StatisticsCollection.findOne({}))
             if (statsDoc.VPSIncome < statsDoc.VPSPrice && statsDoc.VPSIncome + Number(req.body.Amount) <= statsDoc.VPSPrice){
                 StatisticsCollection.updateOne((await StatisticsCollection.findOne({})), {$inc:{VPSIncome: Number(req.body.Amount)}});
@@ -366,21 +367,41 @@ router.get('/updateLecture', checkTokenRank, async (req, res) =>{
 })
 router.get('/statistics', checkTokenRank, async (req, res) => {
     if (req.rank === 1){
+        async function resetDocumentVariable() {
+            try {          
+                const currentMonth = new Date().getMonth();
+                
+                await StatisticsCollection.updateOne(
+                { lastResetMonth: { $ne: currentMonth } },
+                { $set: { TotalIncome: 0, VPSIncome: 0, lastResetMonth: currentMonth } }
+                );
+            } catch (err) {
+                console.error('Error resetting variable:', err);
+            }
+        }
+        resetDocumentVariable()
+
         try{
-            const lastMonthData2 = await StatisticsCollection.findOne({
-                date: {
-                    $gte: new Date(new Date().setMonth(new Date().getMonth() - 2)), // One month ago from today
-                    $lte: new Date(),
+            const currentDate = new Date();
+            const currentYear = currentDate.getUTCFullYear();
+            const currentMonth = currentDate.getUTCMonth() + 1;
+
+            const lastMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+            const lastYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+
+            const latestData = await StatisticsCollection.findOne({
+                createdAt: {
+                    $gte: new Date(Date.UTC(currentYear, currentMonth - 1, 1)),
+                    $lt: new Date(Date.UTC(currentYear, currentMonth, 1))
                 },
             });
             const lastMonthData = await StatisticsCollection.findOne({
-                date: {
-                    $gte: new Date(new Date().setMonth(new Date().getMonth() - 1)), // One month ago from today
-                    $lte: new Date(),
+                createdAt: {
+                    $gte: new Date(Date.UTC(lastYear, lastMonth - 1, 1)),
+                    $lt: new Date(Date.UTC(lastYear, lastMonth , 1))
                 },
             });
-            const latestData = await StatisticsCollection.findOne({});
-
+            
             let chartData = `
             const ctx = document.getElementById('myChart');
               
@@ -390,74 +411,77 @@ router.get('/statistics', checkTokenRank, async (req, res) => {
                 labels: ["${[
                     'January', 'February', 'March', 'April', 'May', 'June',
                     'July', 'August', 'September', 'October', 'November', 'December'
-                  ][new Date().getMonth()-2]}","${[
-                    'January', 'February', 'March', 'April', 'May', 'June',
-                    'July', 'August', 'September', 'October', 'November', 'December'
                   ][new Date().getMonth()-1]}", "${[
                     'January', 'February', 'March', 'April', 'May', 'June',
                     'July', 'August', 'September', 'October', 'November', 'December'
                   ][new Date().getMonth()]}"],
                 datasets: [{
                   label: 'الربح الكلي',
-                  data: ["${lastMonthData2 && lastMonthData2.TotalIncome? lastMonthData2.TotalIncome : 0}", "${lastMonthData && lastMonthData.TotalIncome? lastMonthData.TotalIncome : 0}", "${latestData.TotalIncome}"],
+                  data: ["${lastMonthData && lastMonthData.TotalIncome? lastMonthData.TotalIncome : 0}", "${latestData.TotalIncome}"],
                   borderWidth: 1
                 }]
               },
               options: {
                 scales: {
                   y: {
-                    beginAtZero: true
-                  }
+                    beginAtZero: true,
+                    ticks: {
+                        callback: (value) => value + ' EGP',
+                      },    
+                  },
                 }
               }
             });
           `
-
-        const url = 'https://api.bunny.net/statistics?pullZone=-1&serverZoneId=-1&loadErrors=false&hourly=false';
-        const headers = { accept: 'application/json', AccessKey: process.env.MAIN_BUNNY_API_KEY };
-
-        axios.get(url, { headers })
+            const headers = {accept: 'application/json', AccessKey: process.env.MAIN_BUNNY_API_KEY }
+        axios.get('https://api.bunny.net/statistics?pullZone=-1&serverZoneId=-1&loadErrors=false&hourly=false', { headers  })
         .then(async response => {
-            const yeah = JSON.stringify(response.data.BandwidthUsedChart)
-            let bandwidthUsedChart = `
-                const BandwidthUsedChart = ${yeah}
-                const data2 = Object.values(BandwidthUsedChart).map((bytes) => (bytes / (1024 * 1024 * 1024)));
-                const labels2 = Object.keys(BandwidthUsedChart).map((timestamp) => {
-                const date = new Date(timestamp);
-                return new Intl.DateTimeFormat('en-US', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                }).format(date);
-              });
-          
-              const ctx2 = document.getElementById('myChart2');
-              new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                  labels: labels2,
-                  datasets: [{
-                    label: 'Bandwidth Used',
-                    data: data2,
-                    borderWidth: 1,
-                    backgroundColor: 'rgba(54, 162, 235, 0.6)', // Optional: Customize the bar color
-                  }]
-                },
-                options: {
-                  scales: {
-                    y: {
-                      beginAtZero: true,
-                      ticks: {
-                        callback: (value) => value.toFixed(2) + ' GB',
-                      },          
+            axios.get('https://api.bunny.net/videolibrary?page=0&perPage=1000&includeAccessKey=false', { headers })
+            .then(async response2 => {
+                let StorageUsage = 0;
+                let StoragePriceUSD = 0;
+                if (response2 && response2.data && response2.data[0] && response2.data[0].StorageUsage){StorageUsage = (response2.data[0].StorageUsage / 1000000).toFixed(2); StoragePriceUSD = (StorageUsage/1000)*0.03}
+                const yeah = JSON.stringify(response.data.BandwidthUsedChart)
+                let bandwidthUsedChart = `
+                    const BandwidthUsedChart = ${yeah}
+                    const data2 = Object.values(BandwidthUsedChart).map((bytes) => (bytes / (1024 * 1024 * 1024)));
+                    const labels2 = Object.keys(BandwidthUsedChart).map((timestamp) => {
+                    const date = new Date(timestamp);
+                    return new Intl.DateTimeFormat('en-US', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    }).format(date);
+                  });
+              
+                  const ctx2 = document.getElementById('myChart2');
+                  new Chart(ctx2, {
+                    type: 'bar',
+                    data: {
+                      labels: labels2,
+                      datasets: [{
+                        label: 'Bandwidth Used',
+                        data: data2,
+                        borderWidth: 1,
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)', // Optional: Customize the bar color
+                      }]
+                    },
+                    options: {
+                      scales: {
+                        y: {
+                          beginAtZero: true,
+                          ticks: {
+                            callback: (value) => value.toFixed(2) + ' GB',
+                          },          
+                        }
+                      }
                     }
-                  }
-                }
-              });`;
-
-        const bandwidthPriceUSD = (0.0051*(response.data.TotalBandwidthUsed / (1024 * 1024 * 1024))).toFixed(4);
-        const bandwidthPriceEGP = (bandwidthPriceUSD*30.77).toFixed(4);
-          res.render('AdminStatistics.hbs', {chartData, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})
+                  });`;
+    
+            const bandwidthPriceUSD = (0.0051*(response.data.TotalBandwidthUsed / (1024 * 1024 * 1024))).toFixed(4);
+            const bandwidthPriceEGP = (bandwidthPriceUSD*30.77).toFixed(4);
+              res.render('AdminStatistics.hbs', {chartData, LecturesStatistics: await LecturesStatisticsCollection.find({}).toArray(), StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})    
+            })    
         })
         .catch(error => res.send({err: error + ", cannot load the charts!"}));
 

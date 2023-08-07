@@ -96,13 +96,18 @@
 </head>
 <body class="my-5">
     <div class="progress_bar income_bar w-[70%] mx-auto">
-        <h1 class="text-[2rem] font-bold">Total income: {{totalIncome}} EGP</h1>
+        <h1 class="text-[2rem] font-bold">Total income: {{totalIncome}} EGP (This Month)</h1>
         <canvas id="myChart"></canvas>
     </div>
     <div class="progress_bar income_bar w-[70%] mx-auto">
         <h1 class="text-[2rem] font-bold">Bandwidth Used: {{totalBandwidth}} GB, {{bandwidthPriceUSD}} USD, {{bandwidthPriceEGP}} EGP</h1>
         <canvas id="myChart2"></canvas>
     </div>
+	<div class="mx-auto w-[70%] my-5">
+		<h1 class="text-[2rem] font-bold">Storage Data</h1>
+		<h2 class="font-bold">{{StorageUsage}} MB</h2>
+		<h2 class="font-bold">{{StoragePriceUSD}} USD (Monthly)</h2>
+	</div>
     <div class="progress_bar vps_bar">
         <figure class="w-[70%] mx-auto">
             <h1 class="text-[2rem] font-bold">VPS Price</h1>
@@ -113,6 +118,37 @@
 	        <figcaption class="success">{{VPS_Income}} EGP / {{VPS_Price}} EGP</figcaption>
         </figure>
     </div>
+    <div class="w-[70%] flex mx-auto my-10 flex-col gap-y-5">
+		<h1 class="text-center text-[2rem] font-bold">Lectures / Assignments Statistics</h1>
+		<select id="TeacherFilter" name="TeacherFilter" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right font-family-Cairo" oninput="CreateOption(value)">
+			<option value="All">All</option>
+			{{#each (removeRepeat LecturesStatistics)}}
+            	<option value="{{this}}">{{this}}</option>
+			{{/each}}
+        </select>
+    	{{#each LecturesStatistics}}
+    	    <div class="relative w-full">
+    	        <label class="flex flex-col cursor-pointer rounded-lg border border-gray-300 p-4">
+    	            <div class="flex ml-5 gap-5 flex-col">
+    	                <span class="font-semibold text-2xl namespan">{{this.Name}}</span>
+						<style>
+							.namespan{
+								background: #f3f3f3;
+    							border-radius: 5px;
+    							padding: 20px;
+							}
+						</style>
+    	                <p class="text-slate-500 text-lg leading-6" dir="rtl">المعلم: {{this.TeacherName}}</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">رمز المادة: {{this.SubjectID}}</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">نوع المحتوي: {{this.Type}}</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">سعر المحتوي: {{this.Price}} جنية</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">عدد الأشتراكات: {{this.SubscriptionsNumber}}</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">اجمالي الربح: {{countProfit this.SubscriptionsNumber this.Price}} جنية</p>
+    	            </div>
+    	        </label>
+    	    </div>
+    	{{/each}}
+	</div>
 </body>
 <script src="js/sweetAlert.js"></script>
 <script src="js/chart.js"></script>
