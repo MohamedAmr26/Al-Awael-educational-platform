@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, LecturesStatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, LecturesStatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
@@ -480,7 +480,17 @@ router.get('/statistics', checkTokenRank, async (req, res) => {
     
             const bandwidthPriceUSD = (0.0051*(response.data.TotalBandwidthUsed / (1024 * 1024 * 1024))).toFixed(4);
             const bandwidthPriceEGP = (bandwidthPriceUSD*30.77).toFixed(4);
-              res.render('AdminStatistics.hbs', {chartData, LecturesStatistics: await LecturesStatisticsCollection.find({}).toArray(), StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})    
+            let LecturesStatistics = (await LecturesStatisticsCollection.find({}).toArray());
+            for (const ele of LecturesStatistics){
+                if (ele.Type === 'Lecture'){
+                    ele["SubscriptionsNumber"] = (await BoughtLecturesCollection.find({LectureName: {$eq: ele.Name}, LectureTeacher: {$eq: ele.TeacherName}}).toArray()).length
+                }else{
+                    ele["SubscriptionsNumber"] = (await BoughtLecturesCollection.find({AssignmentName: {$eq: ele.Name}, AssignmentTeacher: {$eq: ele.TeacherName}}).toArray()).length
+                }
+            }
+
+            console.log(LecturesStatistics)
+              res.render('AdminStatistics.hbs', {chartData, LecturesStatistics, StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})    
             })    
         })
         .catch(error => res.send({err: error + ", cannot load the charts!"}));
