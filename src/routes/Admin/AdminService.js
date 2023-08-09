@@ -498,8 +498,42 @@ router.get('/statistics', checkTokenRank, async (req, res) => {
                         })
                     }
                 }
-                
-                res.render('AdminStatistics.hbs', {chartData, LecturesStatistics, StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})
+            
+            const usersPlansSilver = (await PlansLecturesCollection.find({}).toArray()).filter((ele) => {return ele.PlanName != "باقة الأوائل الذهبية" && ele.PlanName != "باقة الأوائل الألماسية"}).length;
+            const usersPlansGolden = (await PlansLecturesCollection.find({}).toArray()).filter((ele) => {return ele.PlanName != "باقة الأوائل الفضية" && ele.PlanName != "باقة الأوائل الألماسية"}).length;
+            const usersPlansDiamond = (await PlansLecturesCollection.find({}).toArray()).filter((ele) => {return ele.PlanName != "باقة الأوائل الفضية" && ele.PlanName != "باقة الأوائل الذهبية"}).length;
+            const accountsNumbers = (await AccountsCollection.find({}).toArray()).map((ele) => {return ele.phoneNumber});
+            let accountWithoutPlans = accountsNumbers.length;
+            for (const num of accountsNumbers){
+                accountWithoutPlans -= (await PlansLecturesCollection.find({phoneNumber : {$eq: num}}).toArray()).length;
+            }
+
+            const plansChart = `
+              const ctx3 = document.getElementById('myChart3');
+              new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                  labels: ["باقة الأوائل الفضية","باقة الأوائل الذهبية","باقة الأوائل الألماسية", "بدون باقة"],
+                  datasets: [{
+                    label: 'Plans',
+                    data: [${usersPlansSilver}, ${usersPlansGolden}, ${usersPlansDiamond}, ${accountWithoutPlans}],
+                    borderWidth: 1,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)', // Optional: Customize the bar color
+                  }]
+                },
+                options: {
+                  scales: {
+                    y: {
+                      beginAtZero: true,
+                      ticks: {
+                        callback: (value) => value.toFixed(0) + ' Users',
+                      },          
+                    }
+                  }
+                }
+              });`;
+
+                res.render('AdminStatistics.hbs', {chartData, plansChart, LecturesStatistics, StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})
             }catch(err){
                 res.send({err: err + ", cannot load the charts!"});
             }
