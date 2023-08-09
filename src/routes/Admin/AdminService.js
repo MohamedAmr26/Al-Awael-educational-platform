@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, LecturesStatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
@@ -497,7 +497,7 @@ router.get('/statistics', checkTokenRank, async (req, res) => {
             const bandwidthPriceUSD = (0.0051*(response.data.TotalBandwidthUsed / (1024 * 1024 * 1024))).toFixed(4);
             const bandwidthPriceEGP = (bandwidthPriceUSD*30.77).toFixed(4);
             try{
-                let LecturesStatistics = []; //(await LecturesStatisticsCollection.find({}).toArray())
+                let LecturesStatistics = [];
                 const subjects = (await Subjects_Database.listCollections().toArray()).filter((ele) => {return ele.name !== "Grades" && ele.name !== "Teachers"});
                 for (const subjectCollection of subjects){
                     const collectionName = subjectCollection.name;
