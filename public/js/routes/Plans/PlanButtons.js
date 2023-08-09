@@ -85,3 +85,7 @@ function CancelPlan(){
         }
     })      
 }
+
+function changePlan(){
+    console.log('soon!')
+}

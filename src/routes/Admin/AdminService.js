@@ -165,6 +165,10 @@ router.post('/uploadLecture', checkTokenRank, async (req, res) => {
                                 innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][x] = Lecture.LectureName;
                                 try{
                                     await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + Lecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher]}});
+                                    let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                    if (planarr.Subjects[SubjectID + " - " + Lecture.LectureTeacher][planarr.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length-1] !== "Upcoming"){
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + Lecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length-1]}});
+                                    }
                                 }catch{
                                     res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
                                 }            
@@ -202,6 +206,10 @@ router.post('/uploadAssignment', async (req, res) => {
                                 innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][x] = Assignment.AssignmentName;
                                 try{
                                     await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + Assignment.AssignmentTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher]}});
+                                    let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                    if (planarr.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][planarr.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length-1] !== "Upcoming"){
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + Assignment.AssignmentTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length-1]}});
+                                    }
                                 }catch{
                                     res.send({error: 'something wrong happend!, try again later 500 [uploadAssignment]'});
                                 }
@@ -299,6 +307,10 @@ router.delete('/deleteLecture', async (req, res) =>{
                             //innerPlan.Subjects[SubjectID].splice(x, 1); removes it from the array
                             innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][x] = "Upcoming"; // replaces it with Upcoming
                             try{
+                                let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                if (planarr.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][planarr.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher].length-1] === deletedDoc.LectureName){
+                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + deletedDoc.LectureTeacher}`]: "Upcoming"}});
+                                }
                                 await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + deletedDoc.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher]}});
                             }catch{
                                 res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
@@ -339,6 +351,10 @@ router.put('/updateLecture', checkTokenRank, async (req, res) =>{
                             if (ele === CurrentLecture.LectureName){
                                 innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][x] = UpdatedLecture.LectureName;
                                 try{
+                                    let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                    if (planarr.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][planarr.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher].length-1] === CurrentLecture.LectureName){
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + CurrentLecture.LectureTeacher}`]: UpdatedLecture.LectureName}});
+                                    }
                                     await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + CurrentLecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher]}});
                                 }catch{
                                     res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});

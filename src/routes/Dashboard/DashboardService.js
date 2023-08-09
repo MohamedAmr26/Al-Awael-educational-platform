@@ -62,9 +62,11 @@ router.get('/plans', checkToken, async (req, res) => {
                 fontawesome = "fa-circle-question"
                 break;
         }
-    
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards, fontawesome, color1, currentPlan, SubscriptionDate: addDays(currentPlan.SubscriptionDate, 30)});
     }else{
+        for (let ele of plansCards){
+            ele["PurchaseAllowed"] = true;
+        }
         res.render('dashboard.hbs', {plans: true, name: "الباقات", plansCards});
     }
 })
