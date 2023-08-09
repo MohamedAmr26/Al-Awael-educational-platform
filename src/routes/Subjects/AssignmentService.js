@@ -146,6 +146,11 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
                 // decrease wallet balance
                 AccountsCollection.updateOne(req.userData, {$inc:{WalletBalance: parseInt(-assignmentDocument.AssignmentPrice)}});
             }
+            let PlanAssignment = false;
+            const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
+            if (userPlan && userPlan.Subjects[SubjectID + ' - ' + assignmentDocument.AssignmentTeacher] && userPlan.Subjects[SubjectID + ' - ' + assignmentDocument.AssignmentTeacher].includes(AssignmentName) === true){
+                PlanAssignment = true;
+            }
 
             await BoughtLecturesCollection.insertOne({
                 phoneNumber,
@@ -157,7 +162,8 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
                 AssignmentScore: "0/0",
                 TriesNumber: 0,
                 MinimumRate: assignmentDocument.MinimumRate,
-                AlterAssignmentScore: "0/0"
+                AlterAssignmentScore: "0/0",
+                PlanAssignment
             })
 
             res.send({success: true});

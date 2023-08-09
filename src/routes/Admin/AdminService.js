@@ -480,17 +480,29 @@ router.get('/statistics', checkTokenRank, async (req, res) => {
     
             const bandwidthPriceUSD = (0.0051*(response.data.TotalBandwidthUsed / (1024 * 1024 * 1024))).toFixed(4);
             const bandwidthPriceEGP = (bandwidthPriceUSD*30.77).toFixed(4);
-            let LecturesStatistics = (await LecturesStatisticsCollection.find({}).toArray());
-            for (const ele of LecturesStatistics){
-                if (ele.Type === 'Lecture'){
-                    ele["SubscriptionsNumber"] = (await BoughtLecturesCollection.find({LectureName: {$eq: ele.Name}, LectureTeacher: {$eq: ele.TeacherName}}).toArray()).length
-                }else{
-                    ele["SubscriptionsNumber"] = (await BoughtLecturesCollection.find({AssignmentName: {$eq: ele.Name}, AssignmentTeacher: {$eq: ele.TeacherName}}).toArray()).length
+            try{
+                let LecturesStatistics = []; //(await LecturesStatisticsCollection.find({}).toArray())
+                const subjects = (await Subjects_Database.listCollections().toArray()).filter((ele) => {return ele.name !== "Grades" && ele.name !== "Teachers"});
+                for (const subjectCollection of subjects){
+                    const collectionName = subjectCollection.name;
+                    const datas = await Subjects_Database.collection(collectionName).find().toArray();
+                    for (const data of datas){
+                        LecturesStatistics.push({
+                            Name: data.LectureName? data.LectureName : data.AssignmentName,
+                            TeacherName: data.LectureTeacher? data.LectureTeacher : data.AssignmentTeacher,
+                            SubjectID: collectionName,
+                            Type: data.LectureName? "Lecture" : "Assignment",
+                            Price: data.LecturePrice? data.LecturePrice : data.AssignmentPrice,
+                            SubscriptionsNumber: data.LectureName? ((await BoughtLecturesCollection.find({LectureName: {$eq: data.LectureName}, LectureTeacher: {$eq: data.LectureTeacher}}).toArray()).length) : ((await BoughtLecturesCollection.find({AssignmentName: {$eq: data.AssignmentName}, AssignmentTeacher: {$eq: data.AssignmentTeacher}}).toArray()).length),
+                            SubscriptionsNumberOnPlan: data.LectureName? ((await BoughtLecturesCollection.find({LectureName: {$eq: data.LectureName}, PlanLecture: {$eq: true}, LectureTeacher: {$eq: data.LectureTeacher}}).toArray()).length) : ((await BoughtLecturesCollection.find({AssignmentName: {$eq: data.AssignmentName}, PlanAssignment: {$eq: true}, AssignmentTeacher: {$eq: data.AssignmentTeacher}}).toArray()).length)
+                        })
+                    }
                 }
+                
+                res.render('AdminStatistics.hbs', {chartData, LecturesStatistics, StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})
+            }catch(err){
+                res.send({err: err + ", cannot load the charts!"});
             }
-
-            console.log(LecturesStatistics)
-              res.render('AdminStatistics.hbs', {chartData, LecturesStatistics, StoragePriceUSD: StoragePriceUSD.toFixed(4), StorageUsage, totalIncome: (await StatisticsCollection.findOne({})).TotalIncome, bandwidthPriceUSD, bandwidthPriceEGP, totalBandwidth: (response.data.TotalBandwidthUsed / (1024 * 1024 * 1024)).toFixed(2), bandwidthUsedChart, VPS_Price: latestData.VPSPrice, VPS_Income: latestData.VPSIncome})    
             })    
         })
         .catch(error => res.send({err: error + ", cannot load the charts!"}));

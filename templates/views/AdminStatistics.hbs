@@ -120,14 +120,14 @@
     </div>
     <div class="w-[70%] flex mx-auto my-10 flex-col gap-y-5">
 		<h1 class="text-center text-[2rem] font-bold">Lectures / Assignments Statistics</h1>
-		<select id="TeacherFilter" name="TeacherFilter" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right font-family-Cairo" oninput="CreateOption(value)">
+		<select id="TeacherFilter" name="TeacherFilter" required class="block w-full rounded-md border-0 py-1.5 px-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6 text-right font-family-Cairo">
 			<option value="All">All</option>
 			{{#each (removeRepeat LecturesStatistics)}}
             	<option value="{{this}}">{{this}}</option>
 			{{/each}}
         </select>
     	{{#each LecturesStatistics}}
-    	    <div class="relative w-full">
+    	    <div class="relative w-full card">
     	        <label class="flex flex-col cursor-pointer rounded-lg border border-gray-300 p-4">
     	            <div class="flex ml-5 gap-5 flex-col">
     	                <span class="font-semibold text-2xl namespan">{{this.Name}}</span>
@@ -138,11 +138,12 @@
     							padding: 20px;
 							}
 						</style>
-    	                <p class="text-slate-500 text-lg leading-6" dir="rtl">المعلم: {{this.TeacherName}}</p>
+    	                <p class="text-slate-500 text-lg leading-6" dir="rtl">المعلم: <span class="teacherText">{{this.TeacherName}}</span></p>
 						<p class="text-slate-500 text-lg leading-6" dir="rtl">رمز المادة: {{this.SubjectID}}</p>
 						<p class="text-slate-500 text-lg leading-6" dir="rtl">نوع المحتوي: {{this.Type}}</p>
 						<p class="text-slate-500 text-lg leading-6" dir="rtl">سعر المحتوي: {{this.Price}} جنية</p>
-						<p class="text-slate-500 text-lg leading-6" dir="rtl">عدد الأشتراكات: {{this.SubscriptionsNumber}}</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">اجمالي عدد الأشتراكات: {{this.SubscriptionsNumber}}</p>
+						<p class="text-slate-500 text-lg leading-6" dir="rtl">عدد الأشتراكات (باقة): {{this.SubscriptionsNumberOnPlan}}</p>
 						<p class="text-slate-500 text-lg leading-6" dir="rtl">اجمالي الربح: {{countProfit this.SubscriptionsNumber this.Price}} جنية</p>
     	            </div>
     	        </label>
@@ -154,3 +155,22 @@
 <script src="js/chart.js"></script>
 <script>{{{chartData}}}</script>
 <script>{{{bandwidthUsedChart}}}</script>
+<script>
+	const TeacherFilter = document.getElementById('TeacherFilter');
+	TeacherFilter.addEventListener('input', () => {
+		const cards = Array.from(document.getElementsByClassName('card'));
+		if (TeacherFilter.value === "All"){
+			for (const card of cards){
+				card.classList.remove('hidden');
+			}
+		}else{
+			for (const card of cards){
+				if (card.querySelector('.teacherText').textContent === TeacherFilter.value){
+					card.classList.remove('hidden');
+				}else{
+					card.classList.add('hidden');
+				}
+			}
+		}
+	})
+</script>
