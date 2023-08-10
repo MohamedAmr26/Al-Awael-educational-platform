@@ -22,7 +22,7 @@
             </div>
             <div class="flex flex-1 items-center justify-center sm:items-stretch sm:justify-start">
             <div class="hidden sm:ml-6 sm:block md:text-xl lg:text-2xl xl:text-2xl">
-                <div class="flex space-x-4 font-family-Cairo ListHolder">
+                <div class="space-x-4 font-family-Cairo ListHolder" style="display: flex;">
                 <a href="../" class="relative rounded-md hover:text-gray-700 px-3 py-2 font-normal" aria-current="page" style="color: {{TextColor}};">الصفحة الرئيسية</a>
                 <a href="/login" id="LoginButtonPC" class="relative rounded-md hover:text-gray-700 px-3 py-2 font-normal hidden" style="color: {{TextColor}};">تسجيل الدخول</a>
                 <a href="/dashboard" id="UserButtonPC" class="relative rounded-md hover:text-gray-700 px-3 py-2 font-normal hidden" style="color: {{TextColor}};">أهلاً</a>
@@ -47,7 +47,7 @@
         </div>
       
         <!-- Mobile menu, show/hide based on menu state. -->
-        <div class="sm:hidden hidden shadow-2xl" id="mobile_menu" style="background-color:{{BGcolor}};">
+        <div class="sm:hidden shadow-2xl hidden" id="mobile_menu" style="background-color:{{BGcolor}};">
           <div class="space-y-1 px-2 pb-3 pt-2 font-family-Cairo">
             <!-- Current: "bg-gray-900 text-white", Default: "text-gray-300 hover:bg-gray-700 hover:text-white" -->
             <a href="../" class="block rounded-md hover:text-white hover:bg-gray-800 px-3 py-2 text-2xl font-normal" aria-current="page" style="color: {{TextColor}};">الصفحة الرئيسية</a>

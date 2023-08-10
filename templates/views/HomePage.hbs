@@ -6,16 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <link rel="stylesheet" href="css/swiper.css">
     <link rel="stylesheet" href="css/Homesheet.css"> 
     <script src="js/eventListeners.js"></script>
     <title>منصة الأوائل التعليمية</title>
     <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/LoadingCSS.css">
-        <link rel="stylesheet" href="css/swiper.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Roboto:300" rel="stylesheet">
 </head>
-<body class="PrimaryColor" style="overflow-x: hidden;">
+<body class="PrimaryColor">
   <span class="hidden bg-[#DBB42C] text-slate-500 bg-slate-400 text-slate-600 text-orange-400 text-[#DBB42C] bg-[#91c7d3] text-[#799197] text-[#91c7d3]"></span>
     <a id="BackToTopButton"></a>
     {{> headerV1 BGcolor='white' TextColor='black' planExpired=planExpired }}
@@ -91,7 +91,7 @@
         </div>
       </section>
 
-      <section id="Fourth-Section" data-aos="fade-up">
+      <section id="Fourth-Section" class="overflow-x-hidden" data-aos="fade-up">
         <div class="swiper-container">
   <div class="swiper-wrapper">
     <!--First item-->
@@ -202,7 +202,7 @@
   <div class="swiper-button-prev"></div>
   <div class="swiper-button-next"></div>
 </div>
-      </section>
+    </section>
 
       <section id="Fifth-Section" data-aos="fade-up">
         <div class="w-full overflow-hidden flex flex-col items-center font-family-Cairo py-16">
@@ -224,12 +224,6 @@
 
       {{>footer}}
       <script src="js/Loading.js"></script>
-      <!-- temp -->
-      <script> 
-        if (localStorage.getItem('token')){
-          localStorage.removeItem('token');
-        }
-      </script>
       <script src="js/swiper.js"></script>
 
     <script>
