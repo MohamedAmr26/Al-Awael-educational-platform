@@ -35,5 +35,8 @@
     "jsonwebtoken": "^9.0.0",
     "mongodb": "^5.5.0",
     "twilio": "^4.13.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
