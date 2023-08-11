@@ -1,13 +1,13 @@
 const { MongoClient, ServerApiVersion, ObjectId} = require("mongodb");
-const uri = "mongodb+srv://VPS_Machine:WbBT03y4L9nGqlhb5p@alwael.mjcyyw2.mongodb.net/";
+const uri = "mongodb://VPS_Machine:WbBT03y4L9nGqlhb5p@92.205.31.88:27017/";
 //const uri = "mongodb+srv://Render:3QRgSWUwBxUcKfnX@alwael.mjcyyw2.mongodb.net/"; 
+/*    serverApi: {
+    version: ServerApiVersion.v1,
+    strict: true,
+    deprecationErrors: true,
+}*/
 
 const client = new MongoClient(uri,  {
-    serverApi: {
-        version: ServerApiVersion.v1,
-        strict: true,
-        deprecationErrors: true,
-    }
 }
 );
 

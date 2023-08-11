@@ -638,6 +638,70 @@ exportMongoCollections(Subjects_Database, './Databases/Subjects');*/
             await Subjects_Database.collection(collectionName).updateOne(doc, {$set: {CreationDate: new Date()}});
         }
     }*/
+
+/*const fs = require('fs');
+const path = require('path');
+
+const dataFolderPath = './Databases/Subjects';  // Update the path as needed
+
+async function importCollections() {
+  try {
+    const folderName = path.basename(dataFolderPath);
+    const db = client.db(folderName);
+    
+    const files = fs.readdirSync(dataFolderPath);
+    for (const file of files) {
+      if (file.endsWith('.json')) {
+        const collectionName = path.basename(file, '.json');
+        const collection = db.collection(collectionName);
+        const filePath = path.join(dataFolderPath, file);
+        const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+        if (data.length > 0) {
+            const dataWithNullId = data.map(doc => {
+                doc._id = null;
+                return doc;
+            });
+            
+            await collection.insertMany(Array.from(dataWithNullId));
+            console.log(`Imported ${data.length} documents into collection ${collectionName}`);
+        }else{
+            await collection.insertOne({deleteMe: true});
+        }
+      }
+    }
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+importCollections();*/
+
+/*async function deleteDocumentsWithFlag() {  
+    try {
+      const db = client.db('Subjects'); // Replace with your database name
+  
+      // List all collection names in the database
+      const collectionNames = await db.listCollections().toArray();
+  
+      for (const collectionInfo of collectionNames) {
+        const collectionName = collectionInfo.name;
+        const collection = db.collection(collectionName);
+  
+        try {
+          const deleteResult = await collection.deleteMany({ deleteMe: true });
+          console.log(`Deleted ${deleteResult.deletedCount} documents from collection ${collectionName}`);
+        } catch (deleteError) {
+          console.error(`Error deleting documents from collection ${collectionName}:`, deleteError);
+        }
+      }
+    } catch (connectionError) {
+      console.error('Error connecting to the database:', connectionError);
+    }
+  }
+  
+  // Call the function to delete documents with {deleteMe: true} from all collections
+  deleteDocumentsWithFlag();*/
+
     res.render('sms.hbs');
 })
 
