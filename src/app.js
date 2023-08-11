@@ -117,6 +117,6 @@ app.use('/plans', PlansRoute)
 app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
-app.listen(process.env.PORT || 3000, '0.0.0.0', async () =>{
+app.listen(process.env.PORT || 3000, '0.0.0.0', '92.205.31.88', async () =>{
     console.log('Server is running!', process.env.PORT || 3000);
 })
