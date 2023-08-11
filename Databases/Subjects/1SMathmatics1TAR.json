@@ -27,7 +27,8 @@
       "https://gcdnb.pbrd.co/images/mNM5KOMisQpV.png?o=1",
       "None"
     ],
-    "LectureTeacher": "محمد معاطي"
+    "LectureTeacher": "محمد معاطي",
+    "CreationDate": "2023-08-04T13:30:40.800Z"
   },
   {
     "_id": "64c5b89a604733683d3f86f1",
@@ -77,6 +78,7 @@
         "had never said": true
       }
     },
-    "AlterAssignmentContentImagesURLs": []
+    "AlterAssignmentContentImagesURLs": [],
+    "CreationDate": "2023-08-04T13:30:40.956Z"
   }
 ]

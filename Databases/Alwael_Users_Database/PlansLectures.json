@@ -1,6 +1,6 @@
 [
   {
-    "_id": "64c7d25174687305ae2222b0",
+    "_id": "64d0f2ae939a813e12191880",
     "phoneNumber": "01283477841",
     "PlanName": "باقة الأوائل الفضية",
     "Subjects": {
@@ -12,45 +12,7 @@
         "Upcoming",
         "Upcoming",
         "Upcoming",
-        "Upcoming"
-      ],
-      "1SGerman1T - عبد الله رشدي": [
         "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SEnglish1T - معلم انجليزي": [
-        "Test Model 2: Multiple Choice",
-        "Unit 5: Staying healthy, Lesson 1: Dairy Foods",
-        "Unit 7: Staying healthy, Lesson 1: Dairy Foods",
-        "Test Model 15: Multiple Choice ",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SHistory1T - أحمد اسامة": [
-        "ليلة الامتحان: اقتصاد مراجعة الدرس الأول",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ]
-    },
-    "SubscriptionDate": "2023-07-31T15:25:05.905Z"
-  },
-  {
-    "_id": "64c7d3b174687305ae2222b3",
-    "phoneNumber": "01069843376",
-    "PlanName": "باقة الأوائل الذهبية",
-    "Subjects": {
-      "1SArabic1T - اسماعيل ابراهيم": [
         "Upcoming",
         "Upcoming",
         "Upcoming",
@@ -68,85 +30,8 @@
         "Upcoming",
         "Upcoming",
         "Upcoming",
-        "Upcoming"
-      ],
-      "1SGerman1T - عبد الله رشدي": [
         "Upcoming",
         "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SEnglish1T - معلم انجليزي اثنين": [
-        "Unit 2: Staying healthy, Lesson 1: Dairy Foods",
-        "Unit 8: Staying healthy, Lesson 1: Dairy Foods",
-        "Test Model 18: Multiple Choice",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SBiology1TAR - اسماعيل بكر": [
-        "الدرس الاول - التكاثر",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SGeography1T - أحمد اسامة": [
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SPhysics1TAR - طارق سليمان": [
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SPhilosophy1T - هبة محمد": [
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ]
-    },
-    "SubscriptionDate": "2023-07-31T15:30:57.849Z"
-  },
-  {
-    "_id": "64c8292ced9dd0ecf4d85861",
-    "phoneNumber": "01211137847",
-    "PlanName": "باقة الأوائل الفضية",
-    "Subjects": {
-      "1SArabic1T - اسماعيل ابراهيم": [
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SFrench1T - محمد ذكي": [
-        "Unité 1: Le Club des citadins",
         "Upcoming",
         "Upcoming",
         "Upcoming",
@@ -163,44 +48,7 @@
         "Upcoming",
         "Upcoming",
         "Upcoming",
-        "Upcoming"
-      ],
-      "1SEnglish1T - معلم انجليزي اثنين": [
-        "Unit 4: Staying healthy, Lesson 1: Dairy Foods",
-        "Unit 6: Staying healthy, Lesson 1: Dairy Foods",
-        "Unit 8: Staying healthy, Lesson 1: Dairy Foods",
         "Upcoming",
-        "Upcoming"
-      ]
-    },
-    "SubscriptionDate": "2023-07-31T21:35:40.220Z"
-  },
-  {
-    "_id": "64c97c04326482a43f268397",
-    "phoneNumber": "01556505133",
-    "PlanName": "باقة الأوائل الفضية",
-    "Subjects": {
-      "1SArabic1T - اسماعيل ابراهيم": [
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SFrench1T - محمد ذكي": [
-        "Unité 1: Le Club des citadins",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming",
-        "Upcoming"
-      ],
-      "1SGerman1T - عبد الله رشدي": [
         "Upcoming",
         "Upcoming",
         "Upcoming",
@@ -218,9 +66,129 @@
         "Unit 7: Staying healthy, Lesson 1: Dairy Foods",
         "Test Model 15: Multiple Choice ",
         "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
         "Upcoming"
       ]
     },
-    "SubscriptionDate": "2023-07-31T21:41:24.892Z"
+    "LastSubjectsLecture": {
+      "1SArabic1T - اسماعيل ابراهيم": "Upcoming",
+      "1SFrench1T - محمد ذكي": "Upcoming",
+      "1SGerman1T - عبد الله رشدي": "Upcoming",
+      "1SEnglish1T - معلم انجليزي": "Upcoming"
+    },
+    "SubscriptionDate": "2023-08-07T13:35:56.339Z"
+  },
+  {
+    "_id": "64d4fb1337568d28ba59d751",
+    "phoneNumber": "01556505155",
+    "PlanName": "باقة الأوائل الفضية",
+    "Subjects": {
+      "1SArabic1T - اسماعيل ابراهيم": [
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ],
+      "1SGerman1T - عبد الله رشدي": [
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ],
+      "1SEnglish1T - معلم انجليزي": [
+        "Unit 3: Staying healthy, Lesson 1: Dairy Foods",
+        "Unit 5: Staying healthy, Lesson 1: Dairy Foods",
+        "Unit 7: Staying healthy, Lesson 1: Dairy Foods",
+        "Test Model 15: Multiple Choice ",
+        "Upcoming",
+        "Upcoming"
+      ],
+      "1SHistory1T - أحمد اسامة": [
+        "ليلة الامتحان: اقتصاد مراجعة الدرس الأول",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ]
+    },
+    "LastSubjectsLecture": {
+      "1SArabic1T - اسماعيل ابراهيم": "Upcoming",
+      "1SGerman1T - عبد الله رشدي": "Upcoming",
+      "1SEnglish1T - معلم انجليزي": "Upcoming",
+      "1SHistory1T - أحمد اسامة": "Upcoming"
+    },
+    "SubscriptionDate": "2023-08-10T14:58:27.042Z"
+  },
+  {
+    "_id": "64d6796dc29f3c26fb86f67d",
+    "phoneNumber": "01556505133",
+    "PlanName": "باقة الأوائل الفضية",
+    "Subjects": {
+      "1SEnglish1T - معلم انجليزي اثنين": [
+        "Unit 2: Staying healthy, Lesson 1: Dairy Foods",
+        "Unit 4: Staying healthy, Lesson 1: Dairy Foods",
+        "Unit 6: Staying healthy, Lesson 1: Dairy Foods",
+        "Unit 8: Staying healthy, Lesson 1: Dairy Foods",
+        "Test Model 18: Multiple Choice",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ],
+      "1SPhilosophy1T - هبة محمد": [
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ],
+      "1SChemistry1TAR - محمد عبد الوهاب": [
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ],
+      "1SMathmatics1TAR - محمد معاطي": [
+        "الوحدة الثانية: حصة تجريبية",
+        "FGHRGFHTRHRT",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming",
+        "Upcoming"
+      ]
+    },
+    "LastSubjectsLecture": {
+      "1SEnglish1T - معلم انجليزي اثنين": "Upcoming",
+      "1SPhilosophy1T - هبة محمد": "Upcoming",
+      "1SChemistry1TAR - محمد عبد الوهاب": "Upcoming",
+      "1SMathmatics1TAR - محمد معاطي": "Upcoming"
+    },
+    "SubscriptionDate": "2023-08-11T18:14:44.808Z"
   }
 ]

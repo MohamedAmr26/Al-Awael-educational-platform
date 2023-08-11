@@ -594,37 +594,12 @@ const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER;
 const twilioClient = require('twilio')(accountSid, authToken);
 
 router.get('/sms', async(req, res) =>{
-    /*async function add(name){
-        await Subjects_Database.createCollection(name)
-    }
-    await add("3SEconomy1T")
-    await add("3SAppliedMathmatics1TAR")
-    await add("3SAppliedMathmatics1TEN")
-    await add("3SPureMathmatics1TEN")
-    await add("3SPureMathmatics1TAR")
-    await add("3SChemistry1TAR")
-    await add("3SChemistry1TEN")
-    await add("3SPhysics1TAR")
-    await add("3SPhysics1TEN")
-    await add("3SGerman1T")
-    await add("3SFrench1T")
-    await add("3SEnglish1T")
-    await add("3SArabic1T")
-    await add("3SGeology1T")
-    await add("3SBiology1TAR")
-    await add("3SBiology1TEN")
-    await add("3SSociology1T")
-    await add("3SPhilosophy1T")
-    await add("3SGeography1T")
-    await add("3SHistory1T")*/
-
 // Destination folder to save the JSON files
-/*const destinationFolder = './Databases/Admins'; // Change this to your desired folder path
+/*const fs = require('fs-extra');
 
 // Connect to MongoDB and export collections
-async function exportMongoCollections() {
-  try {
-    const db = Admins_Database;
+async function exportMongoCollections(db, destinationFolder) {
+    try {
 
     // Get all collection names
     const collectionNames = await db.listCollections().toArray();
@@ -653,7 +628,7 @@ async function exportMongoCollections() {
 }
 
 // Run the exportMongoCollections function
-exportMongoCollections();*/
+exportMongoCollections(Subjects_Database, './Databases/Subjects');*/
 
     /*const colls = await Subjects_Database.listCollections().toArray();
     for (const coll of colls){

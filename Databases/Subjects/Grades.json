@@ -11,7 +11,8 @@
       "1PScience1TAR": "العلوم"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:36.197Z"
   },
   {
     "_id": "646e8d1fffa505cb2a1507c3",
@@ -25,7 +26,8 @@
       "1PScience1TEN": "Science"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:36.351Z"
   },
   {
     "_id": "646e8d4effa505cb2a1507c4",
@@ -39,7 +41,8 @@
       "2PSocialStudies1T": "الدراسات الاجتماعية"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:36.496Z"
   },
   {
     "_id": "646e8d8dffa505cb2a1507c5",
@@ -53,7 +56,8 @@
       "2PSocialStudies1T": "الدراسات الاجتماعية"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:36.641Z"
   },
   {
     "_id": "646e8da9ffa505cb2a1507c6",
@@ -67,7 +71,8 @@
       "3PSocialStudies1T": "الدراسات الاجتماعية"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:36.786Z"
   },
   {
     "_id": "646e8dbcffa505cb2a1507c7",
@@ -81,7 +86,8 @@
       "3PSocialStudies1T": "الدراسات الاجتماعية"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:36.940Z"
   },
   {
     "_id": "646e8e4fffa505cb2a1507c8",
@@ -101,7 +107,8 @@
       "1SMathmatics1TAR": "الرياضيات"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.095Z"
   },
   {
     "_id": "646e8f0bffa505cb2a1507c9",
@@ -121,7 +128,8 @@
       "1SMathmatics1TEN": "Mathmatics"
     },
     "StudyingSection": "General",
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.242Z"
   },
   {
     "_id": "646e9014ffa505cb2a1507cd",
@@ -139,7 +147,8 @@
       "2SPureMathmatics1TEN": "Pure Mathmatics",
       "2SAppliedMathmatics1TEN": "Applied Mathmatics"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.389Z"
   },
   {
     "_id": "646e9053ffa505cb2a1507ce",
@@ -157,7 +166,8 @@
       "2SPureMathmatics1TAR": "الرياضيات البحتة",
       "2SAppliedMathmatics1TAR": "الرياضيات التطبيقية"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.537Z"
   },
   {
     "_id": "646e922bffa505cb2a1507cf",
@@ -175,7 +185,8 @@
       "2SGeography1T": "الجغرافيا",
       "2SPureMathmatics1TAR": "الرياضيات البحتة"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.684Z"
   },
   {
     "_id": "646e9244ffa505cb2a1507d0",
@@ -193,7 +204,8 @@
       "2SGeography1T": "الجغرافيا",
       "2SPureMathmatics1TAR": "Pure Mathmatics"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.831Z"
   },
   {
     "_id": "649b359f2614000833daf813",
@@ -211,7 +223,8 @@
       "3SPureMathmatics1TAR": "الرياضيات البحتة",
       "3SAppliedMathmatics1TAR": "الرياضيات التطبيقية"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:37.986Z"
   },
   {
     "_id": "649b36292614000833daf814",
@@ -229,7 +242,8 @@
       "3SPhysics1TEN": "Physics",
       "3SChemistry1TEN": "Chemistry"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:38.133Z"
   },
   {
     "_id": "649b38d12614000833daf815",
@@ -247,7 +261,8 @@
       "3SBiology1TAR": "الاحياء",
       "3SGeology1T": "الجيولوجيا"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:38.280Z"
   },
   {
     "_id": "649b393e2614000833daf816",
@@ -265,7 +280,8 @@
       "3SBiology1TEN": "Biology",
       "3SGeology1T": "الجيولوجيا"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:38.428Z"
   },
   {
     "_id": "649b3a202614000833daf817",
@@ -283,7 +299,8 @@
       "3SGeography1T": "الجغرافيا",
       "3SHistory1T": "التاريخ"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:38.575Z"
   },
   {
     "_id": "649b3a282614000833daf818",
@@ -301,6 +318,7 @@
       "3SGeography1T": "الجغرافيا",
       "3SHistory1T": "التاريخ"
     },
-    "LectureTeacher": "طارق سليمان"
+    "LectureTeacher": "طارق سليمان",
+    "CreationDate": "2023-08-04T13:30:38.722Z"
   }
 ]

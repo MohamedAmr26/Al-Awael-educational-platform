@@ -7,7 +7,8 @@
       "1SPhysics1TAR": true,
       "2SPhysics1TAR": true,
       "3SPhysics1TAR": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:33.414Z"
   },
   {
     "_id": "64724ba90572dcfa580b220f",
@@ -21,7 +22,8 @@
       "2SHistory1T": true,
       "3SHistory1T": true,
       "3SEconomy1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:33.566Z"
   },
   {
     "_id": "64724c0b0572dcfa580b2210",
@@ -31,7 +33,8 @@
       "1SArabic1T": true,
       "2SArabic1T": true,
       "3SArabic1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:33.716Z"
   },
   {
     "_id": "64724c2d0572dcfa580b2212",
@@ -41,7 +44,8 @@
       "1SBiology1TAR": true,
       "2SBiology1TAR": true,
       "3SBiology1TAR": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:33.868Z"
   },
   {
     "_id": "64724c510572dcfa580b2213",
@@ -51,7 +55,8 @@
       "1SGerman1T": true,
       "2SGerman1T": true,
       "3SGerman1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.015Z"
   },
   {
     "_id": "64724c6f0572dcfa580b2215",
@@ -61,7 +66,8 @@
       "1SFrench1T": true,
       "2SFrench1T": true,
       "3SFrench1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.159Z"
   },
   {
     "_id": "64724c920572dcfa580b2217",
@@ -71,7 +77,8 @@
       "1SChemistry1TAR": true,
       "2SChemistry1TAR": true,
       "3SChemistry1TAR": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.305Z"
   },
   {
     "_id": "64724cdc0572dcfa580b2219",
@@ -85,7 +92,8 @@
       "3SPureMathmatics1TEN": true,
       "3SAppliedMathmatics1TAR": true,
       "3SAppliedMathmatics1TEN": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.452Z"
   },
   {
     "_id": "64724d360572dcfa580b221b",
@@ -95,7 +103,8 @@
       "1SPhilosophy1T": true,
       "2SPhilosophy1T": true,
       "3SPhilosophy1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.598Z"
   },
   {
     "_id": "649b42c02614000833daf83a",
@@ -104,7 +113,8 @@
     "Subjects": {
       "3SSociology1T": true,
       "2SSociology1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.743Z"
   },
   {
     "_id": "64c44b55c96d0f4e458125d9",
@@ -114,7 +124,8 @@
       "1SEnglish1T": true,
       "2SEnglish1T": true,
       "3SEnglish1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:34.889Z"
   },
   {
     "_id": "64c5b09b4b089d3feb025555",
@@ -124,7 +135,8 @@
       "1SEnglish1T": true,
       "2SEnglish1T": true,
       "3SEnglish1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:35.043Z"
   },
   {
     "_id": "64c9a8187b7969f6498ecd76",
@@ -132,6 +144,7 @@
     "JobDescription": "معلم مادة الجيولوجيا",
     "Subjects": {
       "3SGeology1T": true
-    }
+    },
+    "CreationDate": "2023-08-04T13:30:35.188Z"
   }
 ]
