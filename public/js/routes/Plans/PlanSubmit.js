@@ -25,7 +25,8 @@ document.querySelector('.OrderButton').onclick = function(){
         if (validate != 1){return};
         let data = {
             Subjects,
-            Teachers
+            Teachers,
+            ChangePlan: location.href.includes('change')
         }
 
         Swal.fire({
@@ -69,6 +70,13 @@ document.querySelector('.OrderButton').onclick = function(){
                 Swal.fire({
                     title: 'حدث خطأ',
                     text: 'أنت لديك حاليا في حسابك باقة لم يتنهي مدتها',
+                    icon: 'error',
+                    allowOutsideClick: true
+                })
+            }else if(response.noPlan){
+                Swal.fire({
+                    title: 'حدث خطأ',
+                    text: 'ليس لديك باقة لكي يتم تغييرها, الرجاء شراء باقة أولاً',
                     icon: 'error',
                     allowOutsideClick: true
                 })

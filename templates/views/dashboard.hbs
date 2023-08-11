@@ -151,7 +151,7 @@
                             <button class="{{this.color3}} text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]" onclick="location.href=`${location.origin}/plans/form/${{{this._id}}}`">أشتري الأن</button>
                         {{/if}}
                         {{#unless this.PurchaseAllowed}}
-                            <button class="{{this.color3}} text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]" onclick="changePlan()">تغيير للباقة</button>
+                            <button class="{{this.color3}} text-xl rounded-lg py-4 px-14 bg-white hover:bg-gray-300 transition-all hover:text-[#a48d37]" onclick="location.href=`${location.origin}/plans/change/${{{this._id}}}`">تغيير للباقة</button>
                         {{/unless}}
                     </div>
                     {{/each}}
