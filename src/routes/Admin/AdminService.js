@@ -642,7 +642,7 @@ exportMongoCollections(Subjects_Database, './Databases/Subjects');*/
 /*const fs = require('fs');
 const path = require('path');
 
-const dataFolderPath = './Databases/Subjects';  // Update the path as needed
+const dataFolderPath = './Databases/Alwael_Users_Database';  // Update the path as needed
 
 async function importCollections() {
   try {
@@ -688,7 +688,19 @@ importCollections();*/
         const collection = db.collection(collectionName);
   
         try {
-          const deleteResult = await collection.deleteMany({ deleteMe: true });
+            const deleteResult = collection.updateMany(
+                {},
+                [
+                   {
+                      $set: {
+                         CreationDate: {
+                            $toDate: "$CreationDate" // المفروض ما عدا teachers, grades
+                         }
+                      }
+                   }
+                ]
+             )     
+          //const deleteResult = await collection.deleteMany({ deleteMe: true });
           console.log(`Deleted ${deleteResult.deletedCount} documents from collection ${collectionName}`);
         } catch (deleteError) {
           console.error(`Error deleting documents from collection ${collectionName}:`, deleteError);
