@@ -19,6 +19,7 @@ const jwt = require('jsonwebtoken');
 const {format, formatDistance, differenceInDays, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const {client, TeachersCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('./mongoDB');
 const fs = require('fs');
+const https = require('https')
 
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
