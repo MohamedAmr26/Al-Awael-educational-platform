@@ -19,7 +19,6 @@ const jwt = require('jsonwebtoken');
 const {format, formatDistance, differenceInDays, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
 const {client, TeachersCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('./mongoDB');
 const fs = require('fs');
-const https = require('https')
 
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
@@ -120,13 +119,6 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
 
-const options = {
-    key: fs.readFileSync('/etc/letsencrypt/live/alawael.site/privkey.pem'),
-    cert: fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem')
-};
-
-const server = https.createServer(options, app);
-
-server.listen(process.env.PORT || 443, async () =>{
-    console.log('Server is running!', process.env.PORT || 443);
+app.listen(process.env.PORT || 80, async () =>{
+    console.log('Server is running!', process.env.PORT || 80);
 })
