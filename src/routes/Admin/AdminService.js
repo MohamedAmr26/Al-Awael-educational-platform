@@ -586,41 +586,41 @@ router.get('/deleteAssignment', checkTokenRank, (req, res) => {
         res.redirect(panel);
     }
 })
+function TranslateGradeAr(grade){
+    switch (grade){
+        case "middleFirst":
+            return "الصف الأول الاعدادي"
+        case "middleSecond":
+            return "الصف الثاني الاعدادي"
+        case "middleThird":
+            return "الصف الثالث الاعدادي"
+        case "secondaryOne":
+            return "الصف الأول الثانوي"
+        case "secondaryTwo":
+            return "الصف الثاني الثانوي"
+        case "secondaryThree":
+            return "الصف الثالث الثانوي"
+        default:
+            return "غير معروف"
+    }
+}
+function TranslateSectionAr(grade){
+    switch (grade){
+        case "General":
+            return "عامة"
+        case "Scientific":
+            return "علمي"
+        case "Scientific_Mathmatics":
+            return "علمي رياضة"
+        case "Scientific_Science":
+            return "علمي علوم"
+        case "Cultural":
+            return "أدبي"
+        default:
+            return "غير معروف"
+    }
+}
 router.get('/students', checkTokenRank, async (req, res) => {
-    function TranslateGradeAr(grade){
-        switch (grade){
-            case "middleFirst":
-                return "الصف الأول الاعدادي"
-            case "middleSecond":
-                return "الصف الثاني الاعدادي"
-            case "middleThird":
-                return "الصف الثالث الاعدادي"
-            case "secondaryOne":
-                return "الصف الأول الثانوي"
-            case "secondaryTwo":
-                return "الصف الثاني الثانوي"
-            case "secondaryThree":
-                return "الصف الثالث الثانوي"
-            default:
-                return "غير معروف"
-        }
-    }
-    function TranslateSectionAr(grade){
-        switch (grade){
-            case "General":
-                return "عامة"
-            case "Scientific":
-                return "علمي"
-            case "Scientific_Mathmatics":
-                return "علمي رياضة"
-            case "Scientific_Science":
-                return "علمي علوم"
-            case "Cultural":
-                return "أدبي"
-            default:
-                return "غير معروف"
-        }
-    }
     if (req.rank === 1 || req.rank === 2){
         let Accounts = (await AccountsCollection.find({}).toArray());
         Accounts.forEach((ele) => {
@@ -640,6 +640,25 @@ router.get('/students', checkTokenRank, async (req, res) => {
         res.redirect(panel);
     }
 })
+router.get('/students/:phoneNumber', checkTokenRank, async (req, res) => {
+    const {phoneNumber} = req.params;
+    if (req.rank === 1 || req.rank === 2){
+        let Account = await AccountsCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+        if (Account){
+            Account.Grade = TranslateGradeAr(Account.Grade)
+            Account.StudyingSection = TranslateSectionAr(Account.StudyingSection)
+            Account.LanguageSection = Account.LanguageSection == "Arabic"? "عربي" : "انجليزي";
+            Account.Gender = Account.Gender == "Male"? "ذكر" : "أنثي";
+            Account._id = undefined;
+            Account.Password = undefined;
+            res.render('StudentData.hbs', {Account});    
+        }else{
+            res.redirect(panel);
+        }
+    }else{
+        res.redirect(panel);
+    }
+})
 
 ///////////////////////////////////////////
 const accountSid = process.env.TWILIO_ACCOUNT_SID;
@@ -647,7 +666,7 @@ const authToken = process.env.TWILIO_AUTH_TOKEN;
 const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER;
 const twilioClient = require('twilio')(accountSid, authToken);
 
-router.get('/sms', async(req, res) =>{
+//router.get('/sms', async(req, res) =>{
 // Destination folder to save the JSON files
 /*const fs = require('fs-extra');
 
@@ -768,10 +787,10 @@ importCollections();*/
   // Call the function to delete documents with {deleteMe: true} from all collections
   deleteDocumentsWithFlag();*/
 
-    res.render('sms.hbs');
-})
+    //res.render('sms.hbs');
+//})
 
-router.post('/sms', async (req, res) =>{
+/*router.post('/sms', async (req, res) =>{
     try{
         const formattedPhoneNumber = await twilioClient.lookups.v2.phoneNumbers(req.body.phoneInput).fetch();
         twilioClient.messages
@@ -785,6 +804,6 @@ router.post('/sms', async (req, res) =>{
     }catch{
         res.status(500);
     }
-})
+})*/
 
 module.exports = router;

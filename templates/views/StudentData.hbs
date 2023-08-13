@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - {{Account.Username}}</title>
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+</head>
+<body>
+	
+<div class="p-2 flex justify-around mx-auto w-[90%] my-10 font-family-Cairo bg-gray-300 h-[90vh] overflow-y-scroll overflow-x-hidden" dir="rtl">
+    <div class="flex gap-5 flex-col p-2 text-gray-800 w-fit">
+        <h1 class="text-3xl font-bold text-right mb-5">بيانات الطالب</h1>
+        <p class="text-lg leading-6" dir="rtl">اسم الطالب: {{Account.Username}}</p>
+        <p class="text-lg leading-6" dir="rtl">رقم الهاتف: {{Account.phoneNumber}}</p>
+		<p class="text-lg leading-6" dir="rtl">رقم هاتف ولي الأمر: {{Account.ParentalphoneNumber}}</p>
+		<p class="text-lg leading-6" dir="rtl">النوع: {{Account.Gender}}</p>
+		<p class="text-lg leading-6" dir="rtl">المحافظة: {{Account.Gorvernate}}</p>
+        <p class="text-lg leading-6" dir="rtl">الصف الدراسي: {{Account.Grade}}</p>
+		<p class="text-lg leading-6" dir="rtl">اللغة: {{Account.LanguageSection}}</p>
+		<p class="text-lg leading-6" dir="rtl">الشعبة: {{Account.StudyingSection}}</p>
+		<p class="text-lg leading-6" dir="rtl">رصيد المحفظة: {{Account.WalletBalance}} جنية</p>
+        <img class="bg-gray-500 w-28 h-28 self-start" src="/Assets/LogoImages/Logo.png" alt="pfp">
+        <div class="orders mt-5">
+            <a class="cursor-pointer bg-cyan-400 rounded-lg text-white px-2 hover:bg-cyan-600 hover:text-gray-200 transition-all text-center">Reset tokens</a>
+            <a class="cursor-pointer bg-red-500 rounded-lg text-white px-2 hover:bg-red-600 hover:text-gray-200 transition-all text-center">حذف الحساب نهائياً</a>
+        </div>
+        <div class="orders mt-5">
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير الصف الدراسي</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير لغة الدراسة</a>
+        </div>
+        <div class="orders mt-5">
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير رصيد المحفظة</a>
+        </div>
+    </div>
+    <div class="students-cards bg-gray-400 p-2 mt-5 w-3/4 font-family-Cairo overflow-y-scroll overflow-x-hidden">
+	    <div class="pin w-full bg-gray-500 font-bold max-h-[30px] flex justify-between mb-5 overflow-y-hidden" dir="rtl">
+	    	<h1 class="w-[25%] text-center border-solid border-white border-l-2 border-opacity-60">الحصة / الأمتحان</h1>
+	    	<h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">المعلم</h1>
+	    	<h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">السعر</h1>
+            <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">رمز المادة</h1>
+            <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">درجة الواجب</h1>
+	    	<h1 class="w-[10%] text-center">تابعة لباقة</h1>
+	    </div>
+        {{#each BoughtLectures}}
+            <div class="pin w-full max-h-[30px] flex justify-between mb-5 overflow-y-hidden" dir="rtl">
+	    	    <h1 class="w-[25%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
+	    	    <h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
+	    	    <h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
+                <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
+                <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
+	    	    <h1 class="w-[10%] text-center">{{this}}</h1>
+	        </div>
+        {{/each}}
+    </div>
+</div>
+</body>
+<script src="js/sweetAlert.js"></script>
