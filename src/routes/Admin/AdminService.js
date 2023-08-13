@@ -651,7 +651,21 @@ router.get('/students/:phoneNumber', checkTokenRank, async (req, res) => {
             Account.Gender = Account.Gender == "Male"? "ذكر" : "أنثي";
             Account._id = undefined;
             Account.Password = undefined;
-            res.render('StudentData.hbs', {Account});    
+
+            let BoughtLecturesNoFilter = await BoughtLecturesCollection.find({phoneNumber: {$eq: phoneNumber}}).toArray();
+            let BoughtLectures = BoughtLecturesNoFilter.filter((ele) => {
+                return (ele.HomeworkFinished && ele.HomeworkFinished === true) || (ele.AssignmentScore && ele.AssignmentScore !== "0/0")
+            })
+            
+            for (const ele of BoughtLectures){
+                if (ele.PlanLecture !== undefined){
+                    ele.PlanLecture = String(ele.PlanLecture)
+                }else if(ele.PlanAssignment !== undefined){
+                    ele.PlanAssignment = String(ele.PlanAssignment)
+                }
+            }
+
+            res.render('StudentData.hbs', {Account, BoughtLectures});    
         }else{
             res.redirect(panel);
         }

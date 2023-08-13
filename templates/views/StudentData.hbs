@@ -49,13 +49,14 @@
 	    </div>
         {{#each BoughtLectures}}
             <div class="pin w-full max-h-[30px] flex justify-between mb-5 overflow-y-hidden" dir="rtl">
-	    	    <h1 class="w-[25%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
-	    	    <h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
-	    	    <h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
-                <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
-                <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">{{this}}</h1>
-	    	    <h1 class="w-[10%] text-center">{{this}}</h1>
+	    	    <h1 class="w-[25%] text-center border-solid border-white border-l-2 border-opacity-60">{{chooseName this.LectureName this.AssignmentName}}</h1>
+	    	    <h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">{{chooseName this.LectureTeacher this.AssignmentTeacher}}</h1>
+	    	    <h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">{{chooseName this.LecturePrice this.AssignmentPrice}} جنية</h1>
+                <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">{{chooseName this.LectureCollection this.AssignmentCollection}}</h1>
+                <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">{{chooseName this.HomeworkScore this.AssignmentScore}}</h1>
+	    	    <h1 class="w-[10%] text-center">{{{chooseName this.PlanLecture this.PlanAssignment}}}</h1>
 	        </div>
+            <hr class="mb-5">
         {{/each}}
     </div>
 </div>

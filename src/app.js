@@ -105,6 +105,9 @@ hbs.registerHelper('removeRepeat', function(inputArray){
 hbs.registerHelper('countProfit', function(subscriptionsNumber, price){
     return subscriptionsNumber * price;
 });
+hbs.registerHelper('chooseName', function(lecture, assignment) {
+    return lecture || assignment;
+});
 
 app.use('/login', loginRoute);
 app.use('/register', registerRoute);
