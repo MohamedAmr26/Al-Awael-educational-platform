@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
+    <title>Admin - Search for Students</title>
+    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+</head>
+<body>
+	
+<form class="mx-auto w-3/4 mt-5 font-family-Cairo" dir="rtl">   
+    <label for="default-search" class="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
+    <div class="relative">
+        <input type="search" id="default-search" class="block w-full p-4 pr-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="اسم الطالب أو رقم الهاتف" oninput="searching(this.value)">
+        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/>
+            </svg>
+        </div>
+    </div>
+</form>
+
+<div class="students-cards p-2 mx-auto w-3/4 my-10 font-family-Cairo bg-gray-300 min-h-[80vh] max-h-[80vh] overflow-y-scroll overflow-x-hidden">
+	<div class="pin w-full max-h-[30px] flex justify-between mb-5 overflow-y-hidden" dir="rtl">
+		<h1 class="w-[25%] text-center border-solid border-white border-l-2 border-opacity-60">الأسم رباعي</h1>
+		<h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">رقم الهاتف</h1>
+		<h1 class="w-[20%] text-center border-solid border-white border-l-2 border-opacity-60">الصف الدراسي</h1>
+        <h1 class="w-[15%] text-center border-solid border-white border-l-2 border-opacity-60">الشعبة</h1>
+		<h1 class="w-[10%] text-center">رصيد المحفظة</h1>
+        <h1 class="w-[10%]"></h1>
+	</div>
+    <hr>
+	{{#each Accounts}}
+		<div class="card w-full flex justify-between my-5" dir="rtl">
+			<h1 class="w-[25%] border-solid border-white border-l-2 border-opacity-60 Username">{{this.Username}}</h1>
+			<h1 class="w-[20%] text-center  border-solid border-white border-l-2 border-opacity-60 phoneNumber">{{this.phoneNumber}}</h1>
+			<h1 class="w-[20%] text-center  border-solid border-white border-l-2 border-opacity-60">{{this.Grade}}</h1>
+			<h1 class="w-[15%] text-center  border-solid border-white border-l-2 border-opacity-60">{{this.StudyingSection}}</h1>
+			<h1 class="w-[10%] text-center  border-solid">{{this.WalletBalance}}</h1>
+            <a href="/admin/students/{{this.phoneNumber}}" target="_blank" class="w-[10%] bg-cyan-400 rounded-lg text-white px-2 hover:bg-cyan-600 hover:text-gray-200 transition-all text-center">صفحة الطالب</a>
+		</div>
+        <hr>
+	{{/each}}
+</div>
+<script>
+    function searching(searchValue){
+        const cards = Array.from(document.getElementsByClassName('card'));
+        const hrs = Array.from(document.querySelectorAll('hr'));
+        for (let i = 0; i < cards.length; i++){
+            const card = cards[i];
+            const hr = hrs[i];
+            if (card.querySelector('.Username').textContent.includes(searchValue) === true || card.querySelector('.phoneNumber').textContent.includes(searchValue) === true){
+                card.classList.remove('hidden');
+                hr.classList.remove('hidden');
+            }else{
+                card.classList.add('hidden');
+                hr.classList.add('hidden');
+            }
+        }
+    }
+</script>
+</body>
+<script src="js/sweetAlert.js"></script>

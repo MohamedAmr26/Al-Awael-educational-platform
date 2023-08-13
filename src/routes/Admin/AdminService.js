@@ -586,6 +586,60 @@ router.get('/deleteAssignment', checkTokenRank, (req, res) => {
         res.redirect(panel);
     }
 })
+router.get('/students', checkTokenRank, async (req, res) => {
+    function TranslateGradeAr(grade){
+        switch (grade){
+            case "middleFirst":
+                return "الصف الأول الاعدادي"
+            case "middleSecond":
+                return "الصف الثاني الاعدادي"
+            case "middleThird":
+                return "الصف الثالث الاعدادي"
+            case "secondaryOne":
+                return "الصف الأول الثانوي"
+            case "secondaryTwo":
+                return "الصف الثاني الثانوي"
+            case "secondaryThree":
+                return "الصف الثالث الثانوي"
+            default:
+                return "غير معروف"
+        }
+    }
+    function TranslateSectionAr(grade){
+        switch (grade){
+            case "General":
+                return "عامة"
+            case "Scientific":
+                return "علمي"
+            case "Scientific_Mathmatics":
+                return "علمي رياضة"
+            case "Scientific_Science":
+                return "علمي علوم"
+            case "Cultural":
+                return "أدبي"
+            default:
+                return "غير معروف"
+        }
+    }
+    if (req.rank === 1 || req.rank === 2){
+        let Accounts = (await AccountsCollection.find({}).toArray());
+        Accounts.forEach((ele) => {
+            ele.Grade = TranslateGradeAr(ele.Grade)
+            ele.StudyingSection = TranslateSectionAr(ele.StudyingSection)
+        })
+        Accounts.map((ele) => {
+            ele._id = undefined;
+            ele.personalPicture = undefined;
+            ele.ParentalphoneNumber = undefined;
+            ele.Gender = undefined;
+            ele.Password = undefined;
+            ele.Governate = undefined;
+        })
+        res.render('StudentsAdmin.hbs', {Accounts});
+    }else{
+        res.redirect(panel);
+    }
+})
 
 ///////////////////////////////////////////
 const accountSid = process.env.TWILIO_ACCOUNT_SID;

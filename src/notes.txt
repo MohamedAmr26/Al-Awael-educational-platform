@@ -1,0 +1,33 @@
+git clone git@github.com:MohamedAmr26/Al-Awael-educational-platform.git
+cd Al-Awael-educational-platform
+node src/app.js
+startx -- :1
+
+ssh mohamedamr@92.205.31.88
+Al-Awael-educational-platform
+
+mongo --host 92.205.31.88 --port 27017 --authenticationDatabase admin --username mohamedamr --password Mohamedvive200_$ --authenticationMechanism SCRAM-SHA-1
+
+sudo systemctl status mongod
+
+db.createUser(
+  {
+    user: "mohamedamr",
+    pwd: "Mohamedvive200_$",
+    roles: [ { role: "root", db: "admin" } ]
+  }
+)
+db.createUser(
+  {
+    user: "VPS_Machine",
+    pwd: "WbBT03y4L9nGqlhb5p",
+    roles: [ { role: "root", db: "admin" } ]
+  }
+)
+
+
+
+mongodb://92.205.31.88:27017/?authMechanism=SCRAM-SHA-1&authSource=admin&compressors=disabled&gssapiServiceName=mongodb
+
+sudo /home/mohamedamr/.nvm/versions/node/v18.17.1/bin/node src/app.js
+ 

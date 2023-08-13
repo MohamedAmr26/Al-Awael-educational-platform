@@ -300,7 +300,6 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                                             let index = 0;
                                             for (let i = 0; i < lectures.length; i++){
                                                 const oppName = lectures[i]?.LectureName || lectures[i]?.AssignmentName;
-                                                console.log(lastLec, oppName)
                                                 if (lastLec === oppName){
                                                     index = i+1;
                                                 }
