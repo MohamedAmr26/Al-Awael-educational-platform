@@ -119,6 +119,16 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
 
-app.listen(process.env.PORT || 443, async () =>{
-    console.log('Server is running!');
+const http = require('http');
+const https = require('https');
+const options = {
+    key: fs.readFileSync('sslcert/private-key.pem'),
+    cert: fs.readFileSync('sslcert/certificate.pem')
+};
+
+const httpServer = http.createServer(app);
+const httpsServer = https.createServer(options, app);
+
+httpsServer.listen(process.env.PORT || 443, async () =>{
+    console.log('Server is running!', process.env.PORT || 443);
 })
