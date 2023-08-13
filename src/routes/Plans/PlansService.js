@@ -284,28 +284,43 @@ router.post('/purchasePlan/:_id', checkToken, async (req, res) => {
                                     }
                                 }
 
-                                let index;
-                                // getting the index of lastSubjectLecture
-                                for (let i = 0; i < lectures.length; i++){
-                                    const lecName = await lectures[i]?.LectureName || await lectures[i]?.AssignmentName;
-                                    if (userPlan.Subjects[SubjectID + ' - ' + Teachers[x]] && userPlan.Subjects[SubjectID + ' - ' + Teachers[x]][0] == lecName){
-                                        index = i;
-                                        break;
-                                    }
-                                    if (userPlan.Subjects[SubjectID + ' - ' + Teachers[x]] && userPlan.Subjects[SubjectID + ' - ' + Teachers[x]][0] == "Upcoming"){
-                                        index = 0;
-                                        break;
-                                    }
-                                }
-                                if (index == undefined){
-                                    index = 0;
-                                }    
+                                if (userPlan.Subjects[SubjectID + ' - ' + Teachers[x]]){
+                                    let lecturesArray = userPlan.Subjects[SubjectID + ' - ' + Teachers[x]]
 
-                                const lecturesArray = await search(index);
-                                const lecturesArray2 = await search(index, true);
-    
-                                newSubjects[SubjectID + " - " + Teachers[x]] = lecturesArray;
-                                LastSubjectsLecture[SubjectID + " - " + Teachers[x]] = lecturesArray2;
+                                    if (userPlan.Subjects[SubjectID + ' - ' + Teachers[x]].length === 8 || userPlan.Subjects[SubjectID + ' - ' + Teachers[x]].length > 8){
+                                        lecturesArray = userPlan.Subjects[SubjectID + ' - ' + Teachers[x]];
+                                    }else if(userPlan.Subjects[SubjectID + ' - ' + Teachers[x]].length < 8){
+                                        if (userPlan.Subjects[SubjectID + ' - ' + Teachers[x]][userPlan.Subjects[SubjectID + ' - ' + Teachers[x]].length-1] === "Upcoming"){
+                                            lecturesArray = userPlan.Subjects[SubjectID + ' - ' + Teachers[x]];
+                                            while (lecturesArray.length < 8) {
+                                                lecturesArray.push("Upcoming");
+                                            }
+                                        }else{
+                                            let lastLec = userPlan.Subjects[SubjectID + ' - ' + Teachers[x]][userPlan.Subjects[SubjectID + ' - ' + Teachers[x]].length-1];
+                                            let index = 0;
+                                            for (let i = 0; i < lectures.length; i++){
+                                                const oppName = lectures[i]?.LectureName || lectures[i]?.AssignmentName;
+                                                console.log(lastLec, oppName)
+                                                if (lastLec === oppName){
+                                                    index = i+1;
+                                                }
+                                            }
+                                            
+                                            lecturesArray = userPlan.Subjects[SubjectID + ' - ' + Teachers[x]].concat(await search(index));    
+                                        }
+                                    }
+
+                                    const lecturesArray2 = lecturesArray[lecturesArray.length-1];
+
+                                    newSubjects[SubjectID + " - " + Teachers[x]] = lecturesArray;
+                                    LastSubjectsLecture[SubjectID + " - " + Teachers[x]] = lecturesArray2;
+                                }else{
+                                    const lecturesArray = await search(0);
+                                    const lecturesArray2 = await search(0, true);
+
+                                    newSubjects[SubjectID + " - " + Teachers[x]] = lecturesArray;
+                                    LastSubjectsLecture[SubjectID + " - " + Teachers[x]] = lecturesArray2;
+                                }
                                 }
                         }catch{
                             res.send({error: 'something wrong happend!, try again later 500 [purchasePlan]'});
