@@ -120,5 +120,5 @@ app.get('*', (req, res) => {
 })
 
 app.listen(process.env.PORT || 443, async () =>{
-    console.log('Server is running!', process.env.PORT || 443);
+    console.log('Server is running!');
 })

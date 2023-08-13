@@ -92,7 +92,6 @@ router.get('/checkAfford/:SubjectID/:AssignmentName', checkToken, async (req, re
 
     try{
         const assignment = await subjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
-        console.log(AssignmentName)
         if (assignment){
             const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
             if (doc && doc.Subjects[SubjectID + ' - ' + assignment.AssignmentTeacher] && doc.Subjects[SubjectID + ' - ' + assignment.AssignmentTeacher].includes(AssignmentName) === true){
@@ -141,7 +140,7 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
         if (assignmentDocument !== null){
             const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
             if (doc && doc.Subjects[SubjectID + ' - ' + assignmentDocument.AssignmentTeacher] && doc.Subjects[SubjectID + ' - ' + assignmentDocument.AssignmentTeacher].includes(AssignmentName) === true){
-                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${SubjectID + ' - ' + assignmentDocument.AssignmentTeacher}`]: {$eq: AssignmentName}}});
+                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${SubjectID + ' - ' + assignmentDocument.AssignmentTeacher}`]: AssignmentName}});
             }else{
                 // decrease wallet balance
                 AccountsCollection.updateOne(req.userData, {$inc:{WalletBalance: parseInt(-assignmentDocument.AssignmentPrice)}});
@@ -170,7 +169,6 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
         }else{res.send(err).status(404);}
     }catch(err){
         res.send(err).status(500);
-        console.log('yeah')
     }
 })
 router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req, res) => {
@@ -354,7 +352,6 @@ router.get('/:SubjectID/:AssignmentName/:Score/sendResult', checkToken, assignCh
                     await BoughtLecturesCollection.updateOne(document, {$set: {AlterAssignmentScore: Score.split('&').join("/"), TriesNumber: 1}});
                     res.send({success: true})
                 }else{
-                    console.log('yeah here')
                     res.status(404).send({err: 'Cannot find the document'});
                 }
             }

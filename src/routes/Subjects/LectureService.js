@@ -150,7 +150,7 @@ router.post('/', checkToken, checkPlan, async (req, res) => {
             const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: req.decoded.phoneNumber}});
             if (doc){
                 await insertBoughtLecture(true);
-                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection + " - " + req.body.LectureTeacher}`]: {$eq: req.body.LectureName}}});
+                PlansLecturesCollection.updateOne(doc, {$pull:{[`Subjects.${req.body.LectureCollection + " - " + req.body.LectureTeacher}`]: req.body.LectureName}});
                 res.send({success: true});
             }else{
                 res.status(404);
