@@ -119,6 +119,6 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
 
-app.listen(process.env.PORT || 80, async () =>{
-    console.log('Server is running!', process.env.PORT || 80);
+app.listen(process.env.PORT || 443, async () =>{
+    console.log('Server is running!', process.env.PORT || 443);
 })
