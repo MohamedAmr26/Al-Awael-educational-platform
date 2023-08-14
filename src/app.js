@@ -122,7 +122,7 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
 
-const https = require('https');
+/*const https = require('https');
 
 let options = {
     key: fs.readFileSync('sslcert/private-key.pem'),
@@ -147,9 +147,9 @@ fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => 
             next();
         });
     }
-});
+});*/
 
-const httpsServer = https.createServer(options, app);
+/*const httpsServer = https.createServer(options, app);
 httpsServer.on('clientError', (error, socket) => {
     if (error.code === 'ERR_SSL_SSLV3_ALERT_CERTIFICATE_UNKNOWN') {
         console.error('Client Error:', error);
@@ -157,8 +157,8 @@ httpsServer.on('clientError', (error, socket) => {
     }else{
         console.error('Other Client Error:', error);
     }
-});
+});*/
 
-httpsServer.listen(process.env.PORT || 443, async () =>{
-    console.log('Server is running!', process.env.PORT || 443);
+app.listen(3000, async () =>{
+    console.log('Server is running!', 3000);
 })
