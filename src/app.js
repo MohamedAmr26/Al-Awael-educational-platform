@@ -124,16 +124,16 @@ app.get('*', (req, res) => {
 
 
 let options = {
-    key: fs.readFileSync('/etc/letsencrypt/live/alawael.site/privkey.pem'),
-    cert: fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem')
+    key: fs.readFileSync('sslcert/private-key.pem'),
+    cert: fs.readFileSync('sslcert/certificate.pem')
 };
-/*fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => {
+fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => {
     if (!err) {
         options["key"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/privkey.pem');
         options["cert"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem');
         console.log('ssl added!', options);
     }
-});*/
+});
 
 const https = require('https');
 app.use((req, res, next) => {
