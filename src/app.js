@@ -126,7 +126,8 @@ const http = require('http');
 const https = require('https');
 const options = {
     key: fs.readFileSync('sslcert/private-key.pem'),
-    cert: fs.readFileSync('sslcert/certificate.pem')
+    cert: fs.readFileSync('sslcert/certificate.pem'),
+    ca: fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem')
 };
 
 const httpServer = http.createServer(app);
