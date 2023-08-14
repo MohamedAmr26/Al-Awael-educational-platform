@@ -122,6 +122,7 @@ app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
 })
 
+const https = require('https');
 
 let options = {
     key: fs.readFileSync('sslcert/private-key.pem'),
@@ -132,16 +133,19 @@ fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => 
         options["key"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/privkey.pem');
         options["cert"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem');
         console.log('ssl added!', options);
-    }
-});
 
-const https = require('https');
-app.use((req, res, next) => {
-    if (!req.secure) {
-      const secureUrl = `https://${req.headers.host}${req.url}`;
-      res.redirect(301, secureUrl);
-    } else {
-      next();
+        app.use((req, res, next) => {
+            if (!req.secure) {
+              const secureUrl = `https://${req.headers.host}${req.url}`;
+              res.redirect(301, secureUrl);
+            } else {
+              next();
+            }
+        });
+        app.use((req, res, next) => {
+            res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+            next();
+        });        
     }
 });
 
