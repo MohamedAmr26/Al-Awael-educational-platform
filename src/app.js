@@ -146,6 +146,13 @@ app.use((req, res, next) => {
 });
 
 const httpsServer = https.createServer(options, app);
+httpsServer.on('clientError', (error, socket) => {
+    // Log the error or perform necessary actions
+    console.error('Client Error:', error);
+
+    // Destroy the socket to clean up resources
+    socket.destroy();
+});
 
 httpsServer.listen(process.env.PORT || 443, async () =>{
     console.log('Server is running!', process.env.PORT || 443);
