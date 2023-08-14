@@ -132,9 +132,9 @@ let options = {
 fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => {
     if (!err) {
         options["key"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/privkey.pem');
-        options["cert"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem');
-        //options["ca"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem');
-        console.log('ssl added!');    
+        options["cert"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/cert.pem');
+        options["ca"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem');
+        console.log('ssl added!', options);
     }
 });
 
