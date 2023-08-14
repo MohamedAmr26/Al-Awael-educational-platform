@@ -52,7 +52,7 @@ router.get('/getUser', checkToken, (req, res) =>{
     })
 })
 router.get('/getUserByToken', async (req, res) =>{
-    const token = req.query.token;
+    const token = req.cookies.token;
 
     try {
         jwt.verify(token, process.env.JWT_SECRET_KEY, (err, decoded) =>{
@@ -61,20 +61,29 @@ router.get('/getUserByToken', async (req, res) =>{
                 res.send({TokenExpired: true});
             }
             else{
-                AccountsCollection.findOne({phoneNumber: {$in: [String(decoded.phoneNumber)]}}).then(result =>{
+                AccountsCollection.findOne({phoneNumber: {$in: [String(decoded.phoneNumber)]}}).then(async result =>{
                     if (result){
-                        res.send({
-                            Username: result.Username,
-                            phoneNumber: result.phoneNumber,
-                            personalPicture: result.personalPicture,
-                            ParentalphoneNumber: result.ParentalphoneNumber,
-                            Gender: result.Gender,
-                            Gorvernate: result.Gorvernate,
-                            LanguageSection: result.LanguageSection,
-                            Grade: result.Grade,
-                            StudyingSection: result.StudyingSection,
-                            WalletBalance: result.WalletBalance
-                        })
+                        const tokens = await TokensCollection.findOne({phoneNumber: {$eq: String(decoded.phoneNumber)}});
+                        if (tokens){
+                            if (tokens.token1 === token || tokens.token2 === token){
+                                res.send({
+                                    Username: result.Username,
+                                    phoneNumber: result.phoneNumber,
+                                    personalPicture: result.personalPicture,
+                                    ParentalphoneNumber: result.ParentalphoneNumber,
+                                    Gender: result.Gender,
+                                    Gorvernate: result.Gorvernate,
+                                    LanguageSection: result.LanguageSection,
+                                    Grade: result.Grade,
+                                    StudyingSection: result.StudyingSection,
+                                    WalletBalance: result.WalletBalance
+                                })    
+                            }else{
+                                res.send({DeleteToken: true})
+                            }
+                        }else{
+                            res.send({DeleteToken: true})
+                        }
                     }else{
                         res.send({DeleteToken: true})
                     }

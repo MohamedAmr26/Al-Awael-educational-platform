@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection, TokensCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
@@ -671,6 +671,19 @@ router.get('/students/:phoneNumber', checkTokenRank, async (req, res) => {
         }
     }else{
         res.redirect(panel);
+    }
+})
+router.put('/resetTokens/:phoneNumber', checkTokenRank, async (req, res) => {
+    if (req.rank === 1){
+        try{
+            const tokens = await TokensCollection.findOne({phoneNumber: {$eq: req.params.phoneNumber}});
+            await TokensCollection.updateOne(tokens, {$set:{token1: 'none', token2: 'none'}});
+            res.send({success: true})
+        }catch(err){
+            res.send({err: err  + ", [500] resetTokens, SEND THIS TO THE DEVELOPER!"})
+        }
+    }else{
+        res.send({message: "You are not allowed to perform this action!"})
     }
 })
 

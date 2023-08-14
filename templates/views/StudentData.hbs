@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/Admin.ico">
     <title>Admin - {{Account.Username}}</title>
-    <script src="tailwindDev.js"></script> <!--Development Purpose-->
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
 </head>
 <body>
@@ -27,12 +27,13 @@
 		<p class="text-lg leading-6" dir="rtl">رصيد المحفظة: {{Account.WalletBalance}} جنية</p>
         <img class="bg-gray-500 w-28 h-28 self-start" src="/Assets/LogoImages/Logo.png" alt="pfp">
         <div class="orders mt-5">
-            <a class="cursor-pointer bg-cyan-400 rounded-lg text-white px-2 hover:bg-cyan-600 hover:text-gray-200 transition-all text-center">Reset tokens</a>
+            <a class="cursor-pointer bg-cyan-400 rounded-lg text-white px-2 hover:bg-cyan-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ResetTokens(this.getAttribute('phoneNumber'))">Reset tokens</a>
             <a class="cursor-pointer bg-red-500 rounded-lg text-white px-2 hover:bg-red-600 hover:text-gray-200 transition-all text-center">حذف الحساب نهائياً</a>
         </div>
         <div class="orders mt-5">
             <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير الصف الدراسي</a>
             <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير لغة الدراسة</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير رقم ولي الأمر</a>
         </div>
         <div class="orders mt-5">
             <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير رصيد المحفظة</a>
@@ -62,3 +63,4 @@
 </div>
 </body>
 <script src="js/sweetAlert.js"></script>
+<script src="js/routes/Admin/StudentOrdersButtons.js"></script>
