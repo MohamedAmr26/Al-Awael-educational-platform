@@ -731,6 +731,34 @@ router.put('/changeGrade/:phoneNumber', checkTokenRank, async (req, res) => {
         res.send({message: "You are not allowed to perform this action!"})
     }
 })
+router.put('/changeLanguageSection/:phoneNumber', checkTokenRank, async (req, res) => {
+    const {LanguageSection} = req.body;
+    if (req.rank === 1 || req.rank === 2){
+        try{
+            const acc = await AccountsCollection.findOne({phoneNumber: {$eq: req.params.phoneNumber}});
+            await AccountsCollection.updateOne(acc, {$set:{LanguageSection: LanguageSection}});
+            res.send({success: true})
+        }catch(err){
+            res.send({err: err  + ", [500] changeGrade, SEND THIS TO THE DEVELOPER!"})
+        }
+    }else{
+        res.send({message: "You are not allowed to perform this action!"})
+    }
+})
+router.put('/changeParentalphoneNumber/:phoneNumber', checkTokenRank, async (req, res) => {
+    const {ParentalphoneNumber} = req.body;
+    if (req.rank === 1 || req.rank === 2){
+        try{
+            const acc = await AccountsCollection.findOne({phoneNumber: {$eq: req.params.phoneNumber}});
+            await AccountsCollection.updateOne(acc, {$set:{ParentalphoneNumber: ParentalphoneNumber}});
+            res.send({success: true})
+        }catch(err){
+            res.send({err: err  + ", [500] changeParentalphoneNumber, SEND THIS TO THE DEVELOPER!"})
+        }
+    }else{
+        res.send({message: "You are not allowed to perform this action!"})
+    }
+})
 
 ///////////////////////////////////////////
 const accountSid = process.env.TWILIO_ACCOUNT_SID;

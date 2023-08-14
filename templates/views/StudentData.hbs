@@ -31,9 +31,9 @@
             <a class="cursor-pointer bg-red-500 rounded-lg text-white px-2 hover:bg-red-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="DeleteAccount(this.getAttribute('phoneNumber'))">حذف الحساب نهائياً</a>
         </div>
         <div class="orders mt-5">
-            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center"  phoneNumber="{{Account.phoneNumber}}" onclick="ChangeGrade(this.getAttribute('phoneNumber'))">تغيير الصف الدراسي</a>
-            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير لغة الدراسة</a>
-            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير رقم ولي الأمر</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ChangeGrade(this.getAttribute('phoneNumber'))">تغيير الصف الدراسي</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ChangeLanguageSection(this.getAttribute('phoneNumber'))">تغيير لغة الدراسة</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ChangeParentalphoneNumber(this.getAttribute('phoneNumber'))">تغيير رقم ولي الأمر</a>
         </div>
         <div class="orders mt-5">
             <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ChangeWalletBalance(this.getAttribute('phoneNumber'))">تغيير رصيد المحفظة</a>
