@@ -159,6 +159,6 @@ httpsServer.on('clientError', (error, socket) => {
     }
 });
 
-httpsServer.listen(process.env.PORT || 3000, async () =>{
-    console.log('Server is running!', process.env.PORT || 3000);
+httpsServer.listen(process.env.PORT || 443, async () =>{
+    console.log('Server is running!', process.env.PORT || 443);
 })
