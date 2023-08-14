@@ -147,11 +147,12 @@ app.use((req, res, next) => {
 
 const httpsServer = https.createServer(options, app);
 httpsServer.on('clientError', (error, socket) => {
-    // Log the error or perform necessary actions
-    console.error('Client Error:', error);
-
-    // Destroy the socket to clean up resources
-    socket.destroy();
+    if (error.code === 'ERR_SSL_SSLV3_ALERT_CERTIFICATE_UNKNOWN') {
+        console.error('Client Error:', error);
+        socket.destroy();    
+    }else{
+        console.error('Other Client Error:', error);
+    }
 });
 
 httpsServer.listen(process.env.PORT || 443, async () =>{
