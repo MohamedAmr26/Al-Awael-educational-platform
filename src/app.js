@@ -132,7 +132,7 @@ fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => 
     if (!err) {
         options["key"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/privkey.pem');
         options["cert"] = fs.readFileSync('/etc/letsencrypt/live/alawael.site/fullchain.pem');
-        console.log('ssl added!', options);
+        console.log('ssl added!');
 
         app.use((req, res, next) => {
             if (!req.secure) {
@@ -145,7 +145,7 @@ fs.access('/etc/letsencrypt/live/alawael.site/fullchain.pem', fs.R_OK, (err) => 
         app.use((req, res, next) => {
             res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
             next();
-        });        
+        });
     }
 });
 
@@ -159,6 +159,6 @@ httpsServer.on('clientError', (error, socket) => {
     }
 });
 
-httpsServer.listen(process.env.PORT || 443, async () =>{
-    console.log('Server is running!', process.env.PORT || 443);
+httpsServer.listen(process.env.PORT || 3000, async () =>{
+    console.log('Server is running!', process.env.PORT || 3000);
 })
