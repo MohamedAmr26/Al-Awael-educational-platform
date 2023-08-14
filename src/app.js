@@ -20,7 +20,9 @@ const {format, formatDistance, differenceInDays, formatDistanceToNowStrict, form
 const {client, TeachersCollection, Alweal_Users_Database, AccountsCollection, TokensCollection, PlansCollection, ID, Subjects_Database, GradesCollection, PlansLecturesCollection, BoughtLecturesCollection} = require('./mongoDB');
 const fs = require('fs');
 const httpToHttps = require('express-http-to-https');
+const redirectToHTTPS = require('express-http-to-https').redirectToHTTPS
 
+app.use(redirectToHTTPS([/localhost:(\d{4})/], [/\/insecure/], 301));
 app.set('view engine', 'hbs');
 app.set('views', viewsDirectory);
 app.use(express.static(publicDirectory));
@@ -118,7 +120,6 @@ app.use('/mySubjects', SubjectsRoute);
 app.use('/mySubjects/lecture', LectureRoute);
 app.use('/assignment', AssignmentRoute);
 app.use('/plans', PlansRoute)
-app.use(httpToHttps());
 
 app.get('*', (req, res) => {
     res.sendFile(path.join(publicDirectory, "/404Page.html"));
