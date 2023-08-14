@@ -45,7 +45,6 @@ async function checkLecture(req, res, next){
         next();
     }catch(err){
         res.sendFile(path.join(publicDirectory, '404Page.html'));
-        next();
     }
 }
 

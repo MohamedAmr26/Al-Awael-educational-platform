@@ -40,19 +40,15 @@ async function assignChecking(req, res, next){
                     next();
                 }else{
                     res.sendFile(path.join(publicDirectory, '404Page.html'));
-                    next();
                 }
             }catch{
                 res.sendFile(path.join(publicDirectory, '404Page.html'));
-                next();
             }
         }else{
             res.sendFile(path.join(publicDirectory, '404Page.html'));
-            next();
         }
     }else{
         res.sendFile(path.join(publicDirectory, '404Page.html'));
-        next();
     }
 }
 router.get('/:SubjectID/:AssignmentName/exercise', checkToken, assignChecking, async (req, res) => {

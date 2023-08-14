@@ -28,15 +28,15 @@
         <img class="bg-gray-500 w-28 h-28 self-start" src="/Assets/LogoImages/Logo.png" alt="pfp">
         <div class="orders mt-5">
             <a class="cursor-pointer bg-cyan-400 rounded-lg text-white px-2 hover:bg-cyan-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ResetTokens(this.getAttribute('phoneNumber'))">Reset tokens</a>
-            <a class="cursor-pointer bg-red-500 rounded-lg text-white px-2 hover:bg-red-600 hover:text-gray-200 transition-all text-center">حذف الحساب نهائياً</a>
+            <a class="cursor-pointer bg-red-500 rounded-lg text-white px-2 hover:bg-red-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="DeleteAccount(this.getAttribute('phoneNumber'))">حذف الحساب نهائياً</a>
         </div>
         <div class="orders mt-5">
-            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير الصف الدراسي</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center"  phoneNumber="{{Account.phoneNumber}}" onclick="ChangeGrade(this.getAttribute('phoneNumber'))">تغيير الصف الدراسي</a>
             <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير لغة الدراسة</a>
             <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير رقم ولي الأمر</a>
         </div>
         <div class="orders mt-5">
-            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center">تغيير رصيد المحفظة</a>
+            <a class="cursor-pointer bg-green-400 rounded-lg text-white px-2 hover:bg-green-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ChangeWalletBalance(this.getAttribute('phoneNumber'))">تغيير رصيد المحفظة</a>
         </div>
     </div>
     <div class="students-cards bg-gray-400 p-2 mt-5 w-3/4 font-family-Cairo overflow-y-scroll overflow-x-hidden">

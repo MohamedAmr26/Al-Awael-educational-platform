@@ -2,30 +2,30 @@ const express = require('express');
 const router = express.Router();
 const cookieParser = require('cookie-parser');
 const {format, formatDistance, formatDistanceToNowStrict, formatRelative, subDays, parseISO} = require('date-fns');
-const {client, Alwael_Users_Database, PlansLecturesCollection, StatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection, TokensCollection} = require('../../mongoDB');
+const {client, Alwael_Users_Database, PointsCollection, PlansLecturesCollection, StatisticsCollection, PlansCollection, Subjects_Database, AccountsCollection, WalletRequestsCollection, ID, AdminsAccountsCollection, GradesCollection, TeachersCollection, Admins_Database, BoughtLecturesCollection, TokensCollection} = require('../../mongoDB');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const panel = '/admin/panel'
 require('dotenv').config();
 const axios = require('axios')
+const path = require('path')
+const publicDirectory = path.join(__dirname, '../../../public');
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){
         const token = req.cookies.adminToken;
         try{
             const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-            
             req.rank = stringifiedToken.rank;
             req.profilePicture = stringifiedToken.profilePicture;
             req.username = stringifiedToken.username;
+            req.valid = true;
             next();
         }catch(err){
             res.send({error: `${err} ,error in stringing the token!`}).status(500);
-            next();
         }
     }else{
         res.redirect('./');
-        next();
     }
 }
 
@@ -667,7 +667,7 @@ router.get('/students/:phoneNumber', checkTokenRank, async (req, res) => {
 
             res.render('StudentData.hbs', {Account, BoughtLectures});    
         }else{
-            res.redirect(panel);
+            res.sendFile(path.join(publicDirectory, "/404Page.html"));
         }
     }else{
         res.redirect(panel);
@@ -681,6 +681,51 @@ router.put('/resetTokens/:phoneNumber', checkTokenRank, async (req, res) => {
             res.send({success: true})
         }catch(err){
             res.send({err: err  + ", [500] resetTokens, SEND THIS TO THE DEVELOPER!"})
+        }
+    }else{
+        res.send({message: "You are not allowed to perform this action!"})
+    }
+})
+router.delete('/permantDeleteAccount/:phoneNumber', checkTokenRank, async (req, res) => {
+    const {phoneNumber} = req.params;
+    if (req.rank === 1 || req.rank === 2){
+        try{
+            await AccountsCollection.findOneAndDelete({phoneNumber: {$eq: phoneNumber}});
+            await BoughtLecturesCollection.deleteMany({phoneNumber: {$eq: phoneNumber}});
+            await PlansLecturesCollection.deleteOne({phoneNumber: {$eq: phoneNumber}});
+            await TokensCollection.deleteOne({phoneNumber: {$eq: phoneNumber}});
+            await PointsCollection.deleteOne({phoneNumber: {$eq: phoneNumber}});
+
+            res.send({success: true})
+        }catch(err){
+            res.send({err: err  + ", [500] permantDeleteAccount, SEND THIS TO THE DEVELOPER!"})
+        }
+    }else{
+        res.send({message: "You are not allowed to perform this action!"})
+    }
+})
+router.put('/changeWalletBalance/:phoneNumber', checkTokenRank, async (req, res) => {
+    if (req.rank === 1){
+        try{
+            const acc = await AccountsCollection.findOne({phoneNumber: {$eq: req.params.phoneNumber}});
+            await AccountsCollection.updateOne(acc, {$set:{WalletBalance: Number(req.body.Balance)}});
+            res.send({success: true})
+        }catch(err){
+            res.send({err: err  + ", [500] changeWalletBalance, SEND THIS TO THE DEVELOPER!"})
+        }
+    }else{
+        res.send({message: "You are not allowed to perform this action!"})
+    }
+})
+router.put('/changeGrade/:phoneNumber', checkTokenRank, async (req, res) => {
+    const {Grade, StudyingSection} = req.body;
+    if (req.rank === 1 || req.rank === 2){
+        try{
+            const acc = await AccountsCollection.findOne({phoneNumber: {$eq: req.params.phoneNumber}});
+            await AccountsCollection.updateOne(acc, {$set:{Grade: Grade, StudyingSection: StudyingSection}});
+            res.send({success: true})
+        }catch(err){
+            res.send({err: err  + ", [500] changeGrade, SEND THIS TO THE DEVELOPER!"})
         }
     }else{
         res.send({message: "You are not allowed to perform this action!"})

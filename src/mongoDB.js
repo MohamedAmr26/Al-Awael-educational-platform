@@ -25,6 +25,7 @@ const StatisticsCollection = Admins_Database.collection('Statistics');
 const GradesCollection = Subjects_Database.collection('Grades');
 const TeachersCollection = Subjects_Database.collection('Teachers');
 const BoughtLecturesCollection = Alwael_Users_Database.collection('BoughtLectures');
+const PointsCollection = Alwael_Users_Database.collection('Points');
 
 const ID = ObjectId;
 
@@ -43,5 +44,6 @@ module.exports = {
     AdminsAccountsCollection,
     PlansLecturesCollection,
     PlansCollection,
-    StatisticsCollection
+    StatisticsCollection,
+    PointsCollection
 };

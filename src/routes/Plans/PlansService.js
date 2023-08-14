@@ -25,7 +25,6 @@ const {format, formatDistance, differenceInDays, formatDistanceToNowStrict, form
         if (diffInDays >= 30) {
             res.redirect('/plans/autoRenewPlan');
             console.log('User has 30 days of subscription.');
-            next();
         } else {
             console.log('User does not have 30 days of subscription yet.');
             next();

@@ -11,7 +11,6 @@ function checkToken(req, res, next){
     try{
         const stringifiedToken = jwt.verify(req.cookies.token, process.env.JWT_SECRET_KEY);
         res.redirect('/');
-        next();
     }catch{
         next();
     }
