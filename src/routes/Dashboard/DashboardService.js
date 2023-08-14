@@ -78,7 +78,7 @@ router.get("/planSubjects", checkToken, async (req, res) => {
         for (let i =0; i < Object.keys(currentPlan.Subjects).length; i++){
             let subject = Object.keys(currentPlan.Subjects)[i];
             if (Object.keys(subjects.Subjects).includes(subject.split(" - ")[0]) === true){
-                newSubjects.push(Object.values(subjects.Subjects)[i] + " - " + subject.split(" - ")[1])
+                newSubjects.push(subjects.Subjects[subject.split(" - ")[0]] + " - " + subject.split(" - ")[1])
             }
         }
         res.render('dashboard.hbs', {planSubjects: true, name: "المواد الدراسية", currentPlan, subjects: newSubjects});
