@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <link rel="stylesheet" href="css/DefaultFramework.css"> 
+    <title>منصة الأوائل التعليمية - المساعدة</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+</head>
+<body>
+  {{> headerV1 BGcolor='#45a1a0' TextColor='white' planExpired=planExpired }}
+  <div class="mt-32 text-center flex flex-col items-center gap-10 font-family-Cairo">
+      <h1 class="text-3xl font-bold">مركز المساعدة</h1>
+  <div class="cardsHolder flex flex-row gap-5 flex-wrap justify-center">
+    <div class="card w-[300px] h-[100px] gap-5 cursor-pointer hover:bg-slate-600 hover:-translate-y-4 transition-all bg-gray-400 rounded-lg shadow-lg text-white flex justify-center items-center">
+      <i class="fa-solid fa-pager text-white text-4xl"></i>
+      <h1>مقالات كيفية استخدام المنصة</h1>
+    </div>
+    <div class="card w-[300px] h-[100px] gap-5 cursor-pointer hover:bg-slate-600 hover:-translate-y-4 transition-all bg-gray-400 rounded-lg shadow-lg text-white flex justify-center items-center">
+      <i class="fa-solid fa-headset text-white text-4xl"></i>
+      <h1>رقم هاتف الدعم الفني للمنصة</h1>
+    </div>
+    <div class="card w-[300px] h-[100px] gap-5 cursor-pointer hover:bg-slate-600 hover:-translate-y-4 transition-all bg-gray-400 rounded-lg shadow-lg text-white flex justify-center items-center">
+      <i class="fa-solid fa-comment-dots text-white text-4xl"></i>
+      <h1>لايف شات مباشر مع الدعم الفني</h1>
+    </div>
+  </div>
+  <hr class="w-2/3">
+  <div class="w-full">
+    <h1 class="text-3xl font-bold">المقالات</h1>
+    <div class="holdersHolder flex flex-col sm:flex-row md:flex-row lg:flex-row xl:flex-row flex-wrap mt-10 w-3/4 justify-around mx-auto">
+      <div class="cardsHolder flex flex-col gap-5 flex-wrap justify-center text-left mb-5">
+        <a href="/help/articles/createaccount" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; انشاء حساب جديد</a>
+        <a href="/help/articles/accountdata" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; بيانات الحساب</a>
+        <a href="/help/articles/latestActivity" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; النشاط مؤخراً</a>
+        <a href="/help/articles/wallet" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; المحفظة</a>
+      </div>
+      <div class="cardsHolder flex flex-col gap-5 flex-wrap justify-center text-left">
+        <a href="/help/articles/plans" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; الباقات</a>
+        <a href="/help/articles/subjects" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; المواد الدراسية</a>
+        <a href="/help/articles/mysubjects" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; حصصي</a>
+        <a href="/help/articles/logout" class="text-xl hover:underline"><i class="fa-solid fa-sheet-plastic"></i>&nbsp; تسجيل الخروج</a>
+      </div>
+    </div>
+      <hr class="w-2/3 mx-auto my-5 mb-10">
+      <div class="text-center mx-auto opacity-50 text-3xl xl:text-5xl lg:text-5xl font-bold my-8">
+        <i class="fa-solid fa-phone -mt-2 mr-4 text-[1.5em]"></i>
+        012 67827338583
+      </div>
+  </div>
+  </div>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/64d7afebcc26a871b02edbf6/1h7l8ec60';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>

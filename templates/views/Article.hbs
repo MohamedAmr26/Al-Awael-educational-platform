@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base href="/">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
+    <link rel="stylesheet" href="css/DefaultFramework.css"> 
+    <title>منصة الأوائل التعليمية - مقال</title>
+    <!--<script src="tailwindDev.js"></script> Development Purpose-->
+</head>
+<body>
+  {{> headerV1 BGcolor='#45a1a0' TextColor='white' planExpired=planExpired }}
+  {{#if createaccount}}
+    <div class="mt-32 text-center flex flex-col items-center gap-10 font-family-Cairo">
+    <h1 class="text-3xl font-bold">مقال عن انشاء حساب</h1>
+    <hr class="w-2/3">
+    <article class="text-xl text-right w-2/3">
+      <h1 class="font-bold text-2xl">-: لأنشاء حسابك علي المنصة </h1><br>
+      <ol>
+        <li>قم بالضغط على "تسجيل الدخول" في رأس الصفحة</li><br>
+        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_1.jpg">
+        <li>قم بالضغط على أنشئ حساب جديد</li><br>
+        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_2.jpg">
+        <li>قم بإدخال كافة البيانات المطلوبة</li><br>
+        <li>اضغط كلمة تأكيد</li>
+        <img class="max-w-2/3 mt-5" src="/Assets/HelpCenter/Screenshot_3.jpg">
+      </ol>
+    </article>
+  </div>
+  {{/if}}
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/64d7afebcc26a871b02edbf6/1h7l8ec60';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>
