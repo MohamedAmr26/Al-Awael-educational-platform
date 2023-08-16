@@ -55,8 +55,10 @@ async function BuyAssignment(){
             await fetch(`${location.origin}/assignment/purchaseAssignment`, {method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({AssignmentName: AssignmentNameInput, SubjectID: location.href.split('/')[4]})}).then(response => response.json()).then(response =>{
                 if (response.success){
                     location.href = `${location.origin}/assignment/${location.href.split('/')[4]}/${AssignmentNameInput}`;
-                }else{
-                    console.error('Computing Error!')
+                }else if (!response.err){
+                    console.error('Unknown problem!')
+                }else if (response.err){
+                    console.error(response.err);
                 }
             }).catch(err => {
                 console.log(err)

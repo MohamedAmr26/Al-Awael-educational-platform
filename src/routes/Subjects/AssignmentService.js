@@ -162,9 +162,9 @@ router.post('/purchaseAssignment', checkToken, async (req, res) => {
             })
 
             res.send({success: true});
-        }else{res.send(err).status(404);}
+        }else{res.send({err: "cannot find the assignment base!"}).status(404);}
     }catch(err){
-        res.send(err).status(500);
+        res.send({err}).status(500);
     }
 })
 router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req, res) => {
