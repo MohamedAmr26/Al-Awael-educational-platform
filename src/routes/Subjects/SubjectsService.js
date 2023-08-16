@@ -57,7 +57,7 @@ async function checkPlanExpired(req, res, next){
 router.get('/', checkPlanExpired, checkToken, getCurrentLectureAssignment, (req, res) =>{
     res.render('MySubjects.hbs', {
         currentLectureAssignmentStatus: '',
-        currentLectureAssignmentLink: !req.currentLectureAssignment === null? req.currentLectureAssignment : null,
+        currentLectureAssignmentLink: req?.currentLectureAssignment || null,
         planExpired: req.planExpired
     });
 })
