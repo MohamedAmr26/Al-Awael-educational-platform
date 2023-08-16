@@ -81,13 +81,13 @@ router.get('/homeWorkReport', (req, res) => {
     res.render('HomeworkPageReport.hbs');
 })
 
-router.get('/loadRemainingTime', checkToken, async (req, res) => {
-    const LectureName = Object.keys(req.query)[1];
-    const phoneNumber = Object.keys(req.query)[0];
+router.get('/loadRemainingTime/:LectureName', checkToken, async (req, res) => {
+    const {LectureName} = req.params;
+    const {phoneNumber} = req.userData;
 
     const billingLec = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, LectureRemainingTime: {$ne: process.env.REMAINING_TIME_FINISHED}});
     if (billingLec){
-        res.send({RemainingTime: billingLec.LectureRemainingTime});
+        res.send({RemainingTime: billingLec.LectureRemainingTime, phoneNumber});
     }else{
         res.send({error: true});
     }

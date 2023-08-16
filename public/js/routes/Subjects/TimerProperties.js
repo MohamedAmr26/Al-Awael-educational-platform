@@ -3,35 +3,31 @@ const dateString = Countdown.textContent;
 const Hours = dateString.split(':')[0];
 const Minutes = dateString.split(':')[1];
 const Seconds = dateString.split(':')[2];
-const modalParagraph = document.querySelector('.para');
 const LectureName = decodeURIComponent(location.href.split('/')[6])
 let phoneNumber;
 
-new Promise((resolve, reject) =>{
-    if (GotToken == false) {reject("There's no token, cannot load account data!")};
-    setInterval(() => {
-        if (FetchUserData != undefined){
-            resolve(FetchUserData);
-        }
-    }, 100);
-}).then(UserData => {
-    phoneNumber = UserData.phoneNumber;
-    fetch(`${location.origin}/mySubjects/lecture/loadRemainingTime?${UserData.phoneNumber}&${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
-        if (response.RemainingTime){
-            Countdown.textContent = response.RemainingTime;
-            modalParagraph.textContent = 
-            `في نظام الساعات المتوقعة, لكل حصة مدة متوقعة لأنهائها
-            في العادة يكون اكبر من مدة محتوي الحصة بالضعف, يقام بأعادة تسجيل المدة المتبقية كل 5 ثواني
-            , في حالة انتهاء المدة المتبقية لا يمكن الرجوع لمشاهدة الحصة مرة اخري , لكن يمكن حل الواجب
-            , اذا أردت ان تشاهد الحصة مرة اخري يمكنك شراء الحصة مرة اخري
-            , لذا يرجي الحذر وعدم ترك صفحة الحصة مفتوحة لمدة طويلة وعدم المذاكرة`
-            target_date = GetTargetDate(Countdown.textContent);
-            setInterval(function () { getCountdown(); }, 1000);
-        }
-    }).catch(err => {
-        location.href = "/mySubjects?err=CannotGetTheRemainingTime";
-    });
-})
+fetch(`${location.origin}/mySubjects/lecture/loadRemainingTime/${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
+    Swal.fire({
+        title: 'تنبيه',
+        html:  "<p class='text-2x font-family-Cairo' style='line-height: 200%;'>"+`في نظام الساعات المتوقعة, لكل حصة مدة متوقعة لأنهائها
+        في العادة يكون اكبر من مدة محتوي الحصة بالضعف, يقام بأعادة تسجيل المدة المتبقية كل 5 ثواني
+        , في حالة انتهاء المدة المتبقية لا يمكن الرجوع لمشاهدة الحصة مرة اخري , لكن يمكن حل الواجب
+        , اذا أردت ان تشاهد الحصة مرة اخري يمكنك شراء الحصة مرة اخري
+        , لذا يرجي الحذر وعدم ترك صفحة الحصة مفتوحة لمدة طويلة وعدم المذاكرة`+"</p>",
+        icon: "warning",
+        confirmButtonText: 'حسناً',
+        allowOutsideClick: false
+    })
+    
+    if (response.RemainingTime){
+        phoneNumber = response.phoneNumber;
+        Countdown.textContent = response.RemainingTime;
+        target_date = GetTargetDate(Countdown.textContent);
+        setInterval(function () { getCountdown(); }, 1000);
+    }
+}).catch(err => {
+    location.href = "/mySubjects?err=CannotGetTheRemainingTime";
+});
 
 function GetTargetDate(timeToAdd){
     // Get the current date and time

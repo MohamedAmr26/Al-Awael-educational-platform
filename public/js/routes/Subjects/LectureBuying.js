@@ -55,10 +55,13 @@ async function BuyAssignment(){
             await fetch(`${location.origin}/assignment/purchaseAssignment`, {method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify({AssignmentName: AssignmentNameInput, SubjectID: location.href.split('/')[4]})}).then(response => response.json()).then(response =>{
                 if (response.success){
                     location.href = `${location.origin}/assignment/${location.href.split('/')[4]}/${AssignmentNameInput}`;
-                }else if (!response.err){
-                    console.error('Unknown problem!')
                 }else if (response.err){
-                    console.error(response.err);
+                    Swal.fire({
+                        title: 'حدث خطأ',
+                        text: response.err,
+                        icon: 'error',
+                        allowOutsideClick: true
+                    })
                 }
             }).catch(err => {
                 console.log(err)
@@ -169,6 +172,12 @@ async function BuyLecture(){
     
     async function continueProccessing(){
         if (SuccessCurrent === true){
+            // Clean up the localstorage variables
+            if (localStorage.getItem('AnswersCorrection')){
+                localStorage.setItem('AnswersCorrection', {});
+                localStorage.setItem('UnmarkedAnswers', {});    
+            }
+            
             modal.classList.add('hidden');
 
                 // Fetch to buy the lecture
