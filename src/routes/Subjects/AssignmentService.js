@@ -192,51 +192,38 @@ router.get('/:SubjectID/:AssignmentName', checkToken, assignChecking, async (req
         }
     }
 })
-router.get('/getButtonSort', checkToken, async (req, res) => {
-    const {Grade, phoneNumber} = req.userData;
-    const {SubjectID} = req.query;
-    let ButtonSort = [];
-    const SubjectCollection = Subjects_Database.collection(SubjectID);
-    const Assignments = (await SubjectCollection.find({}).toArray()).filter((ele) => {return ele.AssignmentName});
+router.get('/getButtonSort/:SubjectID/:AssignmentName', checkToken, async (req, res) => {
+    const {SubjectID, AssignmentName} = req.params;
+    const {phoneNumber} = req.userData;
+    try{
+        const SubjectCollection = Subjects_Database.collection(SubjectID);
+        const AssignmentBase = await SubjectCollection.findOne({AssignmentName: {$eq: AssignmentName}});
+        const SearchUnfinishedBoughtLectures = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: false}});
+        const SearchDoneBoughtLectures = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
+        const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
 
-    await Promise.all(
-        Assignments.map(async (assign, i) => {
-            const boughtOrNot = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: assign.AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: false}});
-            if (boughtOrNot && assign.AssignmentName === boughtOrNot.AssignmentName){
-                ButtonSort.push("Bought&"+assign.AssignmentName);
+        if (AssignmentBase){
+            if (SearchDoneBoughtLectures && SearchDoneBoughtLectures.AssignmentName){
+                // assignment performed before
+                res.send({DoneButton: true});
             }else{
-                const boughtOrNot = await BoughtLecturesCollection.findOne({AssignmentName: {$eq: assign.AssignmentName}, phoneNumber: {$eq: phoneNumber}, AssignmentFinished: {$eq: true}});
-                if (!boughtOrNot){
-                    try{
-                        const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
-                        if (doc){
-                            Object.keys(doc.Subjects).forEach((data, index) => {
-                                const ele = data.split(" - ")[0];
-                                const teacher = data.split(" - ")[1];
-                                if (ele === SubjectID){
-                                    if (Object.values(doc.Subjects)[index].includes(assign.AssignmentName) == true && assign.AssignmentTeacher === teacher){
-                                        ButtonSort.push("Got&"+ assign.AssignmentName);
-                                    }else{
-                                        if (assign.AssignmentName){
-                                            ButtonSort.push("Buy&"+ assign.AssignmentName);
-                                        }
-                                    }
-                                }
-                            })
-                        }else{
-                            ButtonSort.push("Buy&"+ assign.AssignmentName);
-                        }
-                    }catch(err){
-                        console.log(err)
-                        res.status(500).send(err);
-                    }
+                if (userPlan && userPlan.phoneNumber && userPlan.Subjects[SubjectID + " - " + AssignmentBase.AssignmentTeacher] && userPlan.Subjects[SubjectID + " - " + AssignmentBase.AssignmentTeacher].includes(AssignmentName) === true){
+                    // in-plan assignment
+                    res.send({GotButton: true});
                 }else{
-                    ButtonSort.push("Done&"+ assign.AssignmentName);
-                }
-            }
-        })
-    );
-    res.send({ButtonSort});
+                    if (SearchUnfinishedBoughtLectures && SearchUnfinishedBoughtLectures.AssignmentName){
+                        // assignment that didn't finish yet
+                        res.send({BoughtButton: true});
+                    }else{
+                        // buy a new assignment
+                        res.send({BuyButton: true});
+                    }
+                }    
+            }    
+        }    
+    }catch(err){
+        res.send({err});
+    }
 })
 router.get('/:SubjectID/:AssignmentName/loadAssignment', checkToken, assignChecking, async (req, res) => {
     const {Grade, phoneNumber} = req.userData;

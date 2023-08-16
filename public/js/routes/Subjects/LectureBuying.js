@@ -194,11 +194,7 @@ async function BuyLecture(){
 }
 
 function DeleteAll(buttons){
-    for (let z = 0; z < buttons.length; z++){
-        if (buttons[z].classList.contains('hidden')){
-            buttons[z].remove();
-        }
-    }
+    buttons.remove();
 }
 const LectureDivs = Array.from(document.getElementsByClassName('Lecture'));
 for (const Lecture of LectureDivs){
@@ -238,6 +234,13 @@ for (const Lecture of LectureDivs){
                     DeleteAll(Lecture.querySelector('.HomeworkButton'));
                     DeleteAll(Lecture.querySelector('.BuyButton'));
                 }else{console.error('not found (GotButton)')}
+            }else if(response.err){
+                Swal.fire({
+                    title: 'حدث خطأ',
+                    text: response.err,
+                    icon: 'error',
+                    allowOutsideClick: true
+                })
             }
         }).catch(err => {
             console.log(err);
@@ -245,40 +248,54 @@ for (const Lecture of LectureDivs){
     }
 }
 
-fetch(`${location.origin}/assignment/getButtonSort?SubjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
-    if (response.ButtonSort){
-                const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');
-                const DoneButtons = document.getElementsByClassName('DoneAssignmentButton');
-                const BuyButtons = document.getElementsByClassName('BuyAssignmentButton');
-                const GotButtons = document.getElementsByClassName('GotButtonAssign');
+const AssignmentDivs = Array.from(document.getElementsByClassName('Assignment'));
+for (const Assignment of AssignmentDivs){
+    if (Assignment.querySelector('.AssignmentName')){
+        const AssignmentName = Assignment.querySelector('.AssignmentName').textContent;
 
-                function DeleteAll(buttons){
-                    for (let z = 0; z < buttons.length; z++){
-                        if (buttons[z].classList.contains('hidden')){
-                            buttons[z].remove();
-                        }
-                    }
-                }
+        fetch(`${location.origin}/assignment/getButtonSort/${location.href.split('/')[4]}/${AssignmentName}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            if (response.BuyButton){
+                if (Assignment.querySelector('.BuyButton')){
+                    Assignment.querySelector('.BuyButton').classList.remove('hidden');
 
-                Array.from(BoughtButtons).forEach((boButton, index) => {
-                    response.ButtonSort.forEach((ele, y) => {
-                        if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
-                            BuyButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
-                            BoughtButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Done" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
-                            DoneButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Got" && boButton.parentElement.parentElement.querySelector('.AssignmentName').textContent === ele.split('&')[1]){
-                            GotButtons[index].classList.remove('hidden');
-                        }
-                    })
+                    DeleteAll(Assignment.querySelector('.BoughtButton'));
+                    DeleteAll(Assignment.querySelector('.DoneButton'));
+                    DeleteAll(Assignment.querySelector('.GotButton'));
+                }else{console.error('not found (BuyButton)')}
+            }else if(response.BoughtButton){
+                if (Assignment.querySelector('.BoughtButton')){
+                    Assignment.querySelector('.BoughtButton').classList.remove('hidden');
+
+                    DeleteAll(Assignment.querySelector('.BuyButton'));
+                    DeleteAll(Assignment.querySelector('.DoneButton'));
+                    DeleteAll(Assignment.querySelector('.GotButton'));
+                }else{console.error('not found (BoughtButton)')}
+            }else if(response.DoneButton){
+                if (Assignment.querySelector('.DoneButton')){
+                    Assignment.querySelector('.DoneButton').classList.remove('hidden');
+
+                    DeleteAll(Assignment.querySelector('.BoughtButton'));
+                    DeleteAll(Assignment.querySelector('.BuyButton'));
+                    DeleteAll(Assignment.querySelector('.GotButton'));
+                }else{console.error('not found (DoneButton)')}
+            }else if(response.GotButton){
+                if (Assignment.querySelector('.GotButton')){
+                    Assignment.querySelector('.GotButton').classList.remove('hidden');
+
+                    DeleteAll(Assignment.querySelector('.DoneButton'));
+                    DeleteAll(Assignment.querySelector('.BoughtButton'));
+                    DeleteAll(Assignment.querySelector('.BuyButton'));
+                }else{console.error('not found (GotButton)')}
+            }else if(response.err){
+                Swal.fire({
+                    title: 'حدث خطأ',
+                    text: response.err,
+                    icon: 'error',
+                    allowOutsideClick: true
                 })
-                DeleteAll(BuyButtons);
-                DeleteAll(BoughtButtons);
-                DeleteAll(DoneButtons);
-                DeleteAll(GotButtons);
+            }
+        }).catch(err => {
+            console.log(err);
+        })
     }
-}).catch(err => {
-            console.log(err)
-            //location.href = "/mySubjects";
-})
+}
