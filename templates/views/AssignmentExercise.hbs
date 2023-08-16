@@ -12,8 +12,13 @@
     <!--<script src="tailwindDev.js"></script> Development Purpose-->
     <link rel="stylesheet" href="css/DefaultFramework.css">
     <link rel="stylesheet" href="css/Homework.css">
+    <link rel="stylesheet" href="css/imagePopup.css">
 </head>
 <body>
+    <div class="overlay" id="overlay">
+        <span class="close-btn" id="close-btn">&times;</span>
+        <img src="image.jpg" alt="Image" class="zoomed-image">
+    </div>
     <div class="customHeader relative w-full bg-[#1B203D] min-h-fit flex justify-center items-center py-10">
         <h1 class="text-center text-4xl lg:text-5xl xl:text-5xl text-white font-bold font-family-Cairo">{{AssignmentName}}</h1>
         <div class="Timer text-[2em] bg-white rounded-3xl flex flex-row-reverse p-1 absolute right-[20px]">
@@ -45,7 +50,7 @@
         <div class="VideoPlayerHolder flex p-6">
             <div class="PlayerHolder self-center flex flex-col px-2 lg:px-10 xl:px-10 py-0 pt-5 min-w-fit lg:min-w-[60vw] xl:min-w-[60vw] font-family-Cairo rounded-xl h-fit">
                 <div class="QuestionBox h-fit px-0 md:px-10 lg:px-10 xl:px-10 pb-20 pt-5 rounded-2xl border-2 border-opacity-50 border-black border-solid bg-[#D9D9D9] bg-opacity-20 flex flex-col min-w-fit self-center">
-                    <img id="QuestionImage" class="rounded-lg self-center max-w-[95%] md:max-w-[80%] lg:max-w-[80%] xl:max-w-[80%] max-h-[400px] mb-5">
+                    <img id="QuestionImage" class="rounded-lg zoomable-image self-center max-w-[95%] md:max-w-[80%] lg:max-w-[80%] xl:max-w-[80%] max-h-[400px] mb-5">
                     <h1 class="QuestionTitle font-bold text-2xl text-center py-2 mb-5"></h1>
                     <div class="Answers flex flex-col self-end my-2 gap-x-[40px] gap-y-[15px] text-lg font-bold mr-[35px]" Qindex="" cIndex="">
                         <div class="Answer relative self-end hidden" index="">
@@ -102,6 +107,7 @@
         }
     });
 </script>
+<script src="js/imagePopup.js"></script>
 <script src="js/routes/Subjects/AssignmentClientServe.js"></script>
 <script src="js/routes/Subjects/TimerPropertiesAssignment.js"></script>
 <style>

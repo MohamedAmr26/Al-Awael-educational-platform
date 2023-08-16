@@ -7,12 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="Assets/LogoImages/favicon.ico">
-    <link rel="stylesheet" href="css/DefaultFramework.css"> 
+    <link rel="stylesheet" href="css/DefaultFramework.css">
+    <link rel="stylesheet" href="css/imagePopup.css">
     <title>منصة الأوائل التعليمية - مقال</title>
     <!--<script src="tailwindDev.js"></script> Development Purpose-->
 </head>
 <body>
   {{> headerV1 BGcolor='#45a1a0' TextColor='white' planExpired=planExpired }}
+
   {{#if createaccount}}
     <div class="mt-32 text-center flex flex-col items-center gap-10 font-family-Cairo">
     <h1 class="text-3xl font-bold">مقال عن انشاء حساب</h1>
@@ -21,12 +23,12 @@
       <h1 class="font-bold text-2xl">-: لأنشاء حسابك علي المنصة </h1><br>
       <ol>
         <li>قم بالضغط على "تسجيل الدخول" في رأس الصفحة</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_1.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_1.jpg">
         <li>قم بالضغط على أنشئ حساب جديد</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_2.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_2.jpg">
         <li>قم بإدخال كافة البيانات المطلوبة</li><br>
         <li>اضغط كلمة تأكيد</li>
-        <img class="max-w-2/3 mt-5" src="/Assets/HelpCenter/Screenshot_3.jpg">
+        <img class="max-w-2/3 mt-5 zoomable-image" src="/Assets/HelpCenter/Screenshot_3.jpg">
       </ol>
     </article>
   </div>
@@ -40,11 +42,11 @@
       <h1 class="font-bold text-2xl">-: لفتح بياناتك حسابك </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي بيانات الحساب</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image4.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image4.png"><br>
         <li>يمكن للطالب الاطلاع على كافة بياناته</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image12.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image12.png"><br>
         <li>اضغط <i class="fa-solid fa-house"></i> للعودة للصفحة الرئيسية</li><br>
       </ol>
     </article>
@@ -58,9 +60,9 @@
       <h1 class="font-bold text-2xl">-: للوصول للنشاط مؤخراً </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي بيانات الحساب</li>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_6.jpg"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_6.jpg"><br>
         <li>يتمكن الطالب من رؤية آخر نشاط قام به (شراء حصة – شراء امتحان – اشتراك 
 في باقة ...)</li><br>
         <li>اضغط <i class="fa-solid fa-house"></i> للعودة للصفحة الرئيسية</li><br>
@@ -77,13 +79,13 @@
       <h1 class="font-bold text-2xl">-: لأرسال طلب رصيد المحفظة </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي المحفظة</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image4.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image4.png"><br>
         <li>اكتب رقم المرسل</li><br>
         <li>المبلغ المطلوب إرساله</li><br>
         <li> اضغط إيداع وسيتم إرسال طلبك</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image5.jpg"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image5.jpg"><br>
         <li>اضغط <i class="fa-solid fa-house"></i> للعودة للصفحة الرئيسية</li><br>
       </ol><br>
       <h1 class="font-bold text-2xl">* لمعرفة المتبقي لديك من الرصيد كرر أول خطوتين</h1><br>
@@ -98,27 +100,27 @@
       <h1 class="font-bold text-2xl">-: للاشتراك في إحدى الباقات </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي الباقات</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image4.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image4.png"><br>
         <li>يمكنك رؤية الباقات المتاحة والاشتراك به</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image6.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image6.png"><br>
         <li>للاشتراك اضغط <b>اشتري الان</b></li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image7.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image7.png"><br>
         <li>اختر المواد المراد الاشتراك بها والمدرسين</li><br>
         <li>للتأكيد اضغط طلب الباقة</li><br>
         <li>اضغط <i class="fa-solid fa-house"></i> للعودة للصفحة الرئيسية</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image8.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image8.png"><br>
       </ol><br>
       <hr class="w-2/3 my-5 mx-auto">
       <h1 class="font-bold text-2xl">-: اذا كنت مشتركاً في احدي الباقات </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي الباقات</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image4.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image4.png"><br>
         <li>يمكنك رؤية باقتك الحالية</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image9.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image9.png"><br>
         <li>يمكنك رؤية معاد التجديد القادم</li><br>
         <li>يمكنك تفعيل التجديد <b>التلقائي</b> أو <b>اليدوي</b> عن طريق الزر الخاص بهم</li><br>
         <li>يمكنك إيقاف الباقة عن طريق الضغط على زر <b>إيقاف الباقة</b></li><br>
@@ -136,12 +138,12 @@
       <h1 class="font-bold text-2xl">-: لرؤية المواد الدراسة في باقتك أو جداول المعلمين </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي المواد الدراسية</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image4.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image4.png"><br>
         <li>يمكنك الاطلاع على باقتك الحالية والمواد الدراسية المشترك بها </li><br>
         <li>يمكنك الأطلاع علي جدول تنزيل الحصص لجميع المعلمين</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image10.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image10.png"><br>
         <li>اضغط <i class="fa-solid fa-house"></i> للعودة للصفحة الرئيسية</li><br>
       </ol><br>
     </article>
@@ -155,7 +157,7 @@
       <h1 class="font-bold text-2xl">-: للدخول للحصص </h1><br>
       <ol>
         <li>قم بالضغط على حصصي الموجودة في الصفحة الرئيسية لتتمكن من الدخول إلى الحصص</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image11.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image11.png"><br>
         <li>ستظهرلك كروت بها المواد الخاصة بفصلك الدراسي وشعبتك ولغة الدراسة</li><br>
         <li>يمكنك الوصول لجميع المواد عن طريق الضغط علي احد المربعات الخاصة بكل مادة</li><br>
       </ol><br>
@@ -170,19 +172,24 @@
       <h1 class="font-bold text-2xl">-: تسجيل الخروج </h1><br>
       <ol>
         <li>اضغط علي</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/Screenshot_5.jpg">
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/Screenshot_5.jpg">
         <li>اضغط علي بيانات الحساب</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image4.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image4.png"><br>
         <li>اضغط علي تسجيل الخروج</li><br>
-        <img class="max-w-2/3" src="/Assets/HelpCenter/image12.png"><br>
+        <img class="max-w-2/3 zoomable-image" src="/Assets/HelpCenter/image12.png"><br>
       </ol><br>
     </article>
   </div>
   <div class="h-[10vh]"></div>
   {{/if}}
+  <div class="overlay" id="overlay">
+      <span class="close-btn" id="close-btn">&times;</span>
+      <img src="image.jpg" alt="Image" class="zoomed-image">
+  </div>
 
   {{>footer}}
 
+<script src="js/imagePopup.js"></script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
