@@ -193,44 +193,58 @@ async function BuyLecture(){
     }, 4000);
 }
 
-fetch(`${location.origin}/mySubjects/getButtonSort?subjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
-    if (response.ButtonSort){
-            console.log(response.ButtonSort)
-                const BoughtButtons = document.getElementsByClassName('BoughtButton');
-                const HMButtons = document.getElementsByClassName('HomeworkButton');
-                const BuyButtons = document.getElementsByClassName('BuyButton');
-                const GotButtons = document.getElementsByClassName('GotButton');
-
-                function DeleteAll(buttons){
-                    for (let z = 0; z < buttons.length; z++){
-                        if (buttons[z].classList.contains('hidden')){
-                            buttons[z].remove();
-                        }
-                    }
-                }
-
-                Array.from(BoughtButtons).forEach((boButton, index) => {
-                    response.ButtonSort.forEach((ele, y) => {
-                        if (response.ButtonSort[y].split('&')[0] == "Buy" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
-                            BuyButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Bought" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
-                            BoughtButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Homework" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
-                            HMButtons[index].classList.remove('hidden');
-                        }else if (response.ButtonSort[y].split('&')[0] == "Got" && boButton.parentElement.parentElement.querySelector('.LecName').textContent === ele.split('&')[1]){
-                            GotButtons[index].classList.remove('hidden');
-                        }
-                    })
-                })
-                DeleteAll(BuyButtons);
-                DeleteAll(BoughtButtons);
-                DeleteAll(HMButtons);
-                DeleteAll(GotButtons);
+function DeleteAll(buttons){
+    for (let z = 0; z < buttons.length; z++){
+        if (buttons[z].classList.contains('hidden')){
+            buttons[z].remove();
+        }
     }
-}).catch(err => {
-            console.log(err)
-            //location.href = "/mySubjects";
-})
+}
+const LectureDivs = Array.from(document.getElementsByClassName('Lecture'));
+for (const Lecture of LectureDivs){
+    if (Lecture.querySelector('.LecName')){
+        const LectureName = Lecture.querySelector('.LecName').textContent;
+        
+        fetch(`${location.origin}/mySubjects/getButtonSort/${location.href.split('/')[4]}/${LectureName}`, {method:"GET"}).then(response => response.json()).then(response =>{
+            if (response.BuyButton){
+                if (Lecture.querySelector('.BuyButton')){
+                    Lecture.querySelector('.BuyButton').classList.remove('hidden');
+
+                    DeleteAll(Lecture.querySelector('.BoughtButton'));
+                    DeleteAll(Lecture.querySelector('.HomeworkButton'));
+                    DeleteAll(Lecture.querySelector('.GotButton'));
+                }else{console.error('not found (BuyButton)')}
+            }else if(response.BoughtButton){
+                if (Lecture.querySelector('.BoughtButton')){
+                    Lecture.querySelector('.BoughtButton').classList.remove('hidden');
+
+                    DeleteAll(Lecture.querySelector('.BuyButton'));
+                    DeleteAll(Lecture.querySelector('.HomeworkButton'));
+                    DeleteAll(Lecture.querySelector('.GotButton'));
+                }else{console.error('not found (BoughtButton)')}
+            }else if(response.HomeworkButton){
+                if (Lecture.querySelector('.HomeworkButton')){
+                    Lecture.querySelector('.HomeworkButton').classList.remove('hidden');
+
+                    DeleteAll(Lecture.querySelector('.BoughtButton'));
+                    DeleteAll(Lecture.querySelector('.BuyButton'));
+                    DeleteAll(Lecture.querySelector('.GotButton'));
+                }else{console.error('not found (HomeworkButton)')}
+            }else if(response.GotButton){
+                if (Lecture.querySelector('.GotButton')){
+                    Lecture.querySelector('.GotButton').classList.remove('hidden');
+
+                    DeleteAll(Lecture.querySelector('.BoughtButton'));
+                    DeleteAll(Lecture.querySelector('.HomeworkButton'));
+                    DeleteAll(Lecture.querySelector('.BuyButton'));
+                }else{console.error('not found (GotButton)')}
+            }
+        }).catch(err => {
+            console.log(err);
+        })
+    }
+}
+
 fetch(`${location.origin}/assignment/getButtonSort?SubjectID=${location.href.split('/')[4]}`, {method:"GET"}).then(response => response.json()).then(response =>{
     if (response.ButtonSort){
                 const BoughtButtons = document.getElementsByClassName('BoughtAssignmentButton');

@@ -61,46 +61,31 @@ router.get('/', checkPlanExpired, checkToken, getCurrentLectureAssignment, (req,
         planExpired: req.planExpired
     });
 })
-router.get('/getButtonSort', checkToken, async (req, res) => {
-    var ButtonSort = [];
-    const SubjectID = req.query.subjectID;
-    const SubjectCollection = Subjects_Database.collection(req.query.subjectID);
-    const Lectures = await SubjectCollection.find({}).toArray();
-    const phoneNumber = req.decoded.phoneNumber;
-    
-    await Promise.all(
-        Lectures.map(async (assign, i) => {
-            const boughtOrNot = await BoughtLecturesCollection.findOne({LectureName: {$eq: assign.LectureName}, phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
-            if (boughtOrNot && assign.LectureName === boughtOrNot.LectureName){
-                ButtonSort.push("Bought&"+assign.LectureName);
+router.get('/getButtonSort/:SubjectID/:LectureName', checkToken, async (req, res) => {
+    const {SubjectID, LectureName} = req.params;
+    const SubjectCollection = Subjects_Database.collection(SubjectID);
+    const {phoneNumber} = req.decoded;
+    const LectureBase = await SubjectCollection.findOne({LectureName: {$eq: LectureName}});
+    const SearchUnfinishedBoughtLectures = await BoughtLecturesCollection.findOne({LectureName: {$eq: LectureName}, phoneNumber: {$eq: phoneNumber}, HomeworkFinished: {$eq: false}});
+    const userPlan = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+
+    if (userPlan && userPlan.phoneNumber && userPlan.Subjects[SubjectID + " - " + LectureBase.LectureTeacher] && userPlan.Subjects[SubjectID + " - " + LectureBase.LectureTeacher].includes(LectureName) === true){
+        // in-plan lecture
+        res.send({GotButton: true});
+    }else{
+        if (SearchUnfinishedBoughtLectures && SearchUnfinishedBoughtLectures.LectureName){
+            if (SearchUnfinishedBoughtLectures.LectureRemainingTime === "00:00:01"){
+                // lecture finished but there's homework to do
+                res.send({HomeworkButton: true});
             }else{
-                try{
-                    const doc = await PlansLecturesCollection.findOne({phoneNumber: {$eq: phoneNumber}});
-                    if (doc){
-                        Object.keys(doc.Subjects).forEach((data, index) => {
-                            const ele = data.split(" - ")[0];
-                            const teacher = data.split(" - ")[1];
-                            if (ele === SubjectID){
-                                if (Object.values(doc.Subjects)[index].includes(assign.LectureName) == true && assign.LectureTeacher === teacher){
-                                    ButtonSort.push("Got&"+ assign.LectureName);
-                                }else{
-                                    if (assign.LectureName){
-                                        ButtonSort.push("Buy&"+ assign.LectureName);
-                                    }
-                                }
-                            }
-                        })
-                    }else{
-                        ButtonSort.push("Buy&"+ assign.LectureName);
-                    }
-                }catch(err){
-                    res.status(500).send(err);
-                }
+                // lecture that didn't finish yet
+                res.send({BoughtButton: true});
             }
-        })
-    );
-    
-    res.send({ButtonSort});
+        }else{
+            // buy a new lecture
+            res.send({BuyButton: true});
+        }
+    }
 })
 router.get('/:subjectID', checkPlanExpired, checkToken, getCurrentLectureAssignment, async (req, res) => {
     //const Result = await Subjects_Database.listCollections().toArray();
