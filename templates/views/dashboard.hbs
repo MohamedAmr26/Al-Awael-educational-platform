@@ -182,10 +182,10 @@
             {{/if}}
             {{#if planSubjects}}
                 {{#unless currentPlan}}
-                    <h1 class="relative text-2xl font-bold mr-5 text-center my-5">باقتك الحالية : <span>لا يوجد</span></h1>
+                    <h1 class="relative text-2xl font-bold mr-5 text-center my-5 font-family-Cairo">باقتك الحالية : <span>لا يوجد</span></h1>
                 {{/unless}}
                 {{#if currentPlan}}
-                    <h1 class="relative text-2xl font-bold mr-5 text-center mt-5">باقتك الحالية : <span>{{currentPlan.PlanName}}</span></h1>
+                    <h1 class="relative text-2xl font-bold mr-5 text-center mt-5 font-family-Cairo">باقتك الحالية : <span>{{currentPlan.PlanName}}</span></h1>
                     <div class="w-[70%] flex mx-auto my-10 flex-col gap-y-5">
                         {{#each subjects}}
                             <div class="relative w-full">
@@ -202,11 +202,24 @@
                         {{/each}}
                     </div>
                 {{/if}}
+                <hr class="w-2/3 mx-auto">
+                    <style>
+                        th{background-color: rgb(49, 87, 125);}
+                        th, td{
+                            padding: 12px 20px;
+                            text-align: center;
+                            border: 1px solid black;
+                        }
+                    </style>
+                <h1 class="relative text-3xl font-bold text-center my-10 font-family-Cairo">جدول تنزيل الحصص</span></h1>
+                <table class="mx-auto my-5 font-family-Cairo bg-[--PrimaryColor] text-2xl text-white" id="excelTable">
+                </table>
             {{/if}}
     </div>
     </div>
 </body>
 
+<script src="js/xlsx.js"></script>
 <script src="js/GetUserDataFromToken.js"></script>
 <script src="js/routes/Dashboard/AccountData.js"></script>
 <script src="js/routes/Dashboard/Logout.js"></script>
@@ -253,4 +266,43 @@
         }
     }
     loadButton(document.querySelector(".renewButton"))
+</script>
+<script>
+  // Function to populate the table from Excel data
+  function populateTableFromExcelData(data) {
+    var workbook = XLSX.read(data, { type: 'array' });
+    var sheet = workbook.Sheets[workbook.SheetNames[0]];
+    var table = document.getElementById('excelTable');
+
+    var rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+    // Clear any existing rows
+    table.innerHTML = '';
+
+    // Create table header row
+    var headerRow = document.createElement('tr');
+    rows[0].forEach(function(cellData) {
+      var th = document.createElement('th');
+      th.textContent = cellData;
+      headerRow.appendChild(th);
+    });
+    table.appendChild(headerRow);
+
+    // Create data rows
+    for (var i = 1; i < rows.length; i++) {
+      var row = document.createElement('tr');
+      rows[i].forEach(function(cellData) {
+        var td = document.createElement('td');
+        td.textContent = cellData;
+        row.appendChild(td);
+      });
+      table.appendChild(row);
+    }
+  }
+
+  // Fetch the Excel file and populate the table
+  fetch('/Assets/TeachersTimeTable.xlsx')
+    .then(response => response.arrayBuffer())
+    .then(data => populateTableFromExcelData(data))
+    .catch(error => console.error('Error fetching or processing Excel data:', error));
 </script>
