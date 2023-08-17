@@ -10,6 +10,7 @@ require('dotenv').config();
 const axios = require('axios')
 const path = require('path')
 const publicDirectory = path.join(__dirname, '../../../public');
+const multer = require('multer');
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){
@@ -147,93 +148,145 @@ router.get('/updateWalletRequests', checkTokenRank, (req, res) => {
     }).catch(err => res.send(err));            
 })
 
-router.post('/uploadLecture', checkTokenRank, async (req, res) => {
-    const token = req.cookies.adminToken;
-    const Lecture = req.body.NewLecture;
-    const SubjectID = req.body.Subject;
-    
-    try{
-        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
-        try{
-            const plan = await PlansLecturesCollection.find().toArray();
-            if (plan){
-                plan.forEach(async (innerPlan) => {
-                    if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher]){
-                        for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length; x++) {
-                            const ele = innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][x];
-                            if (ele === "Upcoming"){
-                                innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][x] = Lecture.LectureName;
-                                try{
-                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + Lecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher]}});
-                                    let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
-                                    if (planarr.Subjects[SubjectID + " - " + Lecture.LectureTeacher][planarr.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length-1] !== "Upcoming"){
-                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + Lecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length-1]}});
-                                    }
-                                }catch{
-                                    res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
-                                }            
-                                break;
-                            }
-                        }
-                    }
-                })
-            }
-
-            await Subjects_Database.collection(SubjectID).insertOne(Lecture);
-            res.send({success: true});
-        }catch(err){
-            res.send({error: `${err} ,error in uploading to database!`}).status(500);
-        }
-    }catch(err){
-        res.send({error: `${err} ,error in stringing the token!`}).status(500);
+router.get('/uploadTimetable', checkTokenRank, (req, res) => {
+    if (req.rank === 1){
+        res.render('UploadTimetable.hbs');
+    }else{
+        res.redirect(panel);
     }
 })
-router.post('/uploadAssignment', async (req, res) => {
-    const token = req.cookies.adminToken;
-    const Assignment = req.body.NewLecture;
-    const SubjectID = req.body.Subject;
-    
-    try{
-        const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, path.join(publicDirectory,'Assets'));
+    },
+    filename: (req, file, cb) => {
+        cb(null, 'TeachersTimeTable.xlsx');
+    }
+});
+
+const upload = multer({ storage: storage });
+function checkTokenRank1(req, res, next){
+    if (req.cookies.adminToken){
+        const token = req.cookies.adminToken;
         try{
-            const plan = await PlansLecturesCollection.find().toArray();
-            if (plan){
-                plan.forEach(async (innerPlan) => {
-                    if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher]){
-                        for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length; x++) {
-                            const ele = innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][x];
-                            if (ele === "Upcoming"){
-                                innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][x] = Assignment.AssignmentName;
-                                try{
-                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + Assignment.AssignmentTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher]}});
-                                    let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
-                                    if (planarr.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][planarr.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length-1] !== "Upcoming"){
-                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + Assignment.AssignmentTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length-1]}});
-                                    }
-                                }catch{
-                                    res.send({error: 'something wrong happend!, try again later 500 [uploadAssignment]'});
+            const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+            req.rank = stringifiedToken.rank;
+            req.profilePicture = stringifiedToken.profilePicture;
+            req.username = stringifiedToken.username;
+            req.valid = true;
+            if (req.rank == 1){
+                next();
+            }else{
+                res.send({err: "not in rank"});
+            }
+        }catch(err){
+            res.send({error: `${err} ,error in stringing the token!`}).status(500);
+        }
+    }else{
+        res.redirect('./');
+    }
+}
+
+router.post('/uploadTimetable', checkTokenRank1, upload.single('xlsxFile'), (req, res) => {
+    res.send({message: 'تم رفع الجدول بنجاح!'});
+})
+
+router.post('/uploadLecture', checkTokenRank, async (req, res) => {
+    if (req.rank === 1){
+        const token = req.cookies.adminToken;
+        const Lecture = req.body.NewLecture;
+        const SubjectID = req.body.Subject;
+        
+        try{
+            const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+            try{
+                const plan = await PlansLecturesCollection.find().toArray();
+                if (plan){
+                    plan.forEach(async (innerPlan) => {
+                        if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher]){
+                            for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length; x++) {
+                                const ele = innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][x];
+                                if (ele === "Upcoming"){
+                                    innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][x] = Lecture.LectureName;
+                                    try{
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + Lecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher]}});
+                                        let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                        if (planarr.Subjects[SubjectID + " - " + Lecture.LectureTeacher][planarr.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length-1] !== "Upcoming"){
+                                            await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + Lecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher][innerPlan.Subjects[SubjectID + " - " + Lecture.LectureTeacher].length-1]}});
+                                        }
+                                    }catch{
+                                        res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
+                                    }            
+                                    break;
                                 }
-                                break;
                             }
                         }
-                    }
-                })
+                    })
+                }
+    
+                await Subjects_Database.collection(SubjectID).insertOne(Lecture);
+                res.send({success: true});
+            }catch(err){
+                res.send({error: `${err} ,error in uploading to database!`}).status(500);
             }
-
-            await Subjects_Database.collection(SubjectID).insertOne(Assignment);
-            res.send({success: true});
         }catch(err){
-            res.send({error: `${err} ,error in uploading to database!`}).status(500);
-        }
-    }catch(err){
-        res.send({error: `${err} ,error in stringing the token!`}).status(500);
+            res.send({error: `${err} ,error in stringing the token!`}).status(500);
+        }    
+    }else{
+        res.send({err: "not in rank"})
+    }
+})
+router.post('/uploadAssignment', checkTokenRank, async (req, res) => {
+    if (req.rank === 1){
+        const token = req.cookies.adminToken;
+        const Assignment = req.body.NewLecture;
+        const SubjectID = req.body.Subject;
+        
+        try{
+            const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
+            try{
+                const plan = await PlansLecturesCollection.find().toArray();
+                if (plan){
+                    plan.forEach(async (innerPlan) => {
+                        if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher]){
+                            for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length; x++) {
+                                const ele = innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][x];
+                                if (ele === "Upcoming"){
+                                    innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][x] = Assignment.AssignmentName;
+                                    try{
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + Assignment.AssignmentTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher]}});
+                                        let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                        if (planarr.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][planarr.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length-1] !== "Upcoming"){
+                                            await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + Assignment.AssignmentTeacher}`]: innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher][innerPlan.Subjects[SubjectID + " - " + Assignment.AssignmentTeacher].length-1]}});
+                                        }
+                                    }catch{
+                                        res.send({error: 'something wrong happend!, try again later 500 [uploadAssignment]'});
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    })
+                }
+    
+                await Subjects_Database.collection(SubjectID).insertOne(Assignment);
+                res.send({success: true});
+            }catch(err){
+                res.send({error: `${err} ,error in uploading to database!`}).status(500);
+            }
+        }catch(err){
+            res.send({error: `${err} ,error in stringing the token!`}).status(500);
+        }    
+    }else{
+        res.send({err: "not in rank"})
     }
 })
 router.post('/formatDate', (req, res) => {
     var date = new Date(req.body.CreationDate);
     res.send({text: format(date, 'MM/dd/yyyy')});
 })
-router.post('/walletRequests', async (req, res) => {
+router.post('/walletRequests', checkTokenRank, async (req, res) => {
     await WalletRequestsCollection.insertOne({
         SendingPhoneNumber: req.body.SendingPhoneNumber,
         SenderPhoneNumber: req.body.SenderPhoneNumber,
@@ -247,7 +300,7 @@ router.post('/walletRequests', async (req, res) => {
 
     res.send({success: true});
 })
-router.put('/walletRequests', async (req, res) =>{
+router.put('/walletRequests', checkTokenRank, async (req, res) =>{
     AccountsCollection.findOne({phoneNumber: {$in: [String(req.body.phoneNumber)]}}).then(async response => {
         if (response){
             AccountsCollection.updateOne(response, {$inc:{WalletBalance: Number(req.body.Amount)}});
@@ -275,7 +328,7 @@ router.put('/walletRequests', async (req, res) =>{
         }
     }).catch(err => res.send(err));
 })
-router.delete('/walletRequests', async (req, res) =>{
+router.delete('/walletRequests', checkTokenRank, async (req, res) =>{
     const ObjectIDClass = new ID(req.body.ObjectId);
     try{
         const coll = await WalletRequestsCollection.findOne({_id: {$in: [ObjectIDClass]}});
@@ -289,73 +342,30 @@ router.delete('/walletRequests', async (req, res) =>{
     }
 })
 
-router.delete('/deleteLecture', async (req, res) =>{
-    const ObjectIDClass = new ID(req.body._id);
-    const SubjectID = req.body.subject;
-    const coll = Subjects_Database.collection(SubjectID);
-
-    try{
-        const plan = await PlansLecturesCollection.find().toArray();
-        if (plan){
-            const deletedDoc = await coll.findOne({_id: {$eq: ObjectIDClass}});
-
-            plan.forEach(async (innerPlan) => {
-                if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher]){
-                    for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher].length; x++) {
-                        const ele = innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][x];
-                        if (ele === deletedDoc.LectureName){
-                            //innerPlan.Subjects[SubjectID].splice(x, 1); removes it from the array
-                            innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][x] = "Upcoming"; // replaces it with Upcoming
-                            try{
-                                let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
-                                if (planarr.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][planarr.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher].length-1] === deletedDoc.LectureName){
-                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + deletedDoc.LectureTeacher}`]: "Upcoming"}});
-                                }
-                                await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + deletedDoc.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher]}});
-                            }catch{
-                                res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
-                            }
-                            break;
-                        }
-                    }
-                }
-            })
-        }
-        
+router.delete('/deleteLecture', checkTokenRank, async (req, res) =>{
+    if (req.rank === 1){
+        const ObjectIDClass = new ID(req.body._id);
+        const SubjectID = req.body.subject;
+        const coll = Subjects_Database.collection(SubjectID);
+    
         try{
-            const deletedDoc = await coll.findOneAndDelete({_id: {$eq: ObjectIDClass}});
-            res.send({Success: true})
-        }catch{
-            res.send({ServerError: true});
-        }
-    }catch{
-        res.send({cannotFindCollection: true});
-    }
-})
-router.put('/updateLecture', checkTokenRank, async (req, res) =>{
-    const UpdatedLecture = req.body.Lecture;
-    const LectureID = new ID(req.body.LectureID);
-    const SubjectID = req.body.SubjectID;
-
-    try{
-        const CurrentLecture = await Subjects_Database.collection(SubjectID).findOne({_id: {$eq: LectureID}});
-        UpdatedLecture["LectureHomeworkImageURLs"] = CurrentLecture.LectureHomeworkImageURLs;
-
-        if (CurrentLecture.LectureName !== UpdatedLecture.LectureName){
             const plan = await PlansLecturesCollection.find().toArray();
-            if (plan){    
+            if (plan){
+                const deletedDoc = await coll.findOne({_id: {$eq: ObjectIDClass}});
+    
                 plan.forEach(async (innerPlan) => {
-                    if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher]){
-                        for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher].length; x++) {
-                            const ele = innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][x];
-                            if (ele === CurrentLecture.LectureName){
-                                innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][x] = UpdatedLecture.LectureName;
+                    if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher]){
+                        for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher].length; x++) {
+                            const ele = innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][x];
+                            if (ele === deletedDoc.LectureName){
+                                //innerPlan.Subjects[SubjectID].splice(x, 1); removes it from the array
+                                innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][x] = "Upcoming"; // replaces it with Upcoming
                                 try{
                                     let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
-                                    if (planarr.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][planarr.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher].length-1] === CurrentLecture.LectureName){
-                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + CurrentLecture.LectureTeacher}`]: UpdatedLecture.LectureName}});
+                                    if (planarr.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher][planarr.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher].length-1] === deletedDoc.LectureName){
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + deletedDoc.LectureTeacher}`]: "Upcoming"}});
                                     }
-                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + CurrentLecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher]}});
+                                    await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + deletedDoc.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + deletedDoc.LectureTeacher]}});
                                 }catch{
                                     res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
                                 }
@@ -364,13 +374,64 @@ router.put('/updateLecture', checkTokenRank, async (req, res) =>{
                         }
                     }
                 })
-            }    
-        }
-
-        await Subjects_Database.collection(SubjectID).findOneAndReplace({_id: {$eq: LectureID}}, UpdatedLecture, { projection: { LectureHomeworkImageURLs: 0 }});
-        res.send({success: true});
-    }catch(err){
-        res.send({error: JSON.stringify(err)}).status(500);
+            }
+            
+            try{
+                const deletedDoc = await coll.findOneAndDelete({_id: {$eq: ObjectIDClass}});
+                res.send({Success: true})
+            }catch{
+                res.send({ServerError: true});
+            }
+        }catch{
+            res.send({cannotFindCollection: true});
+        }    
+    }else{
+        res.send({err: "not in rank"});
+    }
+})
+router.put('/updateLecture', checkTokenRank, async (req, res) =>{
+    if (req.rank === 1){
+        const UpdatedLecture = req.body.Lecture;
+        const LectureID = new ID(req.body.LectureID);
+        const SubjectID = req.body.SubjectID;
+    
+        try{
+            const CurrentLecture = await Subjects_Database.collection(SubjectID).findOne({_id: {$eq: LectureID}});
+            UpdatedLecture["LectureHomeworkImageURLs"] = CurrentLecture.LectureHomeworkImageURLs;
+    
+            if (CurrentLecture.LectureName !== UpdatedLecture.LectureName){
+                const plan = await PlansLecturesCollection.find().toArray();
+                if (plan){    
+                    plan.forEach(async (innerPlan) => {
+                        if (innerPlan.Subjects && innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher]){
+                            for (let x = 0; x < innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher].length; x++) {
+                                const ele = innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][x];
+                                if (ele === CurrentLecture.LectureName){
+                                    innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][x] = UpdatedLecture.LectureName;
+                                    try{
+                                        let planarr = await PlansLecturesCollection.findOne({ _id: innerPlan._id });
+                                        if (planarr.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher][planarr.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher].length-1] === CurrentLecture.LectureName){
+                                            await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`LastSubjectsLecture.${SubjectID + " - " + CurrentLecture.LectureTeacher}`]: UpdatedLecture.LectureName}});
+                                        }
+                                        await PlansLecturesCollection.updateOne({ _id: innerPlan._id }, {$set: {[`Subjects.${SubjectID + " - " + CurrentLecture.LectureTeacher}`]: innerPlan.Subjects[SubjectID + " - " + CurrentLecture.LectureTeacher]}});
+                                    }catch{
+                                        res.send({error: 'something wrong happend!, try again later 500 [uploadLecture]'});
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    })
+                }    
+            }
+    
+            await Subjects_Database.collection(SubjectID).findOneAndReplace({_id: {$eq: LectureID}}, UpdatedLecture, { projection: { LectureHomeworkImageURLs: 0 }});
+            res.send({success: true});
+        }catch(err){
+            res.send({error: JSON.stringify(err)}).status(500);
+        }    
+    }else{
+        res.send({err: "not in rank"}).status(500);
     }
 })
 
