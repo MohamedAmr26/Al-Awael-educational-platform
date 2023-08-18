@@ -151,55 +151,59 @@ function ChangeGrade(phoneNumber){
         cancelButtonText: 'الغاء',
         allowOutsideClick: () => !Swal.isLoading()
     }).then((GradeSelect) => {
-        const Grade = GradeSelect.value;
-        Swal.fire({
-            title: 'اختار الصف الدراسي',
-            input: 'select',
-            inputAttributes: {
-                autocapitalize: 'off'
-            },
-            inputOptions: {
-                "General": "عامة",
-                "Scientific" : "علمي" ,
-                "Cultural": "أدبي" ,
-                "Scientific_Mathmatics": "علمي رياضة" ,
-                "Scientific_Science": "علمي علوم" 
-            },
-            showCancelButton: true,
-            confirmButtonText: 'تأكيد',
-            cancelButtonText: 'الغاء',
-            allowOutsideClick: () => !Swal.isLoading()
-        }).then((StuydingSectionSelect) => {
-            const StudyingSection = StuydingSectionSelect.value;
-
-            fetch(`${location.origin}/admin/changeGrade/${phoneNumber}`, { method: 'PUT', headers: { "Content-type": "application/json" }, body: JSON.stringify({Grade, StudyingSection})})
-            .then(response => response.json())
-            .then(result => {
-                if (result.message){
-                    Swal.fire({
-                        title: '!حدث خطأ ما',
-                        text: result.message,
-                        icon: 'error'
+        if (GradeSelect.isConfirmed === true){
+            const Grade = GradeSelect.value;
+            Swal.fire({
+                title: 'اختار الشعبة',
+                input: 'select',
+                inputAttributes: {
+                    autocapitalize: 'off'
+                },
+                inputOptions: {
+                    "General": "عامة",
+                    "Scientific" : "علمي" ,
+                    "Cultural": "أدبي" ,
+                    "Scientific_Mathmatics": "علمي رياضة" ,
+                    "Scientific_Science": "علمي علوم" 
+                },
+                showCancelButton: true,
+                confirmButtonText: 'تأكيد',
+                cancelButtonText: 'الغاء',
+                allowOutsideClick: () => !Swal.isLoading()
+            }).then((StuydingSectionSelect) => {
+                if (StuydingSectionSelect.isConfirmed === true){
+                    const StudyingSection = StuydingSectionSelect.value;
+    
+                    fetch(`${location.origin}/admin/changeGrade/${phoneNumber}`, { method: 'PUT', headers: { "Content-type": "application/json" }, body: JSON.stringify({Grade, StudyingSection})})
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.message){
+                            Swal.fire({
+                                title: '!حدث خطأ ما',
+                                text: result.message,
+                                icon: 'error'
+                            })
+                        }else if (result.success){
+                            Swal.fire({
+                                title: '!تمت العملية بنجاح',
+                                text: "تم تغيير الصف الدراسي بنجاح",
+                                icon: 'success'
+                            }).then((result) => {location.reload()})
+                        }else if (result.err){
+                            Swal.fire({
+                                title: '!حدث خطأ ما',
+                                text: result.err,
+                                icon: 'error',
+                                allowOutsideClick: false
+                            })
+                        }
                     })
-                }else if (result.success){
-                    Swal.fire({
-                        title: '!تمت العملية بنجاح',
-                        text: "تم تغيير الصف الدراسي بنجاح",
-                        icon: 'success'
-                    }).then((result) => {location.reload()})
-                }else if (result.err){
-                    Swal.fire({
-                        title: '!حدث خطأ ما',
-                        text: result.err,
-                        icon: 'error',
-                        allowOutsideClick: false
-                    })
+                    .catch(err => {
+                        console.log(err);
+                    });
                 }
-            })
-            .catch(err => {
-                console.log(err);
-            });        
-        })
+            })    
+        }
     })
 }
 
@@ -219,36 +223,38 @@ function ChangeLanguageSection(phoneNumber){
         cancelButtonText: 'الغاء',
         allowOutsideClick: () => !Swal.isLoading()
     }).then((result) => {
-        const LanguageSection = result.value;
+        if (result.isConfirmed === true){
+            const LanguageSection = result.value;
 
-        fetch(`${location.origin}/admin/changeLanguageSection/${phoneNumber}`, { method: 'PUT', headers: { "Content-type": "application/json" }, body: JSON.stringify({LanguageSection}) })
-        .then(response => response.json())
-        .then(result => {
-            Swal.close();
-            if (result.message){
-                Swal.fire({
-                    title: '!حدث خطأ ما',
-                    text: result.message,
-                    icon: 'error'
-                })
-            }else if (result.success){
-                Swal.fire({
-                    title: '!تمت العملية بنجاح',
-                    text: "تم تغيير لغة الدراسة بنجاح",
-                    icon: 'success'
-                }).then((result) => {location.reload()})
-            }else if (result.err){
-                Swal.fire({
-                    title: '!حدث خطأ ما',
-                    text: result.err,
-                    icon: 'error',
-                    allowOutsideClick: false
-                })
-            }
-        })
-        .catch(err => {
-            console.log(err);
-        });
+            fetch(`${location.origin}/admin/changeLanguageSection/${phoneNumber}`, { method: 'PUT', headers: { "Content-type": "application/json" }, body: JSON.stringify({LanguageSection}) })
+            .then(response => response.json())
+            .then(result => {
+                Swal.close();
+                if (result.message){
+                    Swal.fire({
+                        title: '!حدث خطأ ما',
+                        text: result.message,
+                        icon: 'error'
+                    })
+                }else if (result.success){
+                    Swal.fire({
+                        title: '!تمت العملية بنجاح',
+                        text: "تم تغيير لغة الدراسة بنجاح",
+                        icon: 'success'
+                    }).then((result) => {location.reload()})
+                }else if (result.err){
+                    Swal.fire({
+                        title: '!حدث خطأ ما',
+                        text: result.err,
+                        icon: 'error',
+                        allowOutsideClick: false
+                    })
+                }
+            })
+            .catch(err => {
+                console.log(err);
+            });    
+        }
     })
 }
 
