@@ -782,13 +782,11 @@ router.delete('/permantDeleteAccount/:phoneNumber', checkTokenRank, async (req, 
                 for (const filePath of filePaths) {
                     try {
                         const fullPath = path.join(publicDirectory, filePath);
-                        console.log(fullPath)
                         const fileExists = await fs.promises.access(fullPath, fs.constants.F_OK)
                             .then(() => true)
                             .catch(() => false);
 
                         if (fileExists) {
-                            console.log('yeah')
                             await deleteFile(fullPath);
                         }
                     } catch (error) {

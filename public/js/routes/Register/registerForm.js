@@ -163,7 +163,7 @@ form.onsubmit = async function(event){
             if (grecaptcha.getResponse().length !== 0) {}else{return}
         }
 
-        const personalPicturePath = await uploadProfilePicture("01211137847");
+        const personalPicturePath = await uploadProfilePicture(phoneNumber.value);
         // Upload the profile picture
         if (personalPicturePath === false){return}
         
