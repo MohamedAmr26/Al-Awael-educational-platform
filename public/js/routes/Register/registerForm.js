@@ -247,9 +247,43 @@ form.onsubmit = async function(event){
 }
 
 async function uploadProfilePicture(phoneNumber){
+    const selectedFile = personalPicture.files[0];
     const formData = new FormData();
-    formData.append('image', personalPicture.files[0]);
+    formData.append('image', selectedFile);
+
+    ErrorMessage1.style.display = 'none';
+    ErrorMessage1.textContent = '';
     
+    if (!selectedFile) {
+        ErrorMessage1.style.display = 'block';
+        ErrorMessage1.textContent = 'رجاء يجب وضع صورة شخصية';
+        setTimeout(() => {
+            ErrorMessage1.style.display = 'none';
+        }, 5000);
+        return false;
+    }
+
+    const allowedFormats = ['image/jpeg', 'image/png', 'image/jpg'];
+    const maxFileSize = 4 * 1024 * 1024;
+
+    if (!allowedFormats.includes(selectedFile.type)) {
+        ErrorMessage1.style.display = 'block';
+        ErrorMessage1.textContent = 'الصيغ المتاحة هي JPG, JPEG, PNG';
+        setTimeout(() => {
+            ErrorMessage1.style.display = 'none';
+        }, 5000);
+        return false;
+    }
+    if (selectedFile.size > maxFileSize) {
+        ErrorMessage1.style.display = 'block';
+        ErrorMessage1.textContent = 'اقصي مساحة للصورة هي 4 ميجابايت';
+        setTimeout(() => {
+            ErrorMessage1.style.display = 'none';
+        }, 5000);
+        return false;
+    }
+    
+
     try {
         const response = await fetch(`${location.origin}/register/uploadProfilePicture/${phoneNumber}`, {
             method: "POST",

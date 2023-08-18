@@ -79,7 +79,6 @@ window.onload = function(){
         
         if (Debounce == false){
             Debounce = true;
-            console.log('sf')
 
             if (document.getElementById(`phoneNumbermessage`)){return}
     
@@ -91,10 +90,13 @@ window.onload = function(){
             fetch(`${location.origin}/login/getUser?phoneNumber=${data.phoneNumber}&Password=${data.Password}`, {method: "GET"}).then(response => response.json()).then(response =>{
                 if (response.message || (response.error && response.error === "account with no token")){
                     fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
-                        // Save the token to the cookies
-                        console.log('yes token' + response.token);
-                        addNewCookie(30, 'token', response.token);
-                        location.href = "/";
+                        if (response.token){
+                            // Save the token to the cookies
+                            addNewCookie(30, 'token', response.token);
+                            location.href = "/";
+                        }else if (response.failedNoAccount){
+                            CreateErrorMessage(phoneNumber, "لا يوجد حساب مسجل بنفس رقم الهاتف!");
+                        }
                     }).catch(err => {
                         location.href = "/login";
                         console.log(err);
@@ -109,6 +111,8 @@ window.onload = function(){
                     setTimeout(() =>{
                         RemoveErrorMessage(phoneNumber);
                     }, 4000)
+                }else{
+                    console.log('yeah')
                 }
             }).catch(err => console.log(err))    
 

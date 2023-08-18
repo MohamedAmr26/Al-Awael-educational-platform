@@ -93,7 +93,7 @@ router.get('/getUserByToken', async (req, res) =>{
         res.send({error}).status(500);
     }
 })
-router.post('/generateUserToken', (req, res) =>{
+router.post('/generateUserToken', checkToken, async (req, res) =>{
     const phoneNumber = req.body.phoneNumber;
     var date = new Date();
     date.setDate(date.getDate());
@@ -101,31 +101,33 @@ router.post('/generateUserToken', (req, res) =>{
     const token = jwt.sign({phoneNumber, CreationDate: NewDate}, process.env.JWT_SECRET_KEY);
 
     //Add token to mongodb
-    TokensCollection.findOne({phoneNumber: {$in: [String(phoneNumber)]}}).then(result =>{
-        if (result){
-            if (result.token1 === "none" && result.token2 === "none"){
-                TokensCollection.updateOne(result, {$set:{token1: token}});
-            }
-            if (result.token1 === "none" && result.token2 != "none"){
-                TokensCollection.updateOne(result, {$set:{token1: token}});
-            }
-            if (result.token1 != "none" && result.token2 === "none"){
-                TokensCollection.updateOne(result, {$set:{token2: token}});
-            }
-        }else{
-            TokensCollection.insertOne({
-                phoneNumber,
-                token1: token,
-                token2: 'none',
-                InLecture: false
-            })
+    const tokensDoc = await TokensCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+    const account = await AccountsCollection.findOne({phoneNumber: {$eq: phoneNumber}});
+    if (tokensDoc && account){
+        if (tokensDoc.token1 === "none" && tokensDoc.token2 === "none"){
+            TokensCollection.updateOne(tokensDoc, {$set:{token1: token}});
         }
-    })
-
-    res.send({token});
+        if (tokensDoc.token1 === "none" && tokensDoc.token2 != "none"){
+            TokensCollection.updateOne(tokensDoc, {$set:{token1: token}});
+        }
+        if (tokensDoc.token1 != "none" && tokensDoc.token2 === "none"){
+            TokensCollection.updateOne(tokensDoc, {$set:{token2: token}});
+        }
+        res.send({token});
+    }else if(!tokensDoc && account){
+        TokensCollection.insertOne({
+            phoneNumber,
+            token1: token,
+            token2: 'none',
+            InLecture: false
+        })
+        res.send({token});
+    }else{
+        res.send({failedNoAccount: true});
+    }
 })
 router.delete('/getUserByToken', (req, res) => {
-    const token = req.body.token;
+    const token = req.cookies.token;
 
     TokensCollection.findOne({$or: [{token1: token},{token2: token}]}).then(result =>{
         if (result){
@@ -143,7 +145,7 @@ router.delete('/getUserByToken', (req, res) => {
     })
 })
 router.delete('/checkToken', (req, res) => {
-    const token = req.body.token;
+    const token = req.cookies.token;
 
     TokensCollection.findOne({$or: [{token1: token},{token2: token}]}).then(result =>{
         if (result){

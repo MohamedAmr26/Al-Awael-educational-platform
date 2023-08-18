@@ -11,6 +11,7 @@ const axios = require('axios')
 const path = require('path')
 const publicDirectory = path.join(__dirname, '../../../public');
 const multer = require('multer');
+const fs = require('fs');
 
 function checkTokenRank(req, res, next){
     if (req.cookies.adminToken){
@@ -763,6 +764,41 @@ router.delete('/permantDeleteAccount/:phoneNumber', checkTokenRank, async (req, 
             await TokensCollection.deleteOne({phoneNumber: {$eq: phoneNumber}});
             await PointsCollection.deleteOne({phoneNumber: {$eq: phoneNumber}});
 
+            const filePaths = [
+                `ProfilePictures/${phoneNumber}.png`,
+                `ProfilePictures/${phoneNumber}.jpg`,
+                `ProfilePictures/${phoneNumber}.jpeg`
+            ];
+            const deleteFile = async filePath => {
+                try {
+                    await fs.promises.unlink(filePath);
+                    console.log(`File ${filePath} deleted.`);
+                } catch (error) {
+                    console.error(`Error deleting ${filePath}: ${error.message}`);
+                }
+            };
+
+            async function checkAndDeleteFiles() {
+                for (const filePath of filePaths) {
+                    try {
+                        const fullPath = path.join(publicDirectory, filePath);
+                        console.log(fullPath)
+                        const fileExists = await fs.promises.access(fullPath, fs.constants.F_OK)
+                            .then(() => true)
+                            .catch(() => false);
+
+                        if (fileExists) {
+                            console.log('yeah')
+                            await deleteFile(fullPath);
+                        }
+                    } catch (error) {
+                        console.error(`Error checking/deleting files: ${error.message}`);
+                    }
+                }
+            }
+
+            checkAndDeleteFiles();
+            
             res.send({success: true})
         }catch(err){
             res.send({err: err  + ", [500] permantDeleteAccount, SEND THIS TO THE DEVELOPER!"})
