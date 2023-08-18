@@ -138,7 +138,7 @@ window.onload = function(){
     })
     var data = {};
 
-form.onsubmit = function(event){
+form.onsubmit = async function(event){
         event.preventDefault();
         
         // Validate data
@@ -165,11 +165,15 @@ form.onsubmit = function(event){
             if (grecaptcha.getResponse().length !== 0) {}else{return}
         }
 
+        const personalPicturePath = await uploadProfilePicture("01211137847");
+        // Upload the profile picture
+        if (personalPicturePath === false){return}
+        
         // Collect validated input data
         data = {
             Username: Username.value,
             phoneNumber: phoneNumber.value,
-            personalPicture: personalPicture.files.item(0).name,
+            personalPicture: personalPicturePath,
             ParentalphoneNumber: ParentalphoneNumber.value,
             Gender: Gender.value,
             Password: Password.value,
@@ -225,4 +229,26 @@ form.onsubmit = function(event){
                 }, 4000)
             }
     })
+}
+
+async function uploadProfilePicture(phoneNumber){
+    const formData = new FormData();
+    formData.append('image', personalPicture.files[0]);
+    
+    try {
+        const response = await fetch(`${location.origin}/register/uploadProfilePicture/${phoneNumber}`, {
+            method: "POST",
+            body: formData
+        });
+        
+        const result = await response.json();
+        if (result.success){
+            return result.url;
+        } else {
+            return false;
+        }
+    } catch (error) {
+        console.error(error + "error in uploading profile picture");
+        return false;
+    }
 }

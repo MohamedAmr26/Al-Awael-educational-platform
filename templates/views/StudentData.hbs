@@ -25,7 +25,7 @@
 		<p class="text-lg leading-6" dir="rtl">اللغة: {{Account.LanguageSection}}</p>
 		<p class="text-lg leading-6" dir="rtl">الشعبة: {{Account.StudyingSection}}</p>
 		<p class="text-lg leading-6" dir="rtl">رصيد المحفظة: {{Account.WalletBalance}} جنية</p>
-        <img class="bg-gray-500 w-28 h-28 self-start" src="/Assets/LogoImages/Logo.png" alt="pfp">
+        <img class="bg-gray-500 w-28 h-28 self-start" src="{{Account.personalPicture}}" alt="pfp">
         <div class="orders mt-5">
             <a class="cursor-pointer bg-cyan-400 rounded-lg text-white px-2 hover:bg-cyan-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="ResetTokens(this.getAttribute('phoneNumber'))">Reset tokens</a>
             <a class="cursor-pointer bg-red-500 rounded-lg text-white px-2 hover:bg-red-600 hover:text-gray-200 transition-all text-center" phoneNumber="{{Account.phoneNumber}}" onclick="DeleteAccount(this.getAttribute('phoneNumber'))">حذف الحساب نهائياً</a>

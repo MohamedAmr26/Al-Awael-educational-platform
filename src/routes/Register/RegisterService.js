@@ -5,6 +5,10 @@ const bcrypt = require('bcryptjs');
 const cookieParser = require('cookie-parser');
 require('dotenv').config();
 const jwt = require('jsonwebtoken');
+const multer = require('multer');
+const path = require('path')
+const publicDirectory = path.join(__dirname, '../../../public');
+const fs = require('fs');
 
 function checkToken(req, res, next){
     try{
@@ -52,6 +56,26 @@ router.post('/createUser', (req, res) =>{
             }
         })    
     })
+})
+
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, path.join(publicDirectory,'ProfilePictures'));
+    },
+    filename: function (req, file, cb) {
+        const fileExtension = path.extname(file.originalname);
+        cb(null, (req.params.phoneNumber + fileExtension));
+    }
+});
+const upload = multer({ storage: storage });
+
+router.post('/uploadProfilePicture/:phoneNumber', upload.single('image'), async (req, res) => {
+    const existingImagePath = path.join(__dirname, 'public', 'ProfilePictures', req.file.filename);
+    if (fs.existsSync(existingImagePath)) {
+        fs.unlinkSync(existingImagePath);
+    }
+
+    res.send({url: '/ProfilePictures/' + req.file.filename, success: true})
 })
 
 module.exports = router;

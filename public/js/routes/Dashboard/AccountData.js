@@ -15,12 +15,14 @@ new Promise((resolve, reject) =>{
         const LanguageSection = document.querySelector('#LanguageSection');
         const Male = document.querySelector('#Male');
         const Female = document.querySelector('#Female');
+        const PersonalImage = document.getElementById('PersonalImage');
     
         Name.textContent = UserData.Username;
         phoneNumber.textContent = UserData.phoneNumber;
         ParentalPhoneNumber.textContent = UserData.ParentalphoneNumber;
         LanguageSection.textContent = UserData.LanguageSection;
-    
+        PersonalImage.src = UserData.personalPicture.replace("/public/Assets/", '');
+
         if (UserData.Gender === "Male"){
             Male.removeAttribute('disabled');
             Male.setAttribute('checked', true);
