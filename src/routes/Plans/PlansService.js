@@ -42,6 +42,7 @@ async function checkToken(req, res, next){
 
         next();
     }catch(err){
+        //res.redirect('/');
         res.redirect('/');
         //console.log('error in checkToken [PlansService]', err);
     }
@@ -52,6 +53,7 @@ async function checkPlan(req, res, next){
         next();
     }catch(err){
         console.log("error in checking the plan,"+ err);
+        next();
     }
 }
 
