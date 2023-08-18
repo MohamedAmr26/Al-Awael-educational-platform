@@ -128,7 +128,8 @@ router.get('/:subjectID', checkPlanExpired, checkToken, getCurrentLectureAssignm
                                 Lectures,
                                 Assignments,
                                 WalletBalance,
-                                videoID: '73ae9335-d071-491e-91f4-e35f4e7af970',
+                                videoID: 'f5130cb4-fc08-4c02-b6ed-1ecfd8d3240e',
+                                collectionID: '148412',
                                 currentLectureAssignmentStatus: '',
                                 currentLectureAssignmentLink: req.currentLectureAssignment,
                                 planExpired: req.planExpired
