@@ -29,4 +29,8 @@ router.get('/articles/mysubjects', (req, res) =>{
 router.get('/articles/logout', (req, res) =>{
     res.render('Article.hbs', {logout: true});
 })
+router.get('/termsOfUse', (req, res) =>{
+    res.render('TermsOfUse.hbs', {logout: true});
+})
+
 module.exports = router;

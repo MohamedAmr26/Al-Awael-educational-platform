@@ -27,8 +27,6 @@ window.onload = function(){
     const SpecialSymbol = document.querySelector('.SpecialSymbol');
     const eyeButton = document.querySelector('#eyeButton');
 
-    const SubmitButton = document.querySelector('#SubmitButton');
-
     function containsNumbers(str) {
         return /[0-9]/.test(str);
     }
@@ -183,12 +181,30 @@ form.onsubmit = async function(event){
             StudyingSection: StudyingSection.value
         };
 
-        document.querySelector('#modal').style.display = 'block';
+        Swal.fire({
+            title: "هل انت متأكد؟",
+            html: "هل أنت "+"موافق علي جميع <a href='/help/termsOfUse' target='_blank' class='underline'>شروط الأستخدام</a>",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'موافق',
+            cancelButtonText: "العودة"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'يرجي الأنتظار',
+                    allowOutsideClick: false
+                });
+                Swal.showLoading();
+                createAccount();
+            }
+        })    
     }
 
     let Debounce = false;
 
-    SubmitButton.addEventListener('click', () =>{
+    function createAccount() {
         if (location.origin !== 'http://localhost:3000'){
             if (grecaptcha.getResponse().length !== 0) {}else{return}
         }
@@ -197,6 +213,7 @@ form.onsubmit = async function(event){
             Debounce = true;
             // Send it to the server
             fetch(`${location.origin}/register/createUser`,{method:"POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(result =>{
+                Swal.close();
                 if (result.message){
                     // Automatic login
                     fetch(`${location.origin}/login/generateUserToken`, {method: "POST", headers: {"Content-type": "application/json; charset=UTF-8"}, body: JSON.stringify(data)}).then(response => response.json()).then(response =>{
@@ -209,7 +226,6 @@ form.onsubmit = async function(event){
                         console.log(err);
                     })
                 }else{
-                    document.querySelector('#modal').style.display = 'none';
                     ErrorMessage1.style.display = "block";
                     ErrorMessage1.textContent = 'رقم الهاتف المكتوب مسجل من قبل!'
                     setTimeout(() =>{
@@ -221,14 +237,13 @@ form.onsubmit = async function(event){
                 Debounce = false;
             }, 2000);    
             }else if(Object.values(data).length <= 0){
-                document.querySelector('#modal').style.display = 'none';
                 ErrorMessage1.style.display = "block";
                 ErrorMessage1.textContent = 'حدث خطأ ما, حاول لاحقاً'
                 setTimeout(() =>{
                     ErrorMessage1.style.display = "none";
                 }, 4000)
             }
-    })
+    }
 }
 
 async function uploadProfilePicture(phoneNumber){

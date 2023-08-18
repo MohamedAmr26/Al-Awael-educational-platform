@@ -40,7 +40,7 @@ function RenewPlan(){
 function CancelPlan(){
     Swal.fire({
         title: "هل انت متأكد؟",
-        text: "حصص باقتك المتبقية سيتم حذفها بالكامل ولن تستطيع العودة اليها",
+        text: "حصص باقتك المتبقية سيتم حذفها بالكامل ولن تستطيع العودة اليها , اذا اردت تغيير الباقة فقط لا تضغط هنا, اضغط علي تغيير الباقة",
         icon: 'warning',
         showCancelButton: true,
         confirmButtonColor: '#3085d6',
