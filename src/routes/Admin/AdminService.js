@@ -708,7 +708,13 @@ router.get('/students/:phoneNumber', checkTokenRank, async (req, res) => {
         if (Account){
             Account.Grade = TranslateGradeAr(Account.Grade)
             Account.StudyingSection = TranslateSectionAr(Account.StudyingSection)
-            Account.LanguageSection = Account.LanguageSection == "Arabic"? "عربي" : "انجليزي";
+            if (Account.LanguageSection && Account.LanguageSection === "Arabic"){
+                Account.LanguageSection = "عربي"
+            }else if(Account.LanguageSection && Account.LanguageSection === "English"){
+                Account.LanguageSection = "انجليزي"
+            }else{
+                Account.LanguageSection = "غير محدد"
+            }
             Account.Gender = Account.Gender == "Male"? "ذكر" : "أنثي";
             Account._id = undefined;
             Account.Password = undefined;
