@@ -294,6 +294,7 @@ async function uploadProfilePicture(phoneNumber){
         if (result.success){
             return result.url;
         } else {
+            console.log("result error: " + result.err)
             return false;
         }
     } catch (error) {

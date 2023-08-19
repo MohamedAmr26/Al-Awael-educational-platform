@@ -70,12 +70,16 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage });
 
 router.post('/uploadProfilePicture/:phoneNumber', upload.single('image'), async (req, res) => {
-    const existingImagePath = path.join(__dirname, 'public', 'ProfilePictures', req.file.filename);
-    if (fs.existsSync(existingImagePath)) {
-        fs.unlinkSync(existingImagePath);
+    try{
+        const existingImagePath = path.join(__dirname, 'public', 'ProfilePictures', req.file.filename);
+        if (fs.existsSync(existingImagePath)) {
+            fs.unlinkSync(existingImagePath);
+        }
+    
+        res.send({url: '/ProfilePictures/' + req.file.filename, success: true});    
+    }catch(err){
+        res.send({err})
     }
-
-    res.send({url: '/ProfilePictures/' + req.file.filename, success: true})
 })
 
 module.exports = router;
