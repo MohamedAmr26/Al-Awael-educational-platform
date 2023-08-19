@@ -64,7 +64,7 @@ const storage = multer.diskStorage({
     },
     filename: function (req, file, cb) {
         const fileExtension = path.extname(file.originalname);
-        cb(null, (req.params.phoneNumber + fileExtension));
+        cb(null, ("amogus" + fileExtension));
     }
 });
 const upload = multer({ storage: storage });
