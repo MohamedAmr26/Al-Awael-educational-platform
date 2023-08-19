@@ -289,7 +289,8 @@ async function uploadProfilePicture(phoneNumber){
             method: "POST",
             body: formData
         });
-        
+        console.log(formData, "form data")
+
         const result = await response.json();
         if (result.success){
             return result.url;
