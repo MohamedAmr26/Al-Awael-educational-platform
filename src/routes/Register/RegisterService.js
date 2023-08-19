@@ -71,10 +71,10 @@ const upload = multer({ storage: storage });
 
 router.post('/uploadProfilePicture/:phoneNumber', upload.single('image'), async (req, res) => {
     try{
-        const existingImagePath = path.join(__dirname, 'public', 'ProfilePictures', req.file.filename);
-        if (fs.existsSync(existingImagePath)) {
-            fs.unlinkSync(existingImagePath);
-        }
+        //const existingImagePath = path.join(__dirname, 'public', 'ProfilePictures', req.file.filename);
+        //if (fs.existsSync(existingImagePath)) {
+        //    fs.unlinkSync(existingImagePath);
+        //}
     
         res.send({url: '/ProfilePictures/' + req.file.filename, success: true});    
     }catch(err){
