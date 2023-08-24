@@ -196,9 +196,11 @@ router.post('/uploadTimetable', checkTokenRank1, upload.single('xlsxFile'), (req
 router.post('/uploadLecture', checkTokenRank, async (req, res) => {
     if (req.rank === 1){
         const token = req.cookies.adminToken;
-        const Lecture = req.body.NewLecture;
+        let Lecture = req.body.NewLecture;
         const SubjectID = req.body.Subject;
         
+        Lecture.CreationDate = new Date(Lecture.CreationDate);
+
         try{
             const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
             try{
@@ -241,9 +243,11 @@ router.post('/uploadLecture', checkTokenRank, async (req, res) => {
 router.post('/uploadAssignment', checkTokenRank, async (req, res) => {
     if (req.rank === 1){
         const token = req.cookies.adminToken;
-        const Assignment = req.body.NewLecture;
+        let Assignment = req.body.NewLecture;
         const SubjectID = req.body.Subject;
-        
+
+        Assignment.CreationDate = new Date(Assignment.CreationDate);
+
         try{
             const stringifiedToken = jwt.verify(token, process.env.JWT_SECRET_KEY);
             try{
