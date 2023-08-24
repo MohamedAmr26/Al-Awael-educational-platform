@@ -127,7 +127,8 @@ document.forms[0].onsubmit = async function(e){
         EstimatedTime: EstimatedTime.value,
         LectureContent: {},
         LectureHomework: {},
-        LectureTeacher: LectureTeacherSelect.value
+        LectureTeacher: LectureTeacherSelect.value,
+        CreationDate: new Date()
     }
 
     for (let i = 0; i < ContentHolder.children.length; i++){

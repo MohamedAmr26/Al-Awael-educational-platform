@@ -396,10 +396,12 @@ router.delete('/deleteLecture', checkTokenRank, async (req, res) =>{
 })
 router.put('/updateLecture', checkTokenRank, async (req, res) =>{
     if (req.rank === 1){
-        const UpdatedLecture = req.body.Lecture;
+        let UpdatedLecture = req.body.Lecture;
         const LectureID = new ID(req.body.LectureID);
         const SubjectID = req.body.SubjectID;
     
+        UpdatedLecture.CreationDate = new Date(UpdatedLecture.CreationDate);
+
         try{
             const CurrentLecture = await Subjects_Database.collection(SubjectID).findOne({_id: {$eq: LectureID}});
             UpdatedLecture["LectureHomeworkImageURLs"] = CurrentLecture.LectureHomeworkImageURLs;
