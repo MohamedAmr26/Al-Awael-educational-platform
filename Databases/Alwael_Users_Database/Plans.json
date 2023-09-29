@@ -1,6 +1,6 @@
 [
   {
-    "_id": "64bd2b0632346103dadcfe20",
+    "_id": "64d6c10afcea25887412d628",
     "PlanName": "باقة الأوائل الفضية",
     "SubjectsNumber": 4,
     "Grades": {
@@ -14,7 +14,7 @@
     "color3": "text-slate-600"
   },
   {
-    "_id": "64c44265c96d0f4e458125c6",
+    "_id": "64d6c10afcea25887412d629",
     "PlanName": "باقة الأوائل الذهبية",
     "SubjectsNumber": 8,
     "Grades": {
@@ -28,7 +28,7 @@
     "color3": "text-[#DBB42C]"
   },
   {
-    "_id": "64c442a4c96d0f4e458125c7",
+    "_id": "64d6c10afcea25887412d62a",
     "PlanName": "باقة الأوائل الألماسية",
     "SubjectsNumber": 10,
     "Grades": {

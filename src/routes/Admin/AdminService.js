@@ -908,7 +908,7 @@ async function exportMongoCollections(db, destinationFolder) {
 }
 
 // Run the exportMongoCollections function
-exportMongoCollections(Subjects_Database, './Databases/Subjects');*/
+exportMongoCollections(Admins_Database, './Databases/Admins');*/
 
     /*const colls = await Subjects_Database.listCollections().toArray();
     for (const coll of colls){
